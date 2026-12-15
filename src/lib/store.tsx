@@ -135,7 +135,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const existing = bookmarks.find(x => x.href === b.href);
     if (existing) {
       setBookmarks(prev => prev.filter(x => x.id !== existing.id));
-      if (supabase && uid) void supabase.from("bookmarks").delete().eq("id", existing.id);
+      // NOTE: supabase builders only execute when awaited/then'd — always await deletes.
+      if (supabase && uid) void (async () => { const { error } = await supabase.from("bookmarks").delete().eq("id", existing.id); if (error) { console.error("Bookmark delete failed", error.message); setBookmarks(prev => [existing, ...prev]); } })();
     } else if (supabase && uid) {
       void supabase.from("bookmarks").insert({ user_id: uid, title: b.title, href: b.href, kind: b.kind }).select("*").single()
         .then(({ data }) => { if (data) setBookmarks(prev => [{ id: String(data.id), title: b.title, href: b.href, kind: b.kind, createdAt: String(data.created_at || "") }, ...prev]); });
@@ -146,13 +147,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     void supabase.from("personal_notes").insert({ user_id: uid, title, body }).select("*").single()
       .then(({ data }) => { if (data) setNotes(prev => [{ id: String(data.id), title, body, createdAt: String(data.created_at || "") }, ...prev]); });
   };
-  const deleteNote = (id: string) => { setNotes(prev => prev.filter(x => x.id !== id)); if (supabase) void supabase.from("personal_notes").delete().eq("id", id); };
+  const deleteNote = (id: string) => { const item = notes.find(x => x.id === id); setNotes(prev => prev.filter(x => x.id !== id)); if (supabase) void (async () => { const { error } = await supabase.from("personal_notes").delete().eq("id", id); if (error) { console.error("Note delete failed", error.message); if (item) setNotes(prev => [item, ...prev]); } })(); };
   const addPlan = (title: string, date: string, kind: PlanItem["kind"]) => {
     if (!supabase || !uid) return;
     void supabase.from("study_plans").insert({ user_id: uid, title, planned_on: date, kind }).select("*").single()
       .then(({ data }) => { if (data) setPlan(prev => [...prev, { id: String(data.id), title, date, kind }]); });
   };
-  const deletePlan = (id: string) => { setPlan(prev => prev.filter(x => x.id !== id)); if (supabase) void supabase.from("study_plans").delete().eq("id", id); };
+  const deletePlan = (id: string) => { const item = plan.find(x => x.id === id); setPlan(prev => prev.filter(x => x.id !== id)); if (supabase) void (async () => { const { error } = await supabase.from("study_plans").delete().eq("id", id); if (error) { console.error("Plan delete failed", error.message); if (item) setPlan(prev => [...prev, item]); } })(); };
 
   return (
     <C.Provider value={{ configured: isSupabaseConfigured, user, profile, bookmarks, notes, plan, notifications, signIn, signUp, signInWithGoogle, sendReset, updatePassword, logout, setProfile, toggleBookmark, addNote, deleteNote, addPlan, deletePlan, ready }}>
