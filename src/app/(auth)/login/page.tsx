@@ -1,0 +1,44 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { LogoMark } from "@/components/Logo";
+import GoogleButton, { OrDivider } from "@/components/GoogleButton";
+import { useStore } from "@/lib/store";
+export default function Login() {
+  const { signIn, signInWithGoogle, configured } = useStore(); const router = useRouter();
+  const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setErr(""); setBusy(true);
+    const error = await signIn(email, pw); setBusy(false);
+    if (error) { setErr(error); return; }
+    router.push("/dashboard");
+  };
+  const google = async () => { setErr(""); const error = await signInWithGoogle(); if (error) setErr(error); };
+  return (
+    <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
+      <div className="glass w-full rounded-[28px] p-8">
+        <LogoMark size={52} className="mx-auto" />
+        <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Log in to CS</h1>
+        <p className="mt-1 text-center text-sm text-slate-300">Your subjects, planner and notes — on every device</p>
+        {!configured && (
+          <p role="alert" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-100">
+            Accounts are being set up. Add the Supabase keys to <code className="font-semibold">.env.local</code> and restart — see <code className="font-semibold">docs/GO_LIVE.md</code>
+          </p>
+        )}
+        {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
+        <div className="mt-6"><GoogleButton onClick={google} disabled={!configured || busy} /></div>
+        <OrDivider />
+        <form onSubmit={submit}>
+          <label className="label" htmlFor="email">Email</label>
+          <input id="email" className="input" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@school.edu" required />
+          <label className="label mt-4" htmlFor="pw">Password</label>
+          <input id="pw" className="input" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Your password" required />
+          <div className="mt-3 text-right"><Link href="/forgot-password" className="text-xs font-semibold text-cyan-300 hover:text-cyan-100">Forgot password?</Link></div>
+          <button className="btn-primary mt-4 w-full justify-center" type="submit" disabled={!configured || busy}>{busy ? "Logging in…" : "Continue with email"}</button>
+        </form>
+        <p className="mt-5 text-center text-sm text-slate-300">New to CS? <Link href="/signup" className="font-bold text-cyan-300">Create an account</Link></p>
+      </div>
+    </section>
+  );
+}

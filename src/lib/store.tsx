@@ -1,0 +1,163 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
+import type { User, Profile, Bookmark, Note, PlanItem, AppNotification, Role } from "./types";
+import { supabase, isSupabaseConfigured } from "./supabase";
+type SignUpResult = { error: string | null; needsVerification: boolean };
+interface Ctx {
+  configured: boolean; user: User | null; profile: Profile; bookmarks: Bookmark[]; notes: Note[]; plan: PlanItem[]; notifications: AppNotification[];
+  signIn: (email: string, password: string) => Promise<string | null>;
+  signUp: (name: string, email: string, password: string) => Promise<SignUpResult>;
+  signInWithGoogle: () => Promise<string | null>;
+  sendReset: (email: string) => Promise<string | null>;
+  updatePassword: (password: string) => Promise<string | null>;
+  logout: () => Promise<void>;
+  setProfile: (p: Profile) => void; toggleBookmark: (b: Omit<Bookmark, "id" | "createdAt">) => void;
+  addNote: (title: string, body: string) => void; deleteNote: (id: string) => void;
+  addPlan: (title: string, date: string, kind: PlanItem["kind"]) => void; deletePlan: (id: string) => void;
+  ready: boolean;
+}
+const C = createContext<Ctx | null>(null);
+const NOT_CONFIGURED = "Accounts are not configured yet. Add Supabase keys to .env.local — see docs/GO_LIVE.md";
+function mapErr(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes("invalid login credentials")) return "Email or password is incorrect";
+  if (m.includes("already registered") || m.includes("already exists")) return "An account with this email already exists. Try logging in";
+  if (m.includes("email not confirmed")) return "Please verify your email first — check your inbox for the confirmation link";
+  if (m.includes("password should be") || m.includes("weak password")) return "Password is too weak — use at least 6 characters";
+  if (m.includes("rate limit") || m.includes("too many")) return "Too many attempts. Wait a minute and try again";
+  if (m.includes("fetch") || m.includes("network")) return "Could not reach the server. Check your connection and try again";
+  return msg;
+}
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfileS] = useState<Profile>({ classLevel: "", session: "2026–27", subjects: [], goal: "" });
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [plan, setPlan] = useState<PlanItem[]>([]);
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const subjectIds = useRef<Map<string, string>>(new Map());
+  const uid = user?.id;
+
+  const loadUserData = useCallback(async (u: { id: string; email: string; name: string }) => {
+    if (!supabase) return;
+    const { data: prof } = await supabase.from("profiles").select("*").eq("id", u.id).single();
+    let role: Role = "student";
+    let slugs: string[] = [];
+    if (prof) {
+      role = (prof.role as Role) || "student";
+      slugs = (prof.subject_slugs as string[]) || [];
+      setProfileS({ classLevel: prof.class_level ? String(prof.class_level) as Profile["classLevel"] : "", session: prof.academic_session || "2026–27", subjects: slugs, goal: prof.goal || "" });
+    } else {
+      await supabase.from("profiles").insert({ id: u.id, full_name: u.name, role: "student", subject_slugs: [] });
+    }
+    if (slugs.length === 0) {
+      const { data: enrol } = await supabase.from("student_subjects").select("subject_id, subjects(slug)").eq("user_id", u.id);
+      const fromEnrol = ((enrol || []) as unknown as { subjects: { slug: string } | null }[]).map(r => r.subjects?.slug).filter(Boolean) as string[];
+      if (fromEnrol.length) { slugs = fromEnrol; setProfileS(p => ({ ...p, subjects: fromEnrol })); }
+    }
+    setUser({ id: u.id, name: u.name || prof?.full_name || u.email.split("@")[0], email: u.email, role });
+    const [bm, nt, pl, nf] = await Promise.all([
+      supabase.from("bookmarks").select("*").eq("user_id", u.id).order("created_at", { ascending: false }),
+      supabase.from("personal_notes").select("*").eq("user_id", u.id).order("created_at", { ascending: false }),
+      supabase.from("study_plans").select("*").eq("user_id", u.id).order("planned_on", { ascending: true }),
+      supabase.from("notifications").select("*").or(`user_id.eq.${u.id},user_id.is.null`).order("created_at", { ascending: false }).limit(20),
+    ]);
+    setBookmarks((bm.data || []).map((r: Record<string, unknown>) => ({ id: String(r.id), title: String(r.title || ""), href: String(r.href || ""), kind: String(r.kind || ""), createdAt: String(r.created_at || "") })));
+    setNotes((nt.data || []).map((r: Record<string, unknown>) => ({ id: String(r.id), title: String(r.title || ""), body: String(r.body || ""), createdAt: String(r.created_at || "") })));
+    setPlan((pl.data || []).map((r: Record<string, unknown>) => ({ id: String(r.id), title: String(r.title || ""), date: String(r.planned_on || "").slice(0, 10), kind: (r.kind as PlanItem["kind"]) || "study" })));
+    setNotifications((nf.data || []).map((r: Record<string, unknown>) => ({ id: String(r.id), title: String(r.title || ""), body: String(r.body || ""), createdAt: String(r.created_at || "") })));
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) { setReady(true); return; }
+    supabase.from("subjects").select("id,slug").then(({ data }) => { subjectIds.current = new Map((data || []).map((s: { slug: string; id: string }) => [s.slug, s.id])); });
+    supabase.auth.getSession().then(async ({ data }) => {
+      const u = data.session?.user;
+      if (u) await loadUserData({ id: u.id, email: u.email || "", name: (u.user_metadata?.full_name as string) || "" });
+      setReady(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange(async (_e, session) => {
+      const u = session?.user;
+      if (u) await loadUserData({ id: u.id, email: u.email || "", name: (u.user_metadata?.full_name as string) || "" });
+      else { setUser(null); setBookmarks([]); setNotes([]); setPlan([]); setNotifications([]); setProfileS({ classLevel: "", session: "2026–27", subjects: [], goal: "" }); }
+      setReady(true);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [loadUserData]);
+
+  const signIn = async (email: string, password: string): Promise<string | null> => {
+    if (!supabase) return NOT_CONFIGURED;
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    return error ? mapErr(error.message) : null;
+  };
+  const signUp = async (name: string, email: string, password: string): Promise<SignUpResult> => {
+    if (!supabase) return { error: NOT_CONFIGURED, needsVerification: false };
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(), password,
+      options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding` },
+    });
+    if (error) return { error: mapErr(error.message), needsVerification: false };
+    return { error: null, needsVerification: !data.session };
+  };
+  const signInWithGoogle = async (): Promise<string | null> => {
+    if (!supabase) return NOT_CONFIGURED;
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=/dashboard` } });
+    return error ? mapErr(error.message) : null;
+  };
+  const sendReset = async (email: string): Promise<string | null> => {
+    if (!supabase) return NOT_CONFIGURED;
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/auth/callback?next=/reset-password` });
+    return error ? mapErr(error.message) : null;
+  };
+  const updatePassword = async (password: string): Promise<string | null> => {
+    if (!supabase) return NOT_CONFIGURED;
+    const { error } = await supabase.auth.updateUser({ password });
+    return error ? mapErr(error.message) : null;
+  };
+  const logout = async () => { if (supabase) await supabase.auth.signOut(); setUser(null); };
+
+  const setProfile = (p: Profile) => {
+    setProfileS(p);
+    if (!supabase || !uid) return;
+    void (async () => {
+      await supabase.from("profiles").update({ class_level: p.classLevel ? parseInt(p.classLevel, 10) : null, academic_session: p.session, goal: p.goal, subject_slugs: p.subjects }).eq("id", uid);
+      if (subjectIds.current.size === 0) {
+        const { data } = await supabase.from("subjects").select("id,slug");
+        subjectIds.current = new Map((data || []).map((s: { slug: string; id: string }) => [s.slug, s.id]));
+      }
+      const ids = p.subjects.map(s => subjectIds.current.get(s)).filter(Boolean) as string[];
+      await supabase.from("student_subjects").delete().eq("user_id", uid);
+      if (ids.length) await supabase.from("student_subjects").insert(ids.map(id => ({ user_id: uid, subject_id: id })));
+    })();
+  };
+  const toggleBookmark = (b: Omit<Bookmark, "id" | "createdAt">) => {
+    const existing = bookmarks.find(x => x.href === b.href);
+    if (existing) {
+      setBookmarks(prev => prev.filter(x => x.id !== existing.id));
+      if (supabase && uid) void supabase.from("bookmarks").delete().eq("id", existing.id);
+    } else if (supabase && uid) {
+      void supabase.from("bookmarks").insert({ user_id: uid, title: b.title, href: b.href, kind: b.kind }).select("*").single()
+        .then(({ data }) => { if (data) setBookmarks(prev => [{ id: String(data.id), title: b.title, href: b.href, kind: b.kind, createdAt: String(data.created_at || "") }, ...prev]); });
+    }
+  };
+  const addNote = (title: string, body: string) => {
+    if (!supabase || !uid) return;
+    void supabase.from("personal_notes").insert({ user_id: uid, title, body }).select("*").single()
+      .then(({ data }) => { if (data) setNotes(prev => [{ id: String(data.id), title, body, createdAt: String(data.created_at || "") }, ...prev]); });
+  };
+  const deleteNote = (id: string) => { setNotes(prev => prev.filter(x => x.id !== id)); if (supabase) void supabase.from("personal_notes").delete().eq("id", id); };
+  const addPlan = (title: string, date: string, kind: PlanItem["kind"]) => {
+    if (!supabase || !uid) return;
+    void supabase.from("study_plans").insert({ user_id: uid, title, planned_on: date, kind }).select("*").single()
+      .then(({ data }) => { if (data) setPlan(prev => [...prev, { id: String(data.id), title, date, kind }]); });
+  };
+  const deletePlan = (id: string) => { setPlan(prev => prev.filter(x => x.id !== id)); if (supabase) void supabase.from("study_plans").delete().eq("id", id); };
+
+  return (
+    <C.Provider value={{ configured: isSupabaseConfigured, user, profile, bookmarks, notes, plan, notifications, signIn, signUp, signInWithGoogle, sendReset, updatePassword, logout, setProfile, toggleBookmark, addNote, deleteNote, addPlan, deletePlan, ready }}>
+      {children}
+    </C.Provider>
+  );
+}
+export const useStore = () => { const c = useContext(C); if (!c) throw new Error("useStore outside provider"); return c; };
