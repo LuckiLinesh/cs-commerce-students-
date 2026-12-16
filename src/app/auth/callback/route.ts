@@ -10,6 +10,12 @@ function safeNext(raw: string | null): string {
   return raw;
 }
 
+/** Relative redirect keeps the browser on the public origin even when a reverse proxy
+ *  terminates TLS and the internal request URL contains a private host/port. */
+function redirect(location: string): NextResponse {
+  return new NextResponse(null, { status: 307, headers: { location } });
+}
+
 /** Server-side auth callback: exchanges the one-time code (PKCE) or token hash for a session
  *  and sets the session cookies on the response. Handles email confirmation, Google OAuth
  *  and password-recovery redirects. Redirect targets are restricted to same-origin paths. */
@@ -39,10 +45,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  if (failed) {
-    const fail = new URL("/login", url.origin);
-    fail.searchParams.set("auth_error", "1");
-    return NextResponse.redirect(fail);
-  }
-  return NextResponse.redirect(new URL(next, url.origin));
+  if (failed) return redirect("/login?auth_error=1");
+  return redirect(next);
 }
