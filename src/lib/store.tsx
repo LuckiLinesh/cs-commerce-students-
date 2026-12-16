@@ -17,7 +17,8 @@ interface Ctx {
   ready: boolean;
 }
 const C = createContext<Ctx | null>(null);
-const NOT_CONFIGURED = "Accounts are not configured yet. Add Supabase keys to .env.local — see docs/GO_LIVE.md";
+const NOT_CONFIGURED = "Accounts are temporarily unavailable. Please try again shortly.";
+const EMPTY_PROFILE: Profile = { classLevel: "", session: "2026–27", subjects: [], goal: "", subjectsByClass: { "11": [], "12": [] }, compact: false, theme: "Midnight navy" };
 function mapErr(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("invalid login credentials")) return "Email or password is incorrect";
@@ -31,7 +32,7 @@ function mapErr(msg: string): string {
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfileS] = useState<Profile>({ classLevel: "", session: "2026–27", subjects: [], goal: "" });
+  const [profile, setProfileS] = useState<Profile>(EMPTY_PROFILE);
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [plan, setPlan] = useState<PlanItem[]>([]);
@@ -47,7 +48,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (prof) {
       role = (prof.role as Role) || "student";
       slugs = (prof.subject_slugs as string[]) || [];
-      setProfileS({ classLevel: prof.class_level ? String(prof.class_level) as Profile["classLevel"] : "", session: prof.academic_session || "2026–27", subjects: slugs, goal: prof.goal || "" });
+      const profCls = prof.class_level ? String(prof.class_level) as Profile["classLevel"] : "";
+      const byClass: Partial<Record<"11" | "12", string[]>> = {
+        "11": ((prof.subject_slugs_11 as string[]) || []),
+        "12": ((prof.subject_slugs_12 as string[]) || []),
+      };
+      if (profCls && slugs.length) byClass[profCls] = slugs;
+      setProfileS({
+        classLevel: profCls,
+        session: prof.academic_session || "2026–27",
+        subjects: slugs,
+        goal: prof.goal || "",
+        subjectsByClass: byClass,
+        compact: Boolean(prof.compact_cards),
+        theme: (prof.theme as string) || "Midnight navy",
+      });
     } else {
       await supabase.from("profiles").insert({ id: u.id, full_name: u.name, role: "student", subject_slugs: [] });
     }
@@ -80,7 +95,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange(async (_e, session) => {
       const u = session?.user;
       if (u) await loadUserData({ id: u.id, email: u.email || "", name: (u.user_metadata?.full_name as string) || "" });
-      else { setUser(null); setBookmarks([]); setNotes([]); setPlan([]); setNotifications([]); setProfileS({ classLevel: "", session: "2026–27", subjects: [], goal: "" }); }
+      else { setUser(null); setBookmarks([]); setNotes([]); setPlan([]); setNotifications([]); setProfileS(EMPTY_PROFILE); }
       setReady(true);
     });
     return () => sub.subscription.unsubscribe();
@@ -118,10 +133,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const logout = async () => { if (supabase) await supabase.auth.signOut(); setUser(null); };
 
   const setProfile = (p: Profile) => {
-    setProfileS(p);
+    // Keep picks for the active class in sync, and never wipe the other class's picks.
+    const prevByClass = p.subjectsByClass || profile.subjectsByClass || { "11": [], "12": [] };
+    const activeCls: "11" | "12" = p.classLevel || "11";
+    const byClass = { ...prevByClass, [activeCls]: p.subjects };
+    const merged: Profile = { ...profile, ...p, subjectsByClass: byClass, compact: p.compact ?? profile.compact ?? false, theme: p.theme ?? profile.theme ?? "Midnight navy" };
+    setProfileS(merged);
     if (!supabase || !uid) return;
     void (async () => {
-      await supabase.from("profiles").update({ class_level: p.classLevel ? parseInt(p.classLevel, 10) : null, academic_session: p.session, goal: p.goal, subject_slugs: p.subjects }).eq("id", uid);
+      await supabase.from("profiles").update({
+        class_level: merged.classLevel ? parseInt(merged.classLevel, 10) : null,
+        academic_session: merged.session,
+        goal: merged.goal,
+        subject_slugs: merged.subjects,
+        subject_slugs_11: byClass["11"] || [],
+        subject_slugs_12: byClass["12"] || [],
+        compact_cards: Boolean(merged.compact),
+        theme: merged.theme || "Midnight navy",
+      }).eq("id", uid);
       if (subjectIds.current.size === 0) {
         const { data } = await supabase.from("subjects").select("id,slug");
         subjectIds.current = new Map((data || []).map((s: { slug: string; id: string }) => [s.slug, s.id]));

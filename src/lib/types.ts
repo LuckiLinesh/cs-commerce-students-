@@ -2,7 +2,7 @@ export type Role = "student" | "admin";
 export type ClassLevel = "11" | "12";
 export type SubjectCategory = "academic" | "skill" | "language";
 export interface User { id: string; name: string; email: string; role: Role; }
-export interface Profile { classLevel: ClassLevel | ""; session: string; subjects: string[]; goal: string; }
+export interface Profile { classLevel: ClassLevel | ""; session: string; subjects: string[]; goal: string; subjectsByClass?: Partial<Record<ClassLevel, string[]>>; compact?: boolean; theme?: string; }
 export interface SubjectDef {
   slug: string; name: string; code?: string; category: SubjectCategory; optional?: boolean;
   classes: ClassLevel[]; blurb: string; accent: string; // tailwind-safe full class strings stored in SUBJECT_ACCENTS
