@@ -4,14 +4,23 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogoMark } from "@/components/Logo";
 import GoogleButton, { OrDivider } from "@/components/GoogleButton";
+import Turnstile from "@/components/Turnstile";
 import { useStore } from "@/lib/store";
+import { captchaEnabled } from "@/lib/captcha";
 export default function Login() {
   const { signIn, signInWithGoogle, configured } = useStore(); const router = useRouter();
   const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(""); const [captchaKey, setCaptchaKey] = useState(0);
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault(); setErr(""); setBusy(true);
-    const error = await signIn(email, pw); setBusy(false);
-    if (error) { setErr(error); return; }
+    e.preventDefault(); setErr("");
+    if (captchaEnabled && !captchaToken) { setErr("Please complete the verification check"); return; }
+    setBusy(true);
+    const error = await signIn(email, pw, captchaToken || undefined); setBusy(false);
+    if (error) {
+      setErr(error);
+      if (captchaEnabled) { setCaptchaToken(""); setCaptchaKey(k => k + 1); }
+      return;
+    }
     router.push("/dashboard");
   };
   const google = async () => { setErr(""); const error = await signInWithGoogle(); if (error) setErr(error); };
@@ -35,6 +44,7 @@ export default function Login() {
           <label className="label mt-4" htmlFor="pw">Password</label>
           <input id="pw" className="input" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Your password" required />
           <div className="mt-3 text-right"><Link href="/forgot-password" className="text-xs font-semibold text-cyan-300 hover:text-cyan-100">Forgot password?</Link></div>
+          <Turnstile key={captchaKey} onToken={setCaptchaToken} />
           <button className="btn-primary mt-4 w-full justify-center" type="submit" disabled={!configured || busy}>{busy ? "Logging in…" : "Continue with email"}</button>
         </form>
         <p className="mt-5 text-center text-sm text-slate-300">New to CS? <Link href="/signup" className="font-bold text-cyan-300">Create an account</Link></p>

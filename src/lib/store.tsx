@@ -5,10 +5,10 @@ import { supabase, isSupabaseConfigured } from "./supabase";
 type SignUpResult = { error: string | null; needsVerification: boolean };
 interface Ctx {
   configured: boolean; user: User | null; profile: Profile; bookmarks: Bookmark[]; notes: Note[]; plan: PlanItem[]; notifications: AppNotification[];
-  signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (name: string, email: string, password: string) => Promise<SignUpResult>;
+  signIn: (email: string, password: string, captchaToken?: string) => Promise<string | null>;
+  signUp: (name: string, email: string, password: string, captchaToken?: string) => Promise<SignUpResult>;
   signInWithGoogle: () => Promise<string | null>;
-  sendReset: (email: string) => Promise<string | null>;
+  sendReset: (email: string, captchaToken?: string) => Promise<string | null>;
   updatePassword: (password: string) => Promise<string | null>;
   logout: () => Promise<void>;
   setProfile: (p: Profile) => void; toggleBookmark: (b: Omit<Bookmark, "id" | "createdAt">) => void;
@@ -24,7 +24,7 @@ function mapErr(msg: string): string {
   if (m.includes("invalid login credentials")) return "Email or password is incorrect";
   if (m.includes("already registered") || m.includes("already exists")) return "An account with this email already exists. Try logging in";
   if (m.includes("email not confirmed")) return "Please verify your email first — check your inbox for the confirmation link";
-  if (m.includes("password should be") || m.includes("weak password")) return "Password is too weak — use at least 6 characters";
+  if (m.includes("password should be") || m.includes("weak password")) return "Password is too weak — use at least 8 characters";
   if (m.includes("rate limit") || m.includes("too many")) return "Too many attempts. Wait a minute and try again";
   if (m.includes("fetch") || m.includes("network")) return "Could not reach the server. Check your connection and try again";
   return msg;
@@ -101,16 +101,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, [loadUserData]);
 
-  const signIn = async (email: string, password: string): Promise<string | null> => {
+  const signIn = async (email: string, password: string, captchaToken?: string): Promise<string | null> => {
     if (!supabase) return NOT_CONFIGURED;
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password, options: captchaToken ? { captchaToken } : undefined });
     return error ? mapErr(error.message) : null;
   };
-  const signUp = async (name: string, email: string, password: string): Promise<SignUpResult> => {
+  const signUp = async (name: string, email: string, password: string, captchaToken?: string): Promise<SignUpResult> => {
     if (!supabase) return { error: NOT_CONFIGURED, needsVerification: false };
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(), password,
-      options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding` },
+      options: {
+        data: { full_name: name.trim() },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
+        ...(captchaToken ? { captchaToken } : {}),
+      },
     });
     if (error) return { error: mapErr(error.message), needsVerification: false };
     return { error: null, needsVerification: !data.session };
@@ -120,9 +124,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=/dashboard` } });
     return error ? mapErr(error.message) : null;
   };
-  const sendReset = async (email: string): Promise<string | null> => {
+  const sendReset = async (email: string, captchaToken?: string): Promise<string | null> => {
     if (!supabase) return NOT_CONFIGURED;
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/auth/callback?next=/reset-password` });
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+      ...(captchaToken ? { captchaToken } : {}),
+    });
     return error ? mapErr(error.message) : null;
   };
   const updatePassword = async (password: string): Promise<string | null> => {

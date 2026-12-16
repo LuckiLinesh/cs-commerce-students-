@@ -5,20 +5,28 @@ import { useRouter } from "next/navigation";
 import { MailCheck } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import GoogleButton, { OrDivider } from "@/components/GoogleButton";
+import Turnstile from "@/components/Turnstile";
 import { useStore } from "@/lib/store";
+import { captchaEnabled } from "@/lib/captcha";
 export default function Signup() {
   const { signUp, signInWithGoogle, configured } = useStore(); const router = useRouter();
   const [name, setName] = useState(""); const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [pw2, setPw2] = useState("");
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false); const [verifyEmail, setVerifyEmail] = useState("");
+  const [captchaToken, setCaptchaToken] = useState(""); const [captchaKey, setCaptchaKey] = useState(0);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
     if (name.trim().length < 2) return setErr("Please enter your full name");
     if (!email.includes("@")) return setErr("Please enter a valid email address");
-    if (pw.length < 6) return setErr("Password must be at least 6 characters");
+    if (pw.length < 8) return setErr("Password must be at least 8 characters");
     if (pw !== pw2) return setErr("Passwords do not match");
+    if (captchaEnabled && !captchaToken) return setErr("Please complete the verification check");
     setBusy(true);
-    const res = await signUp(name, email, pw); setBusy(false);
-    if (res.error) { setErr(res.error); return; }
+    const res = await signUp(name, email, pw, captchaToken || undefined); setBusy(false);
+    if (res.error) {
+      setErr(res.error);
+      if (captchaEnabled) { setCaptchaToken(""); setCaptchaKey(k => k + 1); }
+      return;
+    }
     if (res.needsVerification) { setVerifyEmail(email.trim()); return; }
     router.push("/onboarding");
   };
@@ -52,9 +60,10 @@ export default function Signup() {
               <label className="label mt-4" htmlFor="email">Email</label>
               <input id="email" className="input" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@school.edu" required />
               <label className="label mt-4" htmlFor="pw">Password</label>
-              <input id="pw" className="input" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="At least 6 characters" required />
+              <input id="pw" className="input" type="password" autoComplete="new-password" minLength={8} value={pw} onChange={e => setPw(e.target.value)} placeholder="At least 8 characters" required />
               <label className="label mt-4" htmlFor="pw2">Confirm password</label>
-              <input id="pw2" className="input" type="password" autoComplete="new-password" value={pw2} onChange={e => setPw2(e.target.value)} placeholder="Repeat password" required />
+              <input id="pw2" className="input" type="password" autoComplete="new-password" minLength={8} value={pw2} onChange={e => setPw2(e.target.value)} placeholder="Repeat password" required />
+              <Turnstile key={captchaKey} onToken={setCaptchaToken} />
               <button className="btn-primary mt-6 w-full justify-center" type="submit" disabled={!configured || busy}>{busy ? "Creating account…" : "Continue with email"}</button>
             </form>
             <p className="mt-4 text-center text-xs text-slate-400">We’ll email you a confirmation link to verify this address</p>

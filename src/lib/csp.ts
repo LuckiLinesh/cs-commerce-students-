@@ -7,6 +7,8 @@ const SUPABASE_WS = "wss://gpaaftblnwmhhhrawwoa.supabase.co";
  * `meta` omits directives browsers ignore inside <meta> (frame-ancestors, report-uri, sandbox).
  */
 export function buildCsp(nonce: string, mode: "header" | "meta" = "header"): string {
+  // The Turnstile challenge runs in a Cloudflare iframe only when captcha is configured.
+  const captchaFrame = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challenges.cloudflare.com" : "";
   const directives = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
@@ -16,7 +18,7 @@ export function buildCsp(nonce: string, mode: "header" | "meta" = "header"): str
     `connect-src 'self' ${SUPABASE_HOST} ${SUPABASE_WS}`,
     "media-src 'self' blob: data:",
     "worker-src 'self' blob:",
-    "frame-src 'self'",
+    `frame-src 'self'${captchaFrame}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
