@@ -44,7 +44,7 @@ export default function SubjectPage() {
 
       <h2 className="mt-10 font-display text-2xl font-bold text-white">Chapters</h2>
       <div className="mt-4"><EmptyState title="Chapter content coming soon" body="Chapters for this subject will appear here as CS publishes them. The chapter page template — overview, notes, revision, MCQs, PYQs, solutions and tests — is already built and waiting." cta="Preview the chapter page layout" href={`/classes/${cls}/subjects/${slug}/chapters/preview`} /></div>
-      <p className="mt-4 text-center text-xs text-slate-400">No chapters are invented or pre-filled. Syllabus order will follow verified CBSE/session structure when content is added in Admin.</p>
+      <p className="mt-4 text-center text-xs text-slate-400">Chapters are published subject by subject across the academic session.</p>
     </section>
   );
 }

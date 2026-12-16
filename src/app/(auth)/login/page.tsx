@@ -23,7 +23,7 @@ export default function Login() {
         <p className="mt-1 text-center text-sm text-slate-300">Your subjects, planner and notes — on every device</p>
         {!configured && (
           <p role="alert" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-100">
-            Accounts are being set up. Add the Supabase keys to <code className="font-semibold">.env.local</code> and restart — see <code className="font-semibold">docs/GO_LIVE.md</code>
+            Accounts are temporarily unavailable. Please try again shortly.
           </p>
         )}
         {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}

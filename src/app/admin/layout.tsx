@@ -15,8 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="glass rounded-[28px] p-9">
         <ShieldAlert className="mx-auto text-rose-300" size={40} />
         <h1 className="mt-4 font-display text-3xl font-extrabold text-white">Admins only</h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">You’re signed in as a student ({user.email}), so the admin area is locked. In production this is enforced by database row-level security + role checks — students can never reach these routes or data.</p>
-        <p className="mt-4 rounded-2xl bg-white/[0.04] px-4 py-3 text-xs text-slate-300">To become an admin, run the promote-account SQL in <span className="font-bold text-white">docs/GO_LIVE.md</span> for your email, then log in again.</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">You’re signed in as a student ({user.email}), so this area isn’t available. If you need admin access, contact the CS team.</p>
         <Link href="/dashboard" className="btn-primary mt-6 text-sm">Back to my dashboard</Link>
       </div>
     </section>

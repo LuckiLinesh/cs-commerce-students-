@@ -47,7 +47,7 @@ export default function ChapterPage() {
       </div>
       <div className="glass-soft mt-8 grid gap-4 rounded-3xl p-6 text-sm text-slate-300 sm:grid-cols-3">
         <p><span className="font-bold text-white">You’re seeing an empty chapter.</span> CS ships zero invented notes or questions in v1.</p>
-        <p><span className="font-bold text-white">How content lands:</span> Admin → Chapters → add notes/questions → publish → students see them here instantly.</p>
+        <p><span className="font-bold text-white">Published material:</span> notes, questions and revision resources for this chapter will appear here once they are released.</p>
         <p><span className="font-bold text-white">Progress:</span> chapter completion tracking hooks into these tabs once content exists.</p>
       </div>
     </section>
