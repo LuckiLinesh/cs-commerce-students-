@@ -6,14 +6,35 @@ import { EmptyState } from "@/components/ui";
 export default function Planner() {
   const { plan, addPlan, deletePlan } = useStore();
   const [title, setTitle] = useState(""); const [date, setDate] = useState(""); const [kind, setKind] = useState<"study"|"revision"|"test">("study");
+  const [errors, setErrors] = useState<{ title?: string; date?: string }>({});
+  const today = new Date().toLocaleDateString("en-CA");
   const sorted = [...plan].sort((a, b) => a.date.localeCompare(b.date));
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const next: { title?: string; date?: string } = {};
+    if (!title.trim()) next.title = "Add a session name";
+    if (!date) next.date = "Pick a date";
+    else if (date < today) next.date = "Pick today or a future date";
+    setErrors(next);
+    if (next.title || next.date) return;
+    addPlan(title.trim(), date, kind);
+    setTitle(""); setDate("");
+  };
   return (
     <div>
       <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><CalendarDays size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Study planner</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a3a9b8]">Plan study, revision and test sessions in date order. Saved to your account and synced across your devices</p>
-      <form className="dash-panel mt-6 grid gap-4 p-6 sm:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={e => { e.preventDefault(); if (title.trim() && date) { addPlan(title.trim(), date, kind); setTitle(""); setDate(""); } }}>
-        <div><label className="dash-label" htmlFor="t">Session</label><input id="t" className="dash-input" value={title} onChange={e => setTitle(e.target.value)} placeholder="Accountancy — journal practice" required /></div>
-        <div><label className="dash-label" htmlFor="d">Date</label><input id="d" className="dash-input [color-scheme:dark]" type="date" value={date} onChange={e => setDate(e.target.value)} required /></div>
+      <form className="dash-panel mt-6 grid gap-4 p-6 sm:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={submit} noValidate>
+        <div>
+          <label className="dash-label" htmlFor="t">Session</label>
+          <input id="t" className="dash-input" value={title} onChange={e => { setTitle(e.target.value); if (errors.title) setErrors(p => ({ ...p, title: undefined })); }} placeholder="Accountancy — journal practice" aria-invalid={Boolean(errors.title)} aria-describedby={errors.title ? "t-err" : undefined} />
+          {errors.title && <p id="t-err" role="alert" className="mt-1.5 text-xs text-rose-300">{errors.title}</p>}
+        </div>
+        <div>
+          <label className="dash-label" htmlFor="d">Date</label>
+          <input id="d" className="dash-input [color-scheme:dark]" type="date" min={today} value={date} onChange={e => { setDate(e.target.value); if (errors.date) setErrors(p => ({ ...p, date: undefined })); }} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? "d-err" : undefined} />
+          {errors.date && <p id="d-err" role="alert" className="mt-1.5 text-xs text-rose-300">{errors.date}</p>}
+        </div>
         <div><label className="dash-label" htmlFor="k">Type</label><select id="k" className="dash-input" value={kind} onChange={e => setKind(e.target.value as typeof kind)}><option value="study">Study</option><option value="revision">Revision</option><option value="test">Test</option></select></div>
         <button className="dash-btn-primary self-end" type="submit">Add session</button>
       </form>

@@ -6,12 +6,22 @@ import { EmptyState } from "@/components/ui";
 export default function Notes() {
   const { notes, addNote, deleteNote } = useStore();
   const [title, setTitle] = useState(""); const [body, setBody] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) { setErr("Add a note title"); return; }
+    addNote(title.trim(), body.trim()); setTitle(""); setBody(""); setErr(null);
+  };
   return (
     <div>
       <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><NotebookPen size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> My notes</h1>
       <p className="mt-2 max-w-2xl text-sm text-[#a3a9b8]">Your own notes, separate from CS chapter content. Saved to your account</p>
-      <form className="dash-panel mt-6 space-y-4 p-6" onSubmit={e => { e.preventDefault(); if (title.trim()) { addNote(title.trim(), body.trim()); setTitle(""); setBody(""); } }}>
-        <div><label className="dash-label" htmlFor="nt">Note title</label><input id="nt" className="dash-input" value={title} onChange={e => setTitle(e.target.value)} placeholder="Doubts to ask in class" required /></div>
+      <form className="dash-panel mt-6 space-y-4 p-6" onSubmit={submit} noValidate>
+        <div>
+          <label className="dash-label" htmlFor="nt">Note title</label>
+          <input id="nt" className="dash-input" value={title} onChange={e => { setTitle(e.target.value); if (err) setErr(null); }} placeholder="Doubts to ask in class" aria-invalid={Boolean(err)} aria-describedby={err ? "nt-err" : undefined} />
+          {err && <p id="nt-err" role="alert" className="mt-1.5 text-xs text-rose-300">{err}</p>}
+        </div>
         <div><label className="dash-label" htmlFor="nb">Note</label><textarea id="nb" className="dash-input min-h-24" value={body} onChange={e => setBody(e.target.value)} placeholder="Write in your own words" /></div>
         <button className="dash-btn-primary" type="submit">Save note</button>
       </form>
