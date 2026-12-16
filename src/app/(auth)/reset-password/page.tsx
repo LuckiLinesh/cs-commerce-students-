@@ -10,7 +10,7 @@ export default function Reset() {
   const [pw, setPw] = useState(""); const [pw2, setPw2] = useState(""); const [done, setDone] = useState(false); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
-    if (pw.length < 6) return setErr("Password must be at least 6 characters");
+    if (pw.length < 8) return setErr("Password must be at least 8 characters");
     if (pw !== pw2) return setErr("Passwords do not match");
     setBusy(true);
     const error = await updatePassword(pw); setBusy(false);
@@ -27,7 +27,7 @@ export default function Reset() {
         : !user ? (<p className="mt-3 text-center text-sm leading-relaxed text-slate-300">This page needs a valid reset link from your email. <Link href="/forgot-password" className="font-bold text-cyan-300">Request a new link</Link></p>)
         : (<form onSubmit={submit}>{err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
           <label className="label mt-6" htmlFor="pw">New password</label>
-          <input id="pw" className="input" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="At least 6 characters" required />
+          <input id="pw" className="input" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="At least 8 characters" minLength={8} required />
           <label className="label mt-4" htmlFor="pw2">Confirm new password</label>
           <input id="pw2" className="input" type="password" autoComplete="new-password" value={pw2} onChange={e => setPw2(e.target.value)} placeholder="Repeat password" required />
           <button className="btn-primary mt-6 w-full justify-center" type="submit" disabled={busy}>{busy ? "Updating…" : "Update password"}</button></form>)}

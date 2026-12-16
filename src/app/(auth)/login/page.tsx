@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogoMark } from "@/components/Logo";
 import GoogleButton, { OrDivider } from "@/components/GoogleButton";
@@ -11,6 +11,11 @@ export default function Login() {
   const { signIn, signInWithGoogle, configured } = useStore(); const router = useRouter();
   const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(""); const [captchaKey, setCaptchaKey] = useState(0);
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("auth_error") === "1") setNotice("That sign-in link is invalid or has expired. Please try again.");
+  }, []);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
     if (captchaEnabled && !captchaToken) { setErr("Please complete the verification check"); return; }
@@ -21,7 +26,9 @@ export default function Login() {
       if (captchaEnabled) { setCaptchaToken(""); setCaptchaKey(k => k + 1); }
       return;
     }
-    router.push("/dashboard");
+    const raw = new URLSearchParams(window.location.search).get("next");
+    const next = raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\") ? raw : "/dashboard";
+    router.push(next);
   };
   const google = async () => { setErr(""); const error = await signInWithGoogle(); if (error) setErr(error); };
   return (
@@ -35,6 +42,7 @@ export default function Login() {
             Accounts are temporarily unavailable. Please try again shortly.
           </p>
         )}
+        {notice && !err && <p role="status" className="mt-4 rounded-2xl border border-cyan-300/30 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">{notice}</p>}
         {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
         <div className="mt-6"><GoogleButton onClick={google} disabled={!configured || busy} /></div>
         <OrDivider />
