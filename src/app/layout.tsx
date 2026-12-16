@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
+import { buildCsp } from "@/lib/csp";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
@@ -10,9 +12,17 @@ export const metadata: Metadata = {
   description: "CS is a premium CBSE learning platform for Class 11 and 12 commerce students: Accountancy, Business Studies, Economics, English, Maths and more.",
   icons: { icon: "/brand/cs-app-icon.svg", apple: "/brand/cs-app-icon.svg" },
 };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Reading request headers makes every route dynamic so Next.js can attach the
+  // per-request CSP nonce from middleware to its scripts. The <meta> policy keeps
+  // the strict CSP enforced even when a hosting proxy rewrites response headers.
+  const h = await headers();
+  const nonce = h.get("x-nonce") ?? "";
   return (
     <html lang="en">
+      <head>
+        {nonce ? <meta httpEquiv="Content-Security-Policy" content={buildCsp(nonce, "meta")} /> : null}
+      </head>
       <body className="min-h-screen">
         <StoreProvider>
           <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
