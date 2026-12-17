@@ -1,14 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { LogoMark } from "@/components/Logo";
 import GoogleButton, { OrDivider } from "@/components/GoogleButton";
 import Turnstile from "@/components/Turnstile";
 import { useStore } from "@/lib/store";
 import { captchaEnabled } from "@/lib/captcha";
 export default function Login() {
-  const { signIn, signInWithGoogle, configured } = useStore(); const router = useRouter();
+  const { signIn, signInWithGoogle, configured } = useStore();
   const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(""); const [captchaKey, setCaptchaKey] = useState(0);
   const [notice, setNotice] = useState("");
@@ -18,6 +17,9 @@ export default function Login() {
   }, []);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
+    if (!email.trim()) { setErr("Please enter your email address"); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setErr("Please enter a valid email address"); return; }
+    if (!pw) { setErr("Please enter your password"); return; }
     if (captchaEnabled && !captchaToken) { setErr("Please complete the verification check"); return; }
     setBusy(true);
     const error = await signIn(email, pw, captchaToken || undefined); setBusy(false);
@@ -27,8 +29,9 @@ export default function Login() {
       return;
     }
     const raw = new URLSearchParams(window.location.search).get("next");
-    const next = raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\") ? raw : "/dashboard";
-    router.push(next);
+    const next = raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\") && !/[\r\n]/.test(raw) ? raw : "/dashboard";
+    // Full navigation so the server sees the freshly set session cookies immediately.
+    window.location.assign(next);
   };
   const google = async () => { setErr(""); const error = await signInWithGoogle(); if (error) setErr(error); };
   return (
@@ -46,7 +49,7 @@ export default function Login() {
         {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
         <div className="mt-6"><GoogleButton onClick={google} disabled={!configured || busy} /></div>
         <OrDivider />
-        <form onSubmit={submit}>
+        <form onSubmit={submit} noValidate>
           <label className="label" htmlFor="email">Email</label>
           <input id="email" className="input" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@school.edu" required />
           <label className="label mt-4" htmlFor="pw">Password</label>

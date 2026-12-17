@@ -54,7 +54,7 @@ export default function Signup() {
             {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
             <div className="mt-6"><GoogleButton onClick={google} disabled={!configured || busy} /></div>
             <OrDivider />
-            <form onSubmit={submit}>
+            <form onSubmit={submit} noValidate>
               <label className="label" htmlFor="name">Full name</label>
               <input id="name" className="input" autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Aarav Sharma" required />
               <label className="label mt-4" htmlFor="email">Email</label>

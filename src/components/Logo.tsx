@@ -10,12 +10,14 @@ export function LogoMark({ size = 40, tone = "dark", className = "" }: { size?: 
   const raw = useId().replace(/[:]/g, "");
   const gid = `cs-${raw}`;
   const stroke = tone === "mono" ? "currentColor" : `url(#${gid})`;
+  const from = tone === "light" ? "#0b2a4a" : "var(--accent)";
+  const to = tone === "light" ? "#0b2a4a" : "var(--fg)";
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" role="img" aria-label="CS logo" className={className}>
       <defs>
         <linearGradient id={gid} x1="8" y1="12" x2="92" y2="88" gradientUnits="userSpaceOnUse">
-          {tone === "light" ? (<><stop offset="0%" stopColor="#071426" /><stop offset="55%" stopColor="#0E7FB8" /><stop offset="100%" stopColor="#39C6F4" /></>)
-            : (<><stop offset="0%" stopColor="#39C6F4" /><stop offset="55%" stopColor="#A5E8FF" /><stop offset="100%" stopColor="#F5FBFF" /></>)}
+          <stop offset="0%" stopColor={from} />
+          <stop offset="100%" stopColor={to} />
         </linearGradient>
       </defs>
       <path d="M59 27 A30 30 0 1 0 59 73" stroke={stroke} strokeWidth="11" strokeLinecap="round" fill="none" />
@@ -26,10 +28,10 @@ export function LogoMark({ size = 40, tone = "dark", className = "" }: { size?: 
 export function Logo({ tone = "dark", size = 42, withTagline = true }: { tone?: "dark" | "light" | "mono"; size?: number; withTagline?: boolean }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <LogoMark size={size} tone={tone} />
+      <span aria-hidden="true"><LogoMark size={size} tone={tone} /></span>
       <span className="leading-none">
-        <span className={`block text-[22px] font-extrabold tracking-[0.18em] ${tone === "light" ? "text-[#071426]" : "text-white"}`}>CS</span>
-        {withTagline && <span className={`mt-1 block text-[9px] font-semibold tracking-[0.32em] ${tone === "light" ? "text-slate-400" : "text-cyan-200/80"}`}>COMMERCE STUDENTS</span>}
+        <span className={`block text-[22px] font-extrabold tracking-[0.18em] ${tone === "light" ? "text-[#0b2a4a]" : "text-white"}`}>CS</span>
+        {withTagline && <span className={`mt-1 block text-[9px] font-semibold tracking-[0.32em] ${tone === "light" ? "text-slate-400" : "text-[var(--muted)]"}`}>COMMERCE STUDENTS</span>}
       </span>
     </span>
   );

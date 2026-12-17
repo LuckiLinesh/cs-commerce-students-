@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import type { User, Profile, Bookmark, Note, PlanItem, AppNotification, Role } from "./types";
 import { supabase, isSupabaseConfigured } from "./supabase";
+import { applyTheme, normaliseTheme, THEME_KEY } from "./theme";
 type SignUpResult = { error: string | null; needsVerification: boolean };
 interface Ctx {
   configured: boolean; user: User | null; profile: Profile; bookmarks: Bookmark[]; notes: Note[]; plan: PlanItem[]; notifications: AppNotification[];
@@ -18,7 +19,7 @@ interface Ctx {
 }
 const C = createContext<Ctx | null>(null);
 const NOT_CONFIGURED = "Accounts are temporarily unavailable. Please try again shortly.";
-const EMPTY_PROFILE: Profile = { classLevel: "", session: "2026–27", subjects: [], goal: "", subjectsByClass: { "11": [], "12": [] }, compact: false, theme: "Midnight navy" };
+const EMPTY_PROFILE: Profile = { classLevel: "", session: "2026–27", subjects: [], goal: "", subjectsByClass: { "11": [], "12": [] }, compact: false, theme: "system" };
 function mapErr(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("invalid login credentials")) return "Email or password is incorrect";
@@ -61,7 +62,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         goal: prof.goal || "",
         subjectsByClass: byClass,
         compact: Boolean(prof.compact_cards),
-        theme: (prof.theme as string) || "Midnight navy",
+        theme: normaliseTheme(prof.theme),
       });
     } else {
       await supabase.from("profiles").insert({ id: u.id, full_name: u.name, role: "student", subject_slugs: [] });
@@ -71,6 +72,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const fromEnrol = ((enrol || []) as unknown as { subjects: { slug: string } | null }[]).map(r => r.subjects?.slug).filter(Boolean) as string[];
       if (fromEnrol.length) { slugs = fromEnrol; setProfileS(p => ({ ...p, subjects: fromEnrol })); }
     }
+    const mode = normaliseTheme(prof?.theme);
+
+    applyTheme(mode);
+
+    try { window.localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
+
     setUser({ id: u.id, name: u.name || prof?.full_name || u.email.split("@")[0], email: u.email, role });
     const [bm, nt, pl, nf] = await Promise.all([
       supabase.from("bookmarks").select("*").eq("user_id", u.id).order("created_at", { ascending: false }),
@@ -101,23 +108,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, [loadUserData]);
 
+  // Credentials are only ever posted to our own server routes. The server talks to Supabase and
+  // writes the session cookies itself, so no access or refresh token is ever stored by page scripts.
+  const post = async (path: string, payload: Record<string, unknown>): Promise<{ ok: boolean; data: Record<string, unknown> }> => {
+    try {
+      const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      return { ok: res.ok, data };
+    } catch {
+      return { ok: false, data: { error: "Could not reach the server. Check your connection and try again" } };
+    }
+  };
   const signIn = async (email: string, password: string, captchaToken?: string): Promise<string | null> => {
-    if (!supabase) return NOT_CONFIGURED;
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password, options: captchaToken ? { captchaToken } : undefined });
-    return error ? mapErr(error.message) : null;
+    const { ok, data } = await post("/api/auth/login", { email: email.trim(), password, captchaToken });
+    return ok ? null : mapErr(String(data.error || "Could not sign you in"));
   };
   const signUp = async (name: string, email: string, password: string, captchaToken?: string): Promise<SignUpResult> => {
-    if (!supabase) return { error: NOT_CONFIGURED, needsVerification: false };
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(), password,
-      options: {
-        data: { full_name: name.trim() },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
-        ...(captchaToken ? { captchaToken } : {}),
-      },
-    });
-    if (error) return { error: mapErr(error.message), needsVerification: false };
-    return { error: null, needsVerification: !data.session };
+    const { ok, data } = await post("/api/auth/signup", { name: name.trim(), email: email.trim(), password, captchaToken });
+    if (!ok) return { error: mapErr(String(data.error || "Could not create your account")), needsVerification: false };
+    return { error: null, needsVerification: Boolean(data.needsVerification) };
   };
   const signInWithGoogle = async (): Promise<string | null> => {
     if (!supabase) return NOT_CONFIGURED;
@@ -125,26 +134,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return error ? mapErr(error.message) : null;
   };
   const sendReset = async (email: string, captchaToken?: string): Promise<string | null> => {
-    if (!supabase) return NOT_CONFIGURED;
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-      ...(captchaToken ? { captchaToken } : {}),
-    });
-    return error ? mapErr(error.message) : null;
+    const { ok, data } = await post("/api/auth/reset", { email: email.trim(), captchaToken });
+    return ok ? null : mapErr(String(data.error || "Could not send the reset email"));
   };
   const updatePassword = async (password: string): Promise<string | null> => {
-    if (!supabase) return NOT_CONFIGURED;
-    const { error } = await supabase.auth.updateUser({ password });
-    return error ? mapErr(error.message) : null;
+    const { ok, data } = await post("/api/auth/password", { password });
+    return ok ? null : mapErr(String(data.error || "Could not update your password"));
   };
-  const logout = async () => { if (supabase) await supabase.auth.signOut(); setUser(null); };
+  const logout = async () => {
+    // Server-side sign-out revokes the refresh token and clears the cookies before the UI updates.
+    try { await fetch("/api/auth/logout", { method: "POST" }); } catch { /* offline: still clear local state */ }
+    if (supabase) { try { await supabase.auth.signOut({ scope: "local" }); } catch { /* cookie already cleared */ } }
+    setUser(null); setBookmarks([]); setNotes([]); setPlan([]); setNotifications([]); setProfileS(EMPTY_PROFILE);
+  };
 
   const setProfile = (p: Profile) => {
     // Keep picks for the active class in sync, and never wipe the other class's picks.
     const prevByClass = p.subjectsByClass || profile.subjectsByClass || { "11": [], "12": [] };
     const activeCls: "11" | "12" = p.classLevel || "11";
     const byClass = { ...prevByClass, [activeCls]: p.subjects };
-    const merged: Profile = { ...profile, ...p, subjectsByClass: byClass, compact: p.compact ?? profile.compact ?? false, theme: p.theme ?? profile.theme ?? "Midnight navy" };
+    const merged: Profile = { ...profile, ...p, subjectsByClass: byClass, compact: p.compact ?? profile.compact ?? false, theme: p.theme ?? profile.theme ?? "system" };
     setProfileS(merged);
     if (!supabase || !uid) return;
     void (async () => {
@@ -156,7 +165,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         subject_slugs_11: byClass["11"] || [],
         subject_slugs_12: byClass["12"] || [],
         compact_cards: Boolean(merged.compact),
-        theme: merged.theme || "Midnight navy",
+        theme: merged.theme || "system",
       }).eq("id", uid);
       if (subjectIds.current.size === 0) {
         const { data } = await supabase.from("subjects").select("id,slug");

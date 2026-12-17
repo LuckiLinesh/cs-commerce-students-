@@ -4,3 +4,9 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 .embarko-base
+
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+screenshots/

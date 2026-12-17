@@ -1,18 +1,48 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { buildCsp, newNonce } from "@/lib/csp";
+import { can, isAdminPath, isProtectedPath, normaliseRole } from "@/lib/rbac";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://gpaaftblnwmhhhrawwoa.supabase.co";
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_EDfyjOJQDAExTyPvHwFVSg_9qirjbRm";
 
-function isDashboard(path: string) {
-  return path === "/dashboard" || path.startsWith("/dashboard/");
+const SECURITY_HEADERS: Record<string, string> = {
+  "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+};
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/** CSRF / cross-origin guard for state-changing requests. Compares the browser-supplied
+ *  Origin (or Sec-Fetch-Site as a fallback) against the host that actually served the page.
+ *  The app itself only exposes GET routes today; this protects anything added later. */
+function isCrossSiteWrite(request: NextRequest): boolean {
+  if (SAFE_METHODS.has(request.method)) return false;
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") return true;
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host;
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
 }
-function isAdmin(path: string) {
-  return path === "/admin" || path.startsWith("/admin/");
+
+function applyHeaders(response: NextResponse, csp: string, traceId: string) {
+  response.headers.set("content-security-policy", csp);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
+  response.headers.set("x-trace-id", traceId);
+  return response;
 }
 
 export async function middleware(request: NextRequest) {
+  const startedAt = Date.now();
+  const traceId = crypto.randomUUID();
   // Per-request CSP nonce. Next.js reads the CSP request header and attaches
   // this nonce to the framework's inline scripts (pages render dynamically).
   const nonce = newNonce();
@@ -20,66 +50,80 @@ export async function middleware(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("x-trace-id", traceId);
   requestHeaders.set("content-security-policy", csp);
 
   let response = NextResponse.next({ request: { headers: requestHeaders } });
+  const { pathname, search } = request.nextUrl;
+  let userId: string | null = null;
 
-  // Server-side session validation on every request (and cookie refresh for @supabase/ssr).
-  let user: { id: string } | null = null;
-  let role: string | null = null;
-  try {
-    const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON, {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
+  if (isCrossSiteWrite(request)) {
+    response = NextResponse.json({ error: "Cross-site request blocked", traceId }, { status: 403 });
+    applyHeaders(response, csp, traceId);
+  } else {
+    // Server-side session validation on every request (and cookie refresh for @supabase/ssr).
+    try {
+      const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON, {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+            requestHeaders.set(
+              "cookie",
+              request.cookies.getAll().map(c => `${c.name}=${c.value}`).join("; "),
+            );
+            response = NextResponse.next({ request: { headers: requestHeaders } });
+            cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          },
         },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          requestHeaders.set(
-            "cookie",
-            request.cookies.getAll().map(c => `${c.name}=${c.value}`).join("; "),
-          );
-          response = NextResponse.next({ request: { headers: requestHeaders } });
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-        },
-      },
-    });
-    const { data } = await supabase.auth.getUser();
-    user = data.user ? { id: data.user.id } : null;
+      });
+      const { data } = await supabase.auth.getUser();
+      const user = data.user ? { id: data.user.id } : null;
+      userId = user?.id ?? null;
 
-    const { pathname, search } = request.nextUrl;
-    if ((isDashboard(pathname) || isAdmin(pathname)) && !user) {
-      const target = request.nextUrl.clone();
-      target.pathname = "/login";
-      target.search = `?next=${encodeURIComponent(pathname + search)}`;
-      response = NextResponse.redirect(target);
-    } else if (isAdmin(pathname) && user) {
-      // RBAC check server-side: only profiles with role = 'admin' may reach /admin.
-      const { data: prof } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-      role = (prof?.role as string | undefined) ?? "student";
-      if (role !== "admin") {
+      if (isProtectedPath(pathname) && !user) {
         const target = request.nextUrl.clone();
-        target.pathname = "/dashboard";
+        target.pathname = "/login";
+        target.search = `?next=${encodeURIComponent(pathname + search)}`;
+        response = NextResponse.redirect(target);
+      } else if (isAdminPath(pathname) && user) {
+        // RBAC is resolved from the database row server-side; the JWT never carries the role.
+        const { data: prof } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+        const role = normaliseRole(prof?.role);
+        if (!can(role, "admin.access")) {
+          const target = request.nextUrl.clone();
+          target.pathname = "/dashboard";
+          target.search = "";
+          response = NextResponse.redirect(target);
+        }
+      }
+    } catch {
+      if (isProtectedPath(pathname)) {
+        const target = request.nextUrl.clone();
+        target.pathname = "/login";
         target.search = "";
         response = NextResponse.redirect(target);
       }
     }
-  } catch {
-    const { pathname } = request.nextUrl;
-    if (isDashboard(pathname) || isAdmin(pathname)) {
-      const target = request.nextUrl.clone();
-      target.pathname = "/login";
-      target.search = "";
-      response = NextResponse.redirect(target);
-    }
+    applyHeaders(response, csp, traceId);
   }
 
-  response.headers.set("content-security-policy", csp);
-  response.headers.set("x-frame-options", "DENY");
-  response.headers.set("x-content-type-options", "nosniff");
-  response.headers.set("referrer-policy", "strict-origin-when-cross-origin");
-  response.headers.set("strict-transport-security", "max-age=63072000; includeSubDomains; preload");
-  response.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  // One structured JSON log line per request: identifier only, never cookies, tokens or query strings.
+  console.log(
+    JSON.stringify({
+      ts: new Date().toISOString(),
+      level: response.status >= 500 ? "error" : response.status >= 400 ? "warn" : "info",
+      msg: "request",
+      traceId,
+      method: request.method,
+      path: pathname,
+      status: response.status,
+      durationMs: Date.now() - startedAt,
+      userId,
+    }),
+  );
   return response;
 }
 

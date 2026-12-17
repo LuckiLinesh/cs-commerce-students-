@@ -30,7 +30,7 @@ export default function Forgot() {
         {sent ? (<><MailCheck className="mx-auto mt-6 text-cyan-300" size={36} /><p className="mt-3 text-center text-sm leading-relaxed text-slate-300">If an account exists for <span className="font-bold text-white">{email}</span>, a password reset link is on its way. Open it to choose a new password</p></>)
         : (<><p className="mt-1 text-center text-sm text-slate-300">Enter your email and we’ll send a reset link</p>
           {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
-          <form onSubmit={submit}>
+          <form onSubmit={submit} noValidate>
             <label className="label mt-6" htmlFor="email">Email</label>
             <input id="email" className="input" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@school.edu" required />
             <Turnstile key={captchaKey} onToken={setCaptchaToken} />

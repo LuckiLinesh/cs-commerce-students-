@@ -4,6 +4,8 @@ import { Check, Settings as Gear } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { SUBJECTS } from "@/lib/subjects";
 import { SESSIONS, type ClassLevel } from "@/lib/types";
+import ThemeToggle from "@/components/ThemeToggle";
+import { applyTheme, normaliseTheme, THEME_KEY, type ThemeMode } from "@/lib/theme";
 export default function Settings() {
   const { user, profile, setProfile, ready } = useStore();
   const [cls, setCls] = useState<ClassLevel>((profile.classLevel as ClassLevel) || "11");
@@ -14,7 +16,7 @@ export default function Settings() {
     "12": profile.subjectsByClass?.["12"] || [],
   });
   const [compact, setCompact] = useState(Boolean(profile.compact));
-  const [theme, setTheme] = useState(profile.theme || "Midnight navy");
+  const [theme, setTheme] = useState<ThemeMode>(normaliseTheme(profile.theme));
   const [saved, setSaved] = useState(false);
   const inited = useRef(false);
   useEffect(() => {
@@ -25,7 +27,7 @@ export default function Settings() {
     setGoal(profile.goal || "Board preparation");
     setPicksByClass({ "11": profile.subjectsByClass?.["11"] || [], "12": profile.subjectsByClass?.["12"] || [] });
     setCompact(Boolean(profile.compact));
-    setTheme(profile.theme || "Midnight navy");
+    setTheme(normaliseTheme(profile.theme));
   }, [ready, profile]);
   const picked = picksByClass[cls] || [];
   const available = SUBJECTS.filter(s => s.classes.includes(cls));
@@ -60,14 +62,15 @@ export default function Settings() {
         </div>
         <h2 className="mt-8 text-sm font-medium text-[#eef0f5]">Preferences</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="dash-raised flex h-11 items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Quick appearance <ThemeToggle compact /></div>
           <label className="dash-raised flex h-11 cursor-pointer items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Theme
-            <select aria-label="Theme" className="dash-input !w-auto !py-1.5 text-xs" value={theme} onChange={e => setTheme(e.target.value)}><option>Midnight navy</option></select>
+            <select aria-label="Theme" className="dash-input !w-auto !py-1.5 text-xs" value={theme} onChange={e => { const mode = e.target.value as ThemeMode; setTheme(mode); applyTheme(mode); try { window.localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ } }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
           </label>
           <label className="dash-raised flex h-11 cursor-pointer items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Compact cards
-            <input type="checkbox" checked={compact} onChange={e => setCompact(e.target.checked)} className="h-4 w-4 accent-cyan-400" />
+            <input type="checkbox" checked={compact} onChange={e => setCompact(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
           </label>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#8b95a7]">Preferences are saved to your profile and restored on every device. Midnight navy is the current theme.</p>
+        <p className="mt-3 text-xs leading-relaxed text-[#8b95a7]">Preferences are saved to your profile and restored on every device. Appearance follows your device unless you pick Light or Dark.</p>
         <button onClick={save} className="dash-btn-primary mt-6">{saved ? "Saved" : "Save changes"}</button>
       </div>
     </div>

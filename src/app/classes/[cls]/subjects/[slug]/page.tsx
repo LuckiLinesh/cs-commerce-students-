@@ -20,7 +20,7 @@ export default function SubjectPage() {
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-cyan-200/25 bg-white/5 px-3 py-1 text-xs font-semibold text-cyan-100">{s.optional ? "Optional · " : ""}{categoryLabel(s.category)}</span>
+              <span className="rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-hover)]">{s.optional ? "Optional · " : ""}{categoryLabel(s.category)}</span>
               {s.code && <span className="inline-flex items-center gap-1 rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-bold text-cyan-100"><Code2 size={12} /> Code {s.code}</span>}
               <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">Class {cls}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200"><CalendarDays size={12} /> {SESSIONS[0]}</span>

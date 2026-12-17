@@ -1,0 +1,115 @@
+import { test, expect } from "@playwright/test";
+import { signIn, EMAIL_A, hasAccounts } from "./helpers";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+test.describe("Security controls", () => {
+  test("public pages ship strict nonce CSP, security headers and a trace id", async ({ request }) => {
+    for (const path of ["/", "/login", "/signup", "/classes/11"]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      const headers = res.headers();
+      expect(headers["x-frame-options"], path).toBe("DENY");
+      expect(headers["x-content-type-options"], path).toBe("nosniff");
+      expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+      expect(headers["strict-transport-security"], path).toContain("max-age=");
+      expect(headers["permissions-policy"], path).toContain("camera=()");
+      expect(headers["x-trace-id"], path).toMatch(UUID);
+      expect(headers["x-powered-by"], path).toBeUndefined();
+      const html = await res.text();
+      const meta = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+      expect(meta, `${path} must carry the meta CSP`).not.toBeNull();
+      const csp = meta![1].replace(/&#x27;|&#39;/g, "'");
+      const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+      expect(nonce, path).toBeTruthy();
+      expect(csp).toContain("'strict-dynamic'");
+      expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
+      expect(csp).not.toMatch(/script-src[^;]*https:/);
+      const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(m => m[0]);
+      expect(scripts.length).toBeGreaterThan(0);
+      for (const tag of scripts) {
+        if (tag.includes('type="application/json"') || tag.includes("application/ld+json")) continue;
+        expect(tag, `${path}: every script tag needs the nonce`).toContain(`nonce="${nonce}"`);
+      }
+    }
+  });
+
+  test("protected pages are blocked on the server before rendering any HTML", async ({ request }) => {
+    for (const path of ["/dashboard", "/dashboard/notes", "/admin"]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(307);
+      expect(res.headers()["location"], path).toBe(`/login?next=${encodeURIComponent(path)}`);
+      const body = await res.text();
+      expect(body).not.toContain("My subjects");
+      expect(body).not.toContain("Admin panel");
+    }
+  });
+
+  test("auth callback uses relative redirects and rejects open-redirect targets", async ({ request }) => {
+    for (const path of [
+      "/auth/callback",
+      "/auth/callback?next=//evil.example.com",
+      "/auth/callback?next=/dashboard/notes&error=access_denied",
+      "/auth/callback?code=bogus-code",
+    ]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(307);
+      const loc = res.headers()["location"];
+      expect(loc, path).toBe("/login?auth_error=1");
+    }
+  });
+
+  test("signed-in callback honours a safe same-origin next path", async ({ page, isMobile }) => {
+    test.skip(!hasAccounts || isMobile, "session-based; run once on desktop");
+    await signIn(page, EMAIL_A);
+    const res = await page.request.get("/auth/callback?next=/dashboard/notes", { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    expect(res.headers()["location"]).toBe("/dashboard/notes");
+    // An already signed-in visitor with a hostile next target is sent to the safe default, never off-site.
+    const evil = await page.request.get("/auth/callback?next=//evil.example.com", { maxRedirects: 0 });
+    expect(evil.status()).toBe(307);
+    expect(evil.headers()["location"]).toBe("/dashboard");
+  });
+
+  test("cross-site state-changing requests are rejected (CSRF guard)", async ({ request }) => {
+    const blocked = await request.post("/login", { headers: { Origin: "https://evil.example" }, failOnStatusCode: false });
+    expect(blocked.status()).toBe(403);
+    const body = await blocked.json();
+    expect(body.error).toContain("Cross-site");
+    expect(body.traceId).toMatch(UUID);
+
+    const crossSite = await request.post("/login", { headers: { "Sec-Fetch-Site": "cross-site" }, failOnStatusCode: false });
+    expect(crossSite.status()).toBe(403);
+
+    const sameOrigin = await request.post("/login", { headers: { Origin: "http://localhost:3100" }, failOnStatusCode: false });
+    expect(sameOrigin.status()).not.toBe(403);
+  });
+
+  test("robots.txt and sitemap.xml are served and list only real pages with the nine subjects", async ({ request }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.status()).toBe(200);
+    const robotsText = await robots.text();
+    expect(robotsText).toContain("Disallow: /dashboard");
+    expect(robotsText).toContain("Disallow: /admin");
+    expect(robotsText).toContain("Sitemap:");
+
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.status()).toBe(200);
+    const xml = await sitemap.text();
+    for (const slug of ["english-core", "accountancy", "business-studies", "economics", "information-technology", "informatics-practices", "entrepreneurship", "mathematics", "applied-mathematics"]) {
+      expect(xml).toContain(`/classes/11/subjects/${slug}`);
+      expect(xml).toContain(`/classes/12/subjects/${slug}`);
+    }
+    for (const gone of ["marketing", "legal-studies", "computer-science", "psychology"]) {
+      expect(xml).not.toContain(`/subjects/${gone}`);
+    }
+  });
+
+  test("unknown class and subject URLs fail safely without stack traces", async ({ request }) => {
+    const cls = await request.get("/classes/13", { failOnStatusCode: false });
+    expect(cls.status()).toBe(404);
+    const body = await cls.text();
+    expect(body).not.toMatch(/at\s+\w+\s+\(.*:\d+:\d+\)/);
+    expect(body).not.toContain("NEXT_PUBLIC");
+  });
+});

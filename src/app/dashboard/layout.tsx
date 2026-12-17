@@ -51,7 +51,7 @@ export default function DashLayout({ children }: { children: React.ReactNode }) 
       <div className="mt-6 border-t border-white/[0.08] pt-4">
         <p className="truncate px-3 text-sm font-medium text-[#eef0f5]">{user.name}</p>
         <p className="truncate px-3 text-xs text-[#8b95a7]">{user.email}</p>
-        <button onClick={() => { logout(); router.push("/"); }} className="mt-2 flex h-11 w-full items-center lg:h-9 gap-2 rounded-lg px-3 text-sm text-[#a3a9b8] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#eef0f5]">
+        <button onClick={async () => { await logout(); window.location.assign("/"); }} className="mt-2 flex h-11 w-full items-center lg:h-9 gap-2 rounded-lg px-3 text-sm text-[#a3a9b8] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#eef0f5]">
           <span className={iconCls}><LogOut size={16} strokeWidth={1.5} /></span><span>Log out</span>
         </button>
       </div>

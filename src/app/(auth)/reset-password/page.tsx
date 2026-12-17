@@ -25,7 +25,7 @@ export default function Reset() {
         {done ? (<><CheckCircle2 className="mx-auto mt-6 text-cyan-300" size={36} /><p className="mt-3 text-center text-sm text-slate-300">Password updated. <button onClick={() => router.push("/dashboard")} className="font-bold text-cyan-300">Go to your dashboard</button></p></>)
         : !ready ? <p className="mt-6 text-center text-sm text-slate-300">Checking your reset link…</p>
         : !user ? (<p className="mt-3 text-center text-sm leading-relaxed text-slate-300">This page needs a valid reset link from your email. <Link href="/forgot-password" className="font-bold text-cyan-300">Request a new link</Link></p>)
-        : (<form onSubmit={submit}>{err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
+        : (<form onSubmit={submit} noValidate>{err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
           <label className="label mt-6" htmlFor="pw">New password</label>
           <input id="pw" className="input" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} placeholder="At least 8 characters" minLength={8} required />
           <label className="label mt-4" htmlFor="pw2">Confirm new password</label>
