@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SUBJECTS } from "@/lib/subjects";
 
-const BASE = "https://cs-commerce-students.embarko.app";
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL || "https://cs-commerce-students.vercel.app").replace(/\/$/, "");
 const CLASSES = ["11", "12"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

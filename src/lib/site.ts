@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 
-const FALLBACK = "https://cs-commerce-students.embarko.app";
+const FALLBACK = "https://cs-commerce-students.vercel.app";
 
 /** Public origin of the running app, derived from proxy headers when present.
  *  Used for auth email redirects so links always point at the public domain. */
