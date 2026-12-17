@@ -106,6 +106,7 @@ test.describe("Auth flows", () => {
       const sessionCookie = cookies.find(c => c.name.includes("auth-token"));
       expect(sessionCookie, "session cookie present").toBeTruthy();
       expect(sessionCookie!.sameSite).toBe("Lax");
+      expect(sessionCookie!.secure, "production session cookie must be HTTPS-only").toBe(true);
       // Cookie value is the SSR session blob, never a raw access/refresh token pair.
       expect(sessionCookie!.value.startsWith("base64-")).toBe(true);
       await expectNoHorizontalOverflow(page);

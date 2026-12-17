@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { buildCsp, newNonce } from "@/lib/csp";
 import { can, isAdminPath, isProtectedPath, normaliseRole } from "@/lib/rbac";
+import { AUTH_COOKIE_OPTIONS } from "@/lib/auth-cookies";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://gpaaftblnwmhhhrawwoa.supabase.co";
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_EDfyjOJQDAExTyPvHwFVSg_9qirjbRm";
@@ -64,6 +65,7 @@ export async function middleware(request: NextRequest) {
     // Server-side session validation on every request (and cookie refresh for @supabase/ssr).
     try {
       const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON, {
+        cookieOptions: AUTH_COOKIE_OPTIONS,
         cookies: {
           getAll() {
             return request.cookies.getAll();
