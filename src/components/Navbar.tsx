@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Search, Menu, X, LayoutDashboard, Shield } from "lucide-react";
+import { Menu, X, LayoutDashboard, Shield } from "lucide-react";
 import { Logo } from "./Logo";
 import { useStore } from "@/lib/store";
 
@@ -31,10 +31,9 @@ export default function Navbar() {
             <button
               onClick={search}
               aria-label="Search"
-              className="hidden min-h-9 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--fill)] px-3 text-xs font-medium text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)] md:inline-flex"
+              className="hidden min-h-9 items-center rounded-full border border-[var(--line)] px-3 text-xs font-medium text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--fill)] hover:text-[var(--fg)] md:inline-flex"
             >
-              <Search size={14} aria-hidden /> Search
-              <kbd className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-sans text-[10px] text-[var(--muted)]">Ctrl K</kbd>
+              <kbd className="font-sans tracking-wide">Ctrl K</kbd>
             </button>
             {user?.role === "admin" && (
               <Link href="/admin" className="btn-ghost hidden !min-h-9 !rounded-full !px-3 !text-xs md:inline-flex"><Shield size={14} aria-hidden /> Admin</Link>
@@ -58,7 +57,7 @@ export default function Navbar() {
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]">{l.label}</Link>
           ))}
-          <button onClick={() => { setOpen(false); search(); }} className="flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-left text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]"><Search size={17} aria-hidden /> Search</button>
+          <button onClick={() => { setOpen(false); search(); }} className="block w-full rounded-2xl px-4 py-3 text-left text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]">Search</button>
           {user ? (
             <Link href="/dashboard" onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]">Dashboard</Link>
           ) : (
