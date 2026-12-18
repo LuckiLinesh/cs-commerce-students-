@@ -16,6 +16,16 @@ test.describe("Security controls", () => {
       expect(headers["permissions-policy"], path).toContain("camera=()");
       expect(headers["x-trace-id"], path).toMatch(UUID);
       expect(headers["x-powered-by"], path).toBeUndefined();
+      // Response-header policy: strict script-src, nonce, no wildcard/https:, locked framing.
+      const headerCsp = headers["content-security-policy"];
+      expect(headerCsp, `${path} must carry a CSP response header`).toBeTruthy();
+      expect(headerCsp, path).toContain("frame-ancestors 'none'");
+      expect(headerCsp, path).toContain("'strict-dynamic'");
+      expect(headerCsp, path).toMatch(/script-src[^;]*'nonce-[^']+'/);
+      expect(headerCsp, path).not.toMatch(/script-src[^;]*unsafe-inline/);
+      expect(headerCsp, path).not.toMatch(/script-src[^;]*https:/);
+      expect(headerCsp, path).not.toMatch(/script-src[^;]*\*/);
+      expect(headerCsp, path).toMatch(/style-src 'self' 'unsafe-inline'/);
       const html = await res.text();
       const meta = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
       expect(meta, `${path} must carry the meta CSP`).not.toBeNull();
