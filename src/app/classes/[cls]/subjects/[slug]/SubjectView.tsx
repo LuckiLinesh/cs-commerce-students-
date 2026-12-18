@@ -29,7 +29,7 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
           <button onClick={() => toggleBookmark({ title: `${s.name} · Class ${cls}`, href, kind: "Subject" })} className="btn-ghost text-sm" aria-pressed={saved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {saved ? "Bookmarked" : "Bookmark"}</button>
         </div>
         <div className="relative mt-7 grid gap-3 sm:grid-cols-2">
-          {[{ k: "Chapters", v: "Coming soon" }, { k: "Your progress", v: "No activity yet" }].map(x => <div key={x.k} className="rounded-2xl bg-navy-950/50 p-4"><p className="text-[11px] font-bold uppercase tracking-widest text-cyan-200">{x.k}</p><p className="mt-1 font-display font-bold text-white">{x.v}</p></div>)}
+          {[{ k: "Chapters", v: "Coming soon" }, { k: "Your progress", v: "No activity yet" }].map(x => <div key={x.k} className="rounded-2xl bg-[var(--surface-2)] p-4"><p className="text-xs font-medium text-[var(--muted)]">{x.k}</p><p className="mt-1 font-semibold text-[var(--fg)]">{x.v}</p></div>)}
         </div>
       </div>
 

@@ -32,7 +32,7 @@ export default function ChapterView({ cls, slug, chapter }: { cls: ClassLevel; s
       <Link href={`/classes/${cls}/subjects/${slug}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300"><ArrowLeft size={15} /> {s.name}</Link>
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Class {cls} · {s.name} · {SESSIONS[0]}</p>
+          <p className="text-sm text-[var(--muted)]">Class {cls} · {s.name} · {SESSIONS[0]}</p>
           <h1 className="mt-2 font-display text-[length:var(--type-display)] text-white">{isPreview ? "Chapter preview" : chapter.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</h1>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-400"><Lock size={13} /> Learning material for this chapter is not published yet.</p>
         </div>

@@ -167,7 +167,7 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 }
 .hairline { border-color: var(--line); }
 .text-grad { color: var(--fg); }
-.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .muted { color: var(--muted); }
 /* Shared vertical rhythm for top-level page sections: half on each side, so
    adjacent sections sit 40px apart on mobile and 80px apart on desktop. */
