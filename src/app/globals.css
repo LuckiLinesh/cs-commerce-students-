@@ -40,6 +40,20 @@
   --body-size: 17px;
   --radius-card: 16px;
   --radius-lg: 20px;
+  /* One 8px spacing scale. */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  /* Section rhythm: 40px mobile to 80px desktop. */
+  --section-gap: 40px;
+}
+@media (min-width: 768px) {
+  :root { --section-gap: 80px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -151,6 +165,9 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .text-grad { color: var(--fg); }
 .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .muted { color: var(--muted); }
+/* Shared vertical rhythm for top-level page sections: half on each side, so
+   adjacent sections sit 40px apart on mobile and 80px apart on desktop. */
+.section { padding-block: calc(var(--section-gap) / 2); }
 
 /* ── Controls ──────────────────────────────────────────────────────────────── */
 .btn-primary {

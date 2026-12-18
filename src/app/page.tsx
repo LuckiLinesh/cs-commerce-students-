@@ -48,7 +48,7 @@ export default function Home() {
   return (
     <div className="overflow-x-clip">
       {/* HERO */}
-      <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-32 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-40">
+      <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-32 sm:px-6 md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-40">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
           <span className="badge"><Sparkles size={13} aria-hidden /> For Class 11 &amp; 12 commerce students</span>
           <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-[var(--fg)] sm:text-6xl xl:text-[4.4rem]">
@@ -85,8 +85,8 @@ export default function Home() {
       </section>
 
       {/* CLASS ENTRY */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="grid gap-5 md:grid-cols-2">
+      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-6 md:grid-cols-2">
           {(["11", "12"] as const).map((c) => (
             <motion.div key={c} {...fade} className="card group relative overflow-hidden p-7">
               <p className="eyebrow">Class {c}</p>
@@ -101,7 +101,7 @@ export default function Home() {
       </section>
 
       {/* SUBJECTS */}
-      <section id="subjects" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6">
+      <section id="subjects" className="section mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-6">
         <motion.div {...fade} className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Subject library</p>
@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* FEATURES */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fade} className="max-w-2xl">
           <p className="eyebrow">Built for the study day</p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Everything in its place.</h2>
@@ -139,7 +139,7 @@ export default function Home() {
       </section>
 
       {/* DASHBOARD PREVIEW */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fade} className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow">Student dashboard</p>
@@ -163,8 +163,8 @@ export default function Home() {
       </section>
 
       {/* ABOUT + FUTURE */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="grid gap-5 lg:grid-cols-2">
+      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-2">
           <motion.article {...fade} className="card p-7">
             <Wand2 className="text-[var(--accent)]" size={24} aria-hidden />
             <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">About CS</h2>
@@ -185,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl scroll-mt-28 px-4 py-16 sm:px-6">
+      <section id="faq" className="section mx-auto max-w-3xl scroll-mt-28 px-4 sm:px-6">
         <p className="eyebrow text-center">FAQ</p>
         <h2 className="mt-2 text-center font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Questions, answered</h2>
         <div className="mt-8 space-y-3">
