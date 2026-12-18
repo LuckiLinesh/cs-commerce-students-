@@ -19,7 +19,7 @@ export default function Reset() {
   };
   return (
     <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
-      <div className="glass w-full rounded-[28px] p-8">
+      <div className="glass w-full p-8">
         <LogoMark size={52} className="mx-auto" />
         <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Set a new password</h1>
         {done ? (<><CheckCircle2 className="mx-auto mt-6 text-cyan-300" size={36} /><p className="mt-3 text-center text-sm text-slate-300">Password updated. <button onClick={() => router.push("/dashboard")} className="font-bold text-cyan-300">Go to your dashboard</button></p></>)

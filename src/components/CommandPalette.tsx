@@ -29,7 +29,7 @@ export default function CommandPalette() {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[80] flex items-start justify-center bg-navy-950/70 p-4 pt-24 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Search CS" onClick={() => setOpen(false)}>
-      <div className="glass w-full max-w-xl overflow-hidden rounded-[22px]" onClick={e => e.stopPropagation()}>
+      <div className="glass w-full max-w-xl overflow-hidden rounded-2xl" onClick={e => e.stopPropagation()}>
         <div className="grabber" aria-hidden="true" />
         <div className="flex min-h-11 items-center gap-3 border-b border-white/10 px-5 py-3"><Search className="text-cyan-300" size={19} /><input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search subjects, pages…" className="w-full bg-transparent text-white placeholder:text-slate-400 focus:outline-none" aria-label="Search" /><button onClick={() => setOpen(false)} aria-label="Close search" className="text-slate-300 hover:text-white"><X size={18} /></button><kbd className="hidden rounded border border-white/15 px-1.5 text-[10px] text-slate-300 sm:block">ESC</kbd></div>
         <div className="max-h-[340px] overflow-auto p-2">

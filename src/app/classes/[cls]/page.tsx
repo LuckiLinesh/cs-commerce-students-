@@ -16,7 +16,7 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
       <h2 className="mt-10 font-display text-xl font-bold text-white">Subjects</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {subs.map(s => (
-          <Link key={s.slug} href={`/classes/${cls}/subjects/${s.slug}`} className="glass group relative overflow-hidden rounded-3xl p-5">
+          <Link key={s.slug} href={`/classes/${cls}/subjects/${s.slug}`} className="glass group relative overflow-hidden p-5">
             <span className="relative rounded-full border border-cyan-200/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-cyan-100">{categoryLabel(s.category)}{s.code ? ` · ${s.code}` : ""}</span>
             <h3 className="relative mt-4 font-display text-xl font-bold text-white">{s.name}</h3>
             <p className="relative mt-2 line-clamp-2 text-sm text-slate-300">{s.blurb}</p>
@@ -24,7 +24,7 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
           </Link>
         ))}
       </div>
-      <div className="glass mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
+      <div className="glass mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
         <p className="font-semibold text-white">Switch class</p>
         <nav className="segmented" aria-label="Class">
           <Link href="/classes/11" aria-current={cls === "11" ? "page" : undefined}>Class 11</Link>

@@ -88,7 +88,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="grid gap-5 md:grid-cols-2">
           {(["11", "12"] as const).map((c) => (
-            <motion.div key={c} {...fade} className="card group relative overflow-hidden p-7 transition-shadow duration-200 hover:shadow-[var(--shadow-2)]">
+            <motion.div key={c} {...fade} className="card group relative overflow-hidden p-7">
               <p className="eyebrow">Class {c}</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)]">{c === "11" ? "Build your foundation" : "Go board-ready"}</h2>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">
@@ -205,7 +205,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="card mt-14 rounded-[28px] p-8 text-center">
+        <div className="card mt-14 p-8 text-center">
           <LogoMark size={52} className="mx-auto" />
           <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">Ready to study smarter?</h2>
           <p className="mt-2 text-[var(--muted)]">Create your free CS account and pick your class and subjects.</p>

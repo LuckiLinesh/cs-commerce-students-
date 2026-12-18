@@ -14,7 +14,7 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
   return (
     <section className="mx-auto max-w-6xl px-4 pb-24 pt-36 sm:px-6">
       <Link href={`/classes/${cls}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300"><ArrowLeft size={15} /> Class {cls} subjects</Link>
-      <div className="glass relative mt-5 overflow-hidden rounded-[28px] p-7 sm:p-9">
+      <div className="glass relative mt-5 overflow-hidden p-7 sm:p-9">
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap gap-2">
@@ -36,7 +36,7 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
       {sections && (
         <div className="mt-8">
           <h2 className="font-display text-2xl font-bold text-white">Sections in Class {cls}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">{sections.map(sec => <article key={sec} className="glass-soft rounded-3xl p-6"><BookOpen className="text-cyan-300" /><h3 className="mt-3 font-display text-lg font-bold text-white">{sec}</h3><p className="mt-1 text-sm text-slate-300">Chapters will be listed here once published for session {SESSIONS[0]}.</p></article>)}</div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">{sections.map(sec => <article key={sec} className="glass-soft p-6"><BookOpen className="text-cyan-300" /><h3 className="mt-3 font-display text-lg font-bold text-white">{sec}</h3><p className="mt-1 text-sm text-slate-300">Chapters will be listed here once published for session {SESSIONS[0]}.</p></article>)}</div>
         </div>
       )}
 

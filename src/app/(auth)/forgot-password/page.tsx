@@ -24,7 +24,7 @@ export default function Forgot() {
   };
   return (
     <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
-      <div className="glass w-full rounded-[28px] p-8">
+      <div className="glass w-full p-8">
         <LogoMark size={52} className="mx-auto" />
         <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Forgot password?</h1>
         {sent ? (<><MailCheck className="mx-auto mt-6 text-cyan-300" size={36} /><p className="mt-3 text-center text-sm leading-relaxed text-slate-300">If an account exists for <span className="font-bold text-white">{email}</span>, a password reset link is on its way. Open it to choose a new password</p></>)

@@ -24,6 +24,8 @@
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.1);
   --line-strong: rgba(0, 0, 0, 0.18);
+  --card-line: #e5e5ea;
+  --card-shadow: none;
   --accent: #0066cc;
   --accent-hover: #0055ad;
   --accent-fg: #ffffff;
@@ -36,8 +38,8 @@
   --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 64px rgba(0, 0, 0, 0.12);
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --body-size: 17px;
-  --radius-card: 20px;
-  --radius-lg: 26px;
+  --radius-card: 16px;
+  --radius-lg: 20px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,6 +57,8 @@
     --muted: #a6a6ad;
     --line: rgba(255, 255, 255, 0.14);
     --line-strong: rgba(255, 255, 255, 0.24);
+    --card-line: rgba(255, 255, 255, 0.12);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     --accent: #4da3ff;
     --accent-hover: #77b8ff;
     --accent-fg: #04121f;
@@ -82,6 +86,8 @@
   --muted: #a6a6ad;
   --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.24);
+  --card-line: rgba(255, 255, 255, 0.12);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --accent: #4da3ff;
   --accent-hover: #77b8ff;
   --accent-fg: #04121f;
@@ -116,19 +122,23 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   background: var(--bg);
 }
 
-/* ── Materials ─────────────────────────────────────────────────────────────── */
-.glass {
+/* ── Materials: one card style everywhere ──────────────────────────────────
+   Surface colour, 1px #E5E5EA border in light (one soft shadow in dark), 16px radius. */
+.card,
+.glass,
+.glass-soft,
+.dash-panel,
+.dash-panel-deep {
   background: var(--surface);
-  border: 0.5px solid var(--line);
-  box-shadow: var(--shadow-1);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
 }
 .glass-soft {
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  border: 0.5px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   backdrop-filter: blur(24px) saturate(1.4);
 }
-.card { background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); }
 .hairline { border-color: var(--line); }
 .text-grad { color: var(--fg); }
 .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
@@ -175,8 +185,6 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 }
 
 /* ── Dashboard materials ───────────────────────────────────────────────────── */
-.dash-panel { background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1); }
-.dash-panel-deep { background: var(--surface); border: 0.5px solid var(--line); border-radius: var(--radius-card); }
 .dash-raised { background: var(--surface-3); }
 .dash-input {
   width: 100%; min-height: 44px; border-radius: 12px; border: 0.5px solid var(--line);

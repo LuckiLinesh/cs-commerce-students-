@@ -12,7 +12,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!user) return null;
   if (user.role !== "admin") return (
     <section className="mx-auto max-w-xl px-4 pb-24 pt-40 text-center">
-      <div className="glass rounded-[28px] p-9">
+      <div className="glass p-9">
         <ShieldAlert className="mx-auto text-rose-300" size={40} />
         <h1 className="mt-4 font-display text-3xl font-extrabold text-white">Admins only</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-300">You’re signed in as a student ({user.email}), so this area isn’t available. If you need admin access, contact the CS team.</p>
