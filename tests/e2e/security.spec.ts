@@ -49,14 +49,27 @@ test.describe("Security controls", () => {
     for (const path of [
       "/auth/callback",
       "/auth/callback?next=//evil.example.com",
-      "/auth/callback?next=/dashboard/notes&error=access_denied",
       "/auth/callback?code=bogus-code",
     ]) {
       const res = await request.get(path, { maxRedirects: 0 });
       expect(res.status(), path).toBe(307);
-      const loc = res.headers()["location"];
-      expect(loc, path).toBe("/login?auth_error=1");
+      expect(res.headers()["location"], path).toBe("/login?auth_error=1");
     }
+  });
+
+  test("OAuth provider errors land on the Google-specific failure message, never the link-expired copy", async ({ request, page }) => {
+    for (const path of [
+      "/auth/callback?error=access_denied",
+      "/auth/callback?next=/dashboard/notes&error=access_denied&error_code=access_denied&error_description=User+denied+access",
+    ]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(307);
+      expect(res.headers()["location"], path).toBe("/login?auth_error=google");
+    }
+    await page.goto("/login?auth_error=google");
+    const notice = page.locator('main p[role="status"]');
+    await expect(notice).toHaveText("Google sign-in failed. Please try email instead.");
+    await expect(page.getByText(/invalid or has expired/i)).toHaveCount(0);
   });
 
   test("signed-in callback honours a safe same-origin next path", async ({ page, isMobile }) => {

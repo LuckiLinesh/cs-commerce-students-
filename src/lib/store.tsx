@@ -131,7 +131,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = async (): Promise<string | null> => {
     if (!supabase) return NOT_CONFIGURED;
     const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=/dashboard` } });
-    return error ? mapErr(error.message) : null;
+    if (error) {
+      console.error("Google sign-in could not start:", error.message);
+      return "Google sign-in failed. Please try email instead.";
+    }
+    return null;
   };
   const sendReset = async (email: string, captchaToken?: string): Promise<string | null> => {
     const { ok, data } = await post("/api/auth/reset", { email: email.trim(), captchaToken });

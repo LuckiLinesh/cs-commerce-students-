@@ -13,7 +13,9 @@ export default function Login() {
   const [notice, setNotice] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("auth_error") === "1") setNotice("That sign-in link is invalid or has expired. Please try again.");
+    const reason = params.get("auth_error");
+    if (reason === "google") setNotice("Google sign-in failed. Please try email instead.");
+    else if (reason === "1") setNotice("That sign-in link is invalid or has expired. Please try again.");
   }, []);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
