@@ -25,7 +25,7 @@ export default function DashLayout({ children }: { children: React.ReactNode }) 
     return (
       <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined}
         className={`relative flex h-11 items-center lg:h-9 gap-2 rounded-lg px-3 text-sm transition-colors duration-150 ${active ? "dash-raised font-medium text-[#eef0f5] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]" : "text-[#a3a9b8] hover:bg-white/[0.04] hover:text-[#eef0f5]"}`}>
-        {active && <span aria-hidden className="absolute left-0 top-2 h-5 w-0.5 rounded-full bg-[#39C6F4]" />}
+        {active && <span aria-hidden className="absolute left-0 top-2 h-5 w-0.5 rounded-full bg-[var(--fg)]" />}
         <span className={iconCls}><n.icon size={16} strokeWidth={1.5} /></span>
         <span>{n.label}</span>
       </Link>

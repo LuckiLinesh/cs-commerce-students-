@@ -28,15 +28,15 @@ export default function CommandPalette() {
   }, [q]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-navy-950/70 p-4 pt-24 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Search CS" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-black/40 p-4 pt-24 backdrop-blur-sm dark:bg-black/60" role="dialog" aria-modal="true" aria-label="Search CS" onClick={() => setOpen(false)}>
       <div className="glass w-full max-w-xl overflow-hidden rounded-2xl" onClick={e => e.stopPropagation()}>
         <div className="grabber" aria-hidden="true" />
-        <div className="flex min-h-11 items-center gap-3 border-b border-white/10 px-5 py-3"><Search className="text-cyan-300" size={19} /><input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search subjects, pages…" className="w-full bg-transparent text-white placeholder:text-slate-400 focus:outline-none" aria-label="Search" /><button onClick={() => setOpen(false)} aria-label="Close search" className="text-slate-300 hover:text-white"><X size={18} /></button><kbd className="hidden rounded border border-white/15 px-1.5 text-[10px] text-slate-300 sm:block">ESC</kbd></div>
+        <div className="flex min-h-11 items-center gap-3 border-b border-[var(--line)] px-5 py-3"><Search className="text-[var(--muted)]" size={19} aria-hidden /><input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search subjects, pages…" className="w-full bg-transparent text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none" aria-label="Search" /><button onClick={() => setOpen(false)} aria-label="Close search" className="text-[var(--muted)] hover:text-[var(--fg)]"><X size={18} /></button><kbd className="hidden rounded border border-[var(--line)] px-1.5 text-[10px] text-[var(--muted)] sm:block">ESC</kbd></div>
         <div className="max-h-[340px] overflow-auto p-2">
-          {results.length === 0 && <p className="px-4 py-8 text-center text-sm text-slate-300">Nothing found for “{q}”. Try a subject name.</p>}
-          {results.map(r => <button key={r.href + r.label} onClick={() => { setOpen(false); router.push(r.href); }} className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left hover:bg-cyan-400/10"><span><span className="block text-sm font-semibold text-white">{r.label}</span><span className="block text-xs text-slate-400">{r.sub}</span></span><span className="text-cyan-300">→</span></button>)}
+          {results.length === 0 && <p className="px-4 py-8 text-center text-sm text-[var(--muted)]">Nothing found for “{q}”. Try a subject name.</p>}
+          {results.map(r => <button key={r.href + r.label} onClick={() => { setOpen(false); router.push(r.href); }} className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition-colors duration-150 hover:bg-[var(--fill)]"><span><span className="block text-sm font-semibold text-[var(--fg)]">{r.label}</span><span className="block text-xs text-[var(--muted)]">{r.sub}</span></span><span className="text-[var(--muted)]" aria-hidden>→</span></button>)}
         </div>
-        <p className="border-t border-white/10 px-5 py-3 text-[11px] text-slate-400">Tip: press Ctrl + K anywhere. Chapter content will be searchable once added.</p>
+        <p className="border-t border-[var(--line)] px-5 py-3 text-[11px] text-[var(--muted)]">Tip: press Ctrl + K anywhere. Chapter content will be searchable once added.</p>
       </div>
     </div>
   );

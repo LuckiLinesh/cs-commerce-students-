@@ -53,7 +53,7 @@ export default function Home() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
           <span className="badge"><Sparkles size={13} aria-hidden /> For Class 11 &amp; 12 commerce students</span>
           <h1 className="mt-5 font-display text-[length:var(--type-display)] leading-[1.05] text-[var(--fg)]">
-            Commerce,<br />beautifully <span className="text-[var(--accent)]">organised.</span>
+            Commerce,<br />beautifully organised.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
             Accountancy, Business Studies, Economics, English Core, Mathematics and more — one calm workspace for your subjects, planner, notes and revision.
@@ -63,9 +63,9 @@ export default function Home() {
             <Link href="/classes/11" className="btn-ghost">Explore subjects</Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-sm text-[var(--muted)]">
-            <span className="inline-flex items-center gap-2"><GraduationCap className="text-[var(--accent)]" size={17} aria-hidden /> Class 11 &amp; 12</span>
-            <span className="inline-flex items-center gap-2"><BookOpen className="text-[var(--accent)]" size={17} aria-hidden /> Nine subjects</span>
-            <span className="inline-flex items-center gap-2"><ShieldCheck className="text-[var(--accent)]" size={17} aria-hidden /> Free to start</span>
+            <span className="inline-flex items-center gap-2"><GraduationCap className="text-[var(--muted)]" size={17} aria-hidden /> Class 11 &amp; 12</span>
+            <span className="inline-flex items-center gap-2"><BookOpen className="text-[var(--muted)]" size={17} aria-hidden /> Nine subjects</span>
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="text-[var(--muted)]" size={17} aria-hidden /> Free to start</span>
           </div>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.08 }} className="relative mx-auto aspect-[4/3] w-full max-w-[620px]">
@@ -94,7 +94,7 @@ export default function Home() {
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">
                 {c === "11" ? "Build your foundation — statistics, microeconomics, accountancy basics and more, organised from day one." : "Go board-ready — macroeconomics, Indian Economic Development and board-focused subjects, organised for the year that counts."}
               </p>
-              <Link href={`/classes/${c}`} className="btn-primary relative mt-6 !min-h-11 !text-sm">Enter Class {c} <ArrowRight size={16} aria-hidden /></Link>
+              <Link href={`/classes/${c}`} className="btn-ghost relative mt-6 !min-h-11 !text-sm">Enter Class {c} <ArrowRight size={16} aria-hidden /></Link>
             </motion.div>
           ))}
         </div>
@@ -135,7 +135,7 @@ export default function Home() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <motion.article key={f.t} {...fade} className="card p-6">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><f.icon size={20} aria-hidden /></span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--fill)] text-[var(--muted)]"><f.icon size={20} aria-hidden /></span>
               <h3 className="mt-4 font-display text-lg font-semibold text-[var(--fg)]">{f.t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{f.d}</p>
             </motion.article>
@@ -170,7 +170,7 @@ export default function Home() {
       <section className="section mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
           <motion.article {...fade} className="card p-7">
-            <Wand2 className="text-[var(--accent)]" size={24} aria-hidden />
+            <Wand2 className="text-[var(--muted)]" size={24} aria-hidden />
             <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">About CS</h2>
             <p className="mt-3 leading-relaxed text-[var(--muted)]">CS — Commerce Students — exists for one reason: Class 11 and 12 commerce students deserve the same calm, considered workspace that professionals get. This release ships the full platform; teachers and the CS team then add real notes, questions and solutions inside it, chapter by chapter.</p>
           </motion.article>
@@ -179,7 +179,7 @@ export default function Home() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {FUTURE.map((f) => (
                 <li key={f.t} className="flex gap-3">
-                  <f.icon className="mt-0.5 shrink-0 text-[var(--accent)]" size={19} aria-hidden />
+                  <f.icon className="mt-0.5 shrink-0 text-[var(--muted)]" size={19} aria-hidden />
                   <span><span className="block text-sm font-semibold text-[var(--fg)]">{f.t}</span><span className="text-xs leading-relaxed text-[var(--muted)]">{f.d}</span></span>
                 </li>
               ))}
@@ -212,7 +212,7 @@ export default function Home() {
           <LogoMark size={52} className="mx-auto" />
           <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">Ready to study smarter?</h2>
           <p className="mt-2 text-[var(--muted)]">Create your free CS account and pick your class and subjects.</p>
-          <Link href="/signup" className="btn-primary mt-6">Get started — it’s free <ArrowRight size={16} aria-hidden /></Link>
+          <Link href="/signup" className="btn-ghost mt-6">Get started — it’s free <ArrowRight size={16} aria-hidden /></Link>
         </div>
       </section>
     </div>

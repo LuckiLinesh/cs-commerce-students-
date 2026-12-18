@@ -40,11 +40,11 @@ export default function Navbar() {
               <Link href="/admin" className="btn-ghost hidden !min-h-9 !rounded-full !px-3 !text-xs md:inline-flex"><Shield size={14} aria-hidden /> Admin</Link>
             )}
             {user ? (
-              <Link href="/dashboard" className="btn-primary hidden whitespace-nowrap !min-h-10 !rounded-full !px-4 !text-sm md:inline-flex"><LayoutDashboard size={15} aria-hidden /> Dashboard</Link>
+              <Link href="/dashboard" className="btn-quiet hidden whitespace-nowrap !min-h-10 !rounded-full !px-3.5 !text-sm md:inline-flex"><LayoutDashboard size={15} aria-hidden /> Dashboard</Link>
             ) : (
               <>
-                <Link href="/login" className="hidden min-h-10 items-center rounded-full px-3 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)] md:inline-flex">Log in</Link>
-                <Link href="/signup" className="btn-primary hidden whitespace-nowrap !min-h-10 !rounded-full !px-4 !text-sm md:inline-flex">Get started</Link>
+                <Link href="/login" className="btn-quiet hidden !min-h-10 rounded-full !px-3.5 !text-sm md:inline-flex">Log in</Link>
+                <Link href="/signup" className="btn-quiet hidden whitespace-nowrap !min-h-10 !rounded-full !px-3.5 !text-sm font-semibold md:inline-flex">Get started</Link>
               </>
             )}
             <button className="grid h-10 w-10 place-items-center rounded-full text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)] lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>

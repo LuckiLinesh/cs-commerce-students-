@@ -13,18 +13,18 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
   const sections = s.sections?.[cls];
   return (
     <section className="mx-auto max-w-6xl px-4 pb-24 pt-36 sm:px-6">
-      <Link href={`/classes/${cls}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300"><ArrowLeft size={15} /> Class {cls} subjects</Link>
+      <Link href={`/classes/${cls}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] transition-opacity duration-150 hover:opacity-70"><ArrowLeft size={15} aria-hidden className="text-[var(--muted)]" /> Class {cls} subjects</Link>
       <div className="glass relative mt-5 overflow-hidden p-7 sm:p-9">
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-hover)]">{s.optional ? "Optional · " : ""}{categoryLabel(s.category)}</span>
-              {s.code && <span className="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-bold text-cyan-100">Code {s.code}</span>}
-              <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">Class {cls}</span>
-              <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{SESSIONS[0]}</span>
+              <span className="pill">{s.optional ? "Optional · " : ""}{categoryLabel(s.category)}</span>
+              {s.code && <span className="pill">Code {s.code}</span>}
+              <span className="pill">Class {cls}</span>
+              <span className="pill">{SESSIONS[0]}</span>
             </div>
-            <h1 className="mt-4 font-display text-[length:var(--type-display)] text-white">{s.name}</h1>
-            <p className="mt-3 leading-relaxed text-slate-300">{s.blurb}</p>
+            <h1 className="mt-4 font-display text-[length:var(--type-display)] text-[var(--fg)]">{s.name}</h1>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">{s.blurb}</p>
           </div>
           <button onClick={() => toggleBookmark({ title: `${s.name} · Class ${cls}`, href, kind: "Subject" })} className="btn-ghost text-sm" aria-pressed={saved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {saved ? "Bookmarked" : "Bookmark"}</button>
         </div>
@@ -35,14 +35,14 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
 
       {sections && (
         <div className="mt-8">
-          <h2 className="font-display text-[length:var(--type-title)] text-white">Sections in Class {cls}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">{sections.map(sec => <article key={sec} className="glass-soft p-6"><BookOpen className="text-cyan-300" /><h3 className="mt-3 font-display text-lg font-bold text-white">{sec}</h3><p className="mt-1 text-sm text-slate-300">Chapters will be listed here once published for session {SESSIONS[0]}.</p></article>)}</div>
+          <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Sections in Class {cls}</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">{sections.map(sec => <article key={sec} className="glass-soft p-6"><BookOpen className="text-[var(--muted)]" aria-hidden /><h3 className="mt-3 font-display text-lg font-semibold text-[var(--fg)]">{sec}</h3><p className="mt-1 text-sm text-[var(--muted)]">Chapters will be listed here once published for session {SESSIONS[0]}.</p></article>)}</div>
         </div>
       )}
 
-      <h2 className="mt-10 font-display text-[length:var(--type-title)] text-white">Chapters</h2>
+      <h2 className="mt-10 font-display text-[length:var(--type-title)] text-[var(--fg)]">Chapters</h2>
       <div className="mt-4"><EmptyState title="Chapter content coming soon" body="Chapters for this subject will appear here as CS publishes them." /></div>
-      <p className="mt-4 text-center text-xs text-slate-400">Chapters are published subject by subject across the academic session.</p>
+      <p className="mt-4 text-center text-xs text-[var(--muted)]">Chapters are published subject by subject across the academic session.</p>
     </section>
   );
 }

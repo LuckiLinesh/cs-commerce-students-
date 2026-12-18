@@ -168,6 +168,8 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .hairline { border-color: var(--line); }
 .text-grad { color: var(--fg); }
 .eyebrow { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.link-quiet { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color 150ms var(--ease); }
+.link-quiet:hover { text-decoration-color: var(--fg); }
 .muted { color: var(--muted); }
 /* Shared vertical rhythm for top-level page sections: half on each side, so
    adjacent sections sit 40px apart on mobile and 80px apart on desktop. */
@@ -185,7 +187,7 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .btn-primary:active { transform: scale(0.975); }
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 46px; border: 0.5px solid var(--line-strong); color: var(--fg);
+  min-height: 46px; border: 1px solid var(--line-strong); color: var(--fg);
   font-weight: 500; font-size: 1rem; border-radius: 14px; padding: 0.5rem 1.35rem;
   background: var(--surface);
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
@@ -207,10 +209,12 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .input::placeholder { color: var(--muted); opacity: 1; }
 .input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 .label { font-size: 0.82rem; font-weight: 600; color: var(--fg-2); margin-bottom: 0.35rem; display: block; }
+/* Grey pills only; blue is reserved for the one primary action on a screen. */
+.pill,
 .badge {
   display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px;
-  padding: 0.3rem 0.75rem; font-size: 0.75rem; font-weight: 700;
-  background: var(--accent-soft); color: var(--accent-hover); border: 0.5px solid var(--accent-line);
+  padding: 0.25rem 0.75rem; font-size: 0.8125rem; font-weight: 500;
+  background: var(--fill); color: var(--muted); border: 1px solid var(--line);
 }
 
 /* ── Dashboard materials ───────────────────────────────────────────────────── */
@@ -257,7 +261,7 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .text-white, .text-frost, .text-ice { color: var(--fg); }
 .text-slate-200, .text-slate-100 { color: var(--fg-2); }
 .text-slate-300, .text-slate-400, .text-slate-500 { color: var(--muted); }
-.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400 { color: var(--accent); }
+.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400 { color: var(--fg); }
 .text-rose-100, .text-rose-200, .text-rose-300 { color: var(--danger); }
 .text-amber-100, .text-amber-200 { color: var(--warn); }
 .text-emerald-100, .text-emerald-200, .text-emerald-300 { color: var(--success); }
@@ -265,7 +269,7 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .text-\[\#a3a9b8\] { color: var(--muted); }
 .text-\[\#8b95a7\] { color: var(--muted); }
 .hover\:text-\[\#eef0f5\]:hover { color: var(--fg); }
-.hover\:text-cyan-200:hover, .hover\:text-cyan-100:hover { color: var(--accent-hover); }
+.hover\:text-cyan-200:hover, .hover\:text-cyan-100:hover { color: var(--fg); }
 .bg-white\/\[0\.04\], .bg-white\/5 { background-color: var(--fill); }
 .bg-white\/\[0\.06\], .bg-white\/10 { background-color: var(--fill-strong); }
 .hover\:bg-white\/\[0\.04\]:hover, .hover\:bg-white\/5:hover { background-color: var(--fill); }

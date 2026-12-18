@@ -37,21 +37,21 @@ export default function Signup() {
         <LogoMark size={52} className="mx-auto" />
         {verifyEmail ? (
           <>
-            <MailCheck className="mx-auto mt-6 text-cyan-300" size={36} />
-            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Check your inbox</h1>
-            <p className="mt-3 text-center text-sm leading-relaxed text-slate-300">We sent a confirmation link to <span className="font-bold text-white">{verifyEmail}</span>. Click it to verify your account, then log in. Check spam if you don’t see it</p>
+            <MailCheck className="mx-auto mt-6 text-[var(--muted)]" size={36} aria-hidden />
+            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Check your inbox</h1>
+            <p className="mt-3 text-center text-sm leading-relaxed text-[var(--muted)]">We sent a confirmation link to <span className="font-semibold text-[var(--fg)]">{verifyEmail}</span>. Click it to verify your account, then log in. Check spam if you don’t see it</p>
             <Link href="/login" className="btn-primary mt-6 w-full justify-center">Go to log in</Link>
           </>
         ) : (
           <>
-            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Create your CS account</h1>
-            <p className="mt-1 text-center text-sm text-slate-300">Free for Class 11 &amp; 12 commerce students</p>
+            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Create your CS account</h1>
+            <p className="mt-1 text-center text-sm text-[var(--muted)]">Free for Class 11 &amp; 12 commerce students</p>
             {!configured && (
-              <p role="alert" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-100">
+              <p role="alert" className="mt-5 rounded-2xl border border-[var(--warn)]/30 bg-[var(--fill)] px-4 py-3 text-sm leading-relaxed text-[var(--warn)]">
                 Accounts are temporarily unavailable. Please try again shortly.
               </p>
             )}
-            {err && <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{err}</p>}
+            {err && <p role="alert" className="mt-4 rounded-2xl border border-[var(--danger)]/30 bg-[var(--fill)] px-4 py-3 text-sm text-[var(--danger)]">{err}</p>}
             <div className="mt-6"><GoogleButton onClick={google} disabled={!configured || busy} /></div>
             <OrDivider />
             <form onSubmit={submit} noValidate>
@@ -66,8 +66,8 @@ export default function Signup() {
               <Turnstile key={captchaKey} onToken={setCaptchaToken} />
               <button className="btn-primary mt-6 w-full justify-center" type="submit" disabled={!configured || busy}>{busy ? "Creating account…" : "Continue with email"}</button>
             </form>
-            <p className="mt-4 text-center text-xs text-slate-400">We’ll email you a confirmation link to verify this address</p>
-            <p className="mt-3 text-center text-sm text-slate-300">Already have an account? <Link href="/login" className="font-bold text-cyan-300">Log in</Link></p>
+            <p className="mt-4 text-center text-xs text-[var(--muted)]">We’ll email you a confirmation link to verify this address</p>
+            <p className="mt-3 text-center text-sm text-[var(--muted)]">Already have an account? <Link href="/login" className="link-quiet">Log in</Link></p>
           </>
         )}
       </div>

@@ -52,9 +52,9 @@ export default function Settings() {
         <p className="mt-1 text-xs text-[#8b95a7]">Class 11 and Class 12 picks are saved separately, so switching class never clears your selections.</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {available.map(s => { const on = picked.includes(s.slug); return (
-            <button key={s.slug} onClick={() => toggle(s.slug)} aria-pressed={on} className={`flex h-10 items-center justify-between rounded-lg border px-3.5 text-left text-sm transition-colors duration-150 ${on ? "border-white/[0.14] bg-[#2c2c2e] font-medium text-[#eef0f5]" : "border-white/[0.08] text-[#a3a9b8] hover:border-white/[0.14] hover:text-[#eef0f5]"}`}>
-              <span>{s.name}{s.code ? <span className="ml-2 text-xs text-[#8b95a7] tabular-nums">{s.code}</span> : null}</span>
-              {on && <Check size={16} strokeWidth={1.5} className="text-[#39C6F4]" />}
+            <button key={s.slug} onClick={() => toggle(s.slug)} aria-pressed={on} className={`flex h-10 items-center justify-between rounded-lg border px-3.5 text-left text-sm transition-colors duration-150 ${on ? "border-[var(--line-strong)] bg-[var(--fill-strong)] font-medium text-[var(--fg)]" : "border-[var(--line)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--fg)]"}`}>
+              <span>{s.name}{s.code ? <span className="ml-2 text-xs text-[var(--muted)] tabular-nums">{s.code}</span> : null}</span>
+              {on && <Check size={16} strokeWidth={1.5} className="text-[var(--fg)]" />}
             </button>); })}
         </div>
         <h2 className="mt-8 text-sm font-medium text-[#eef0f5]">Preferences</h2>
@@ -64,7 +64,7 @@ export default function Settings() {
             <ThemeToggle />
           </div>
           <label className="dash-raised flex h-11 cursor-pointer items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Compact cards
-            <input type="checkbox" checked={compact} onChange={e => setCompact(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
+            <input type="checkbox" checked={compact} onChange={e => setCompact(e.target.checked)} className="h-4 w-4 accent-[var(--fg)]" />
           </label>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-[#8b95a7]">Preferences are saved to your profile and restored on every device. Appearance follows your device unless you pick Light or Dark.</p>

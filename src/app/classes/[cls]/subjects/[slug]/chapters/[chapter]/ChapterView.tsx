@@ -29,17 +29,17 @@ export default function ChapterView({ cls, slug, chapter }: { cls: ClassLevel; s
   const isPreview = chapter === "preview";
   return (
     <section className="mx-auto max-w-6xl px-4 pb-24 pt-36 sm:px-6">
-      <Link href={`/classes/${cls}/subjects/${slug}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300"><ArrowLeft size={15} /> {s.name}</Link>
+      <Link href={`/classes/${cls}/subjects/${slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] transition-opacity duration-150 hover:opacity-70"><ArrowLeft size={15} aria-hidden className="text-[var(--muted)]" /> {s.name}</Link>
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm text-[var(--muted)]">Class {cls} · {s.name} · {SESSIONS[0]}</p>
-          <h1 className="mt-2 font-display text-[length:var(--type-display)] text-white">{isPreview ? "Chapter preview" : chapter.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-400"><Lock size={13} /> Learning material for this chapter is not published yet.</p>
+          <h1 className="mt-2 font-display text-[length:var(--type-display)] text-[var(--fg)]">{isPreview ? "Chapter preview" : chapter.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</h1>
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-[var(--muted)]"><Lock size={13} aria-hidden /> Learning material for this chapter is not published yet.</p>
         </div>
         <button onClick={() => toggleBookmark({ title: `${s.name} chapter · Class ${cls}`, href, kind: "Chapter" })} className="btn-ghost text-sm" aria-pressed={saved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {saved ? "Bookmarked" : "Bookmark chapter"}</button>
       </div>
       <div className="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Chapter sections">
-        {CHAPTER_TABS.map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition ${tab === t ? "bg-cyan-400 font-bold text-navy-950" : "border border-white/12 bg-white/[0.04] text-slate-200 hover:border-cyan-300/50"}`}>{t}</button>)}
+        {CHAPTER_TABS.map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${tab === t ? "border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]" : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--fg)]"}`}>{t}</button>)}
       </div>
       <div className="mt-4" role="tabpanel">
         <EmptyState title={`${tab} — coming soon`} body={TAB_BODY[tab]} />

@@ -10,7 +10,7 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
   const groups = groupSubjectsByCategory(subjectsForClass(cls as ClassLevel));
   return (
     <section className="mx-auto max-w-7xl px-4 pb-24 pt-36 sm:px-6">
-      <p className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-hover)]"><GraduationCap size={14} /> CBSE · Session {SESSIONS[0]}</p>
+      <p className="pill"><GraduationCap size={14} aria-hidden /> CBSE · Session {SESSIONS[0]}</p>
       <h1 className="mt-5 font-display text-[length:var(--type-display)] text-[var(--fg)]">Class {cls}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">Your {cls === "11" ? "foundation year" : "board year"} library. Pick a subject to see its chapter structure — chapters fill in as CS publishes content, subject by subject. Not every school offers every subject; enable yours in onboarding.</p>
       {groups.map(g => (
