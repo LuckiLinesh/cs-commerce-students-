@@ -22,10 +22,10 @@ export default function Onboarding() {
   return (
     <section className="mx-auto max-w-3xl px-4 pb-24 pt-36">
       <div className="glass p-7 sm:p-9">
-        <div className="flex items-center gap-4"><LogoMark size={48} /><div><h1 className="font-display text-3xl font-extrabold text-white">Set up your CS profile</h1><p className="text-sm text-slate-300">Hi {user.name.split(" ")[0]} — tell CS what you’re studying. Change anytime in Settings.</p></div></div>
+        <div className="flex items-center gap-4"><LogoMark size={48} /><div><h1 className="font-display text-[length:var(--type-title)] text-white">Set up your CS profile</h1><p className="text-sm text-slate-300">Hi {user.name.split(" ")[0]} — tell CS what you’re studying. Change anytime in Settings.</p></div></div>
         <h2 className="label mt-8 flex items-center gap-2"><GraduationCap size={16} /> Your class</h2>
         <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Class">
-          {(["11","12"] as ClassLevel[]).map(c => <button key={c} role="radio" aria-checked={cls === c} onClick={() => { setCls(c); setPicked(SUBJECTS.filter(s => s.classes.includes(c)).slice(0, 6).map(s => s.slug)); }} className={`rounded-2xl border p-5 text-left transition ${cls === c ? "border-cyan-300 bg-cyan-400/15" : "border-white/12 bg-white/[0.03] hover:border-cyan-200/40"}`}><span className="font-display text-2xl font-extrabold text-white">Class {c}</span><span className="mt-1 block text-xs text-slate-300">{c === "11" ? "Foundation year" : "Board year"}</span></button>)}
+          {(["11","12"] as ClassLevel[]).map(c => <button key={c} role="radio" aria-checked={cls === c} onClick={() => { setCls(c); setPicked(SUBJECTS.filter(s => s.classes.includes(c)).slice(0, 6).map(s => s.slug)); }} className={`rounded-2xl border p-5 text-left transition ${cls === c ? "border-cyan-300 bg-cyan-400/15" : "border-white/12 bg-white/[0.03] hover:border-cyan-200/40"}`}><span className="font-display text-[length:var(--type-title)] text-white">Class {c}</span><span className="mt-1 block text-xs text-slate-300">{c === "11" ? "Foundation year" : "Board year"}</span></button>)}
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div><label className="label" htmlFor="session">Academic session</label><select id="session" className="input" value={session} onChange={e => setSession(e.target.value)}>{SESSIONS.map(s => <option key={s} className="bg-navy-900">{s}</option>)}</select></div>

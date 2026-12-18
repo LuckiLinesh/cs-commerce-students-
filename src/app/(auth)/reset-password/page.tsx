@@ -21,7 +21,7 @@ export default function Reset() {
     <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
       <div className="glass w-full p-8">
         <LogoMark size={52} className="mx-auto" />
-        <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Set a new password</h1>
+        <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Set a new password</h1>
         {done ? (<><CheckCircle2 className="mx-auto mt-6 text-cyan-300" size={36} /><p className="mt-3 text-center text-sm text-slate-300">Password updated. <button onClick={() => router.push("/dashboard")} className="font-bold text-cyan-300">Go to your dashboard</button></p></>)
         : !ready ? <p className="mt-6 text-center text-sm text-slate-300">Checking your reset link…</p>
         : !user ? (<p className="mt-3 text-center text-sm leading-relaxed text-slate-300">This page needs a valid reset link from your email. <Link href="/forgot-password" className="font-bold text-cyan-300">Request a new link</Link></p>)

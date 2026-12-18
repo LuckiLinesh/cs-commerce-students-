@@ -38,7 +38,7 @@ export default function Settings() {
   };
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><Gear size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Settings &amp; profile</h1>
+      <h1 className="flex items-center gap-3 text-[length:var(--type-title)] text-[#eef0f5]"><Gear size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Settings &amp; profile</h1>
       <div className="dash-panel mt-6 p-6" data-compact={compact}>
         <p className="text-sm text-[#a3a9b8]"><span className="font-medium text-[#eef0f5]">{user?.name}</span> · {user?.email} · {user?.role}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">

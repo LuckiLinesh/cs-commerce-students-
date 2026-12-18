@@ -22,7 +22,7 @@ export default function Planner() {
   };
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><CalendarDays size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Study planner</h1>
+      <h1 className="flex items-center gap-3 text-[length:var(--type-title)] text-[#eef0f5]"><CalendarDays size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Study planner</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a3a9b8]">Plan study, revision and test sessions in date order. Saved to your account and synced across your devices</p>
       <form className="dash-panel mt-6 grid gap-4 p-6 sm:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={submit} noValidate>
         <div>

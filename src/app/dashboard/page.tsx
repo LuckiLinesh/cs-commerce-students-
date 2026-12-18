@@ -17,7 +17,7 @@ export default function DashboardHome() {
       <header className="dash-panel px-5 py-5 sm:px-6 sm:py-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="text-[28px] font-medium leading-[1.15] text-[#eef0f5]">{needsSetup ? "Dashboard" : `Class ${profile.classLevel}`}</h1>
+            <h1 className="text-[length:var(--type-title)] text-[#eef0f5]">{needsSetup ? "Dashboard" : `Class ${profile.classLevel}`}</h1>
             {needsSetup ? (
               <p className="mt-2 text-sm text-[#a3a9b8]">Choose your class, session and subjects to set up this dashboard</p>
             ) : (

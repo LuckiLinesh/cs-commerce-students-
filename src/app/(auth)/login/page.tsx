@@ -40,7 +40,7 @@ export default function Login() {
     <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
       <div className="glass w-full rounded-[28px] p-8">
         <LogoMark size={52} className="mx-auto" />
-        <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Log in to CS</h1>
+        <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Log in to CS</h1>
         <p className="mt-1 text-center text-sm text-slate-300">Your subjects, planner and notes — on every device</p>
         {!configured && (
           <p role="alert" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-100">

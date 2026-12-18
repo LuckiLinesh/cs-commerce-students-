@@ -14,7 +14,7 @@ export default function Notes() {
   };
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><NotebookPen size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> My notes</h1>
+      <h1 className="flex items-center gap-3 text-[length:var(--type-title)] text-[#eef0f5]"><NotebookPen size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> My notes</h1>
       <p className="mt-2 max-w-2xl text-sm text-[#a3a9b8]">Your own notes, separate from CS chapter content. Saved to your account</p>
       <form className="dash-panel mt-6 space-y-4 p-6" onSubmit={submit} noValidate>
         <div>

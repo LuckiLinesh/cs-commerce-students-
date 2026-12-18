@@ -20,7 +20,7 @@
   --fill: rgba(0, 0, 0, 0.04);
   --fill-strong: rgba(0, 0, 0, 0.07);
   --fg: #1d1d1f;
-  --fg-2: #3a3a3c;
+  --fg-2: #1d1d1f;
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.1);
   --line-strong: rgba(0, 0, 0, 0.18);
@@ -38,6 +38,10 @@
   --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 64px rgba(0, 0, 0, 0.12);
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --body-size: 17px;
+  /* Three type sizes: body 17px, title 28px, display 40/48px. */
+  --type-body: 17px;
+  --type-title: 28px;
+  --type-display: 40px;
   --radius-card: 16px;
   --radius-lg: 20px;
   /* One 8px spacing scale. */
@@ -53,7 +57,7 @@
   --section-gap: 40px;
 }
 @media (min-width: 768px) {
-  :root { --section-gap: 80px; }
+  :root { --section-gap: 80px; --type-display: 48px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -67,7 +71,7 @@
     --fill: rgba(255, 255, 255, 0.06);
     --fill-strong: rgba(255, 255, 255, 0.1);
     --fg: #f5f5f7;
-    --fg-2: #e3e3e8;
+    --fg-2: #f5f5f7;
     --muted: #a6a6ad;
     --line: rgba(255, 255, 255, 0.14);
     --line-strong: rgba(255, 255, 255, 0.24);
@@ -96,7 +100,7 @@
   --fill: rgba(255, 255, 255, 0.06);
   --fill-strong: rgba(255, 255, 255, 0.1);
   --fg: #f5f5f7;
-  --fg-2: #e3e3e8;
+  --fg-2: #f5f5f7;
   --muted: #a6a6ad;
   --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.24);

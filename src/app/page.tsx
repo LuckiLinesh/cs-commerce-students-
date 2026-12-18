@@ -51,7 +51,7 @@ export default function Home() {
       <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-32 sm:px-6 md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-40">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
           <span className="badge"><Sparkles size={13} aria-hidden /> For Class 11 &amp; 12 commerce students</span>
-          <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-[var(--fg)] sm:text-6xl xl:text-[4.4rem]">
+          <h1 className="mt-5 font-display text-[length:var(--type-display)] leading-[1.05] text-[var(--fg)]">
             Commerce,<br />beautifully <span className="text-[var(--accent)]">organised.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
@@ -90,7 +90,7 @@ export default function Home() {
           {(["11", "12"] as const).map((c) => (
             <motion.div key={c} {...fade} className="card group relative overflow-hidden p-7">
               <p className="eyebrow">Class {c}</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)]">{c === "11" ? "Build your foundation" : "Go board-ready"}</h2>
+              <h2 className="mt-2 font-display text-[length:var(--type-title)] text-[var(--fg)]">{c === "11" ? "Build your foundation" : "Go board-ready"}</h2>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">
                 {c === "11" ? "Statistics, microeconomics, accountancy basics and more — your first year of commerce, organised from day one." : "Macroeconomics, Indian Economic Development and board-focused subjects — organised for the year that counts."}
               </p>
@@ -105,7 +105,7 @@ export default function Home() {
         <motion.div {...fade} className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Subject library</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Every commerce subject.<br className="hidden sm:block" /> One home.</h2>
+            <h2 className="mt-2 font-display text-[length:var(--type-title)] text-[var(--fg)]">Every commerce subject.<br className="hidden sm:block" /> One home.</h2>
           </div>
           <label className="surface flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5">
             <Search size={16} className="text-[var(--muted)]" aria-hidden />
@@ -125,7 +125,7 @@ export default function Home() {
       <section className="section mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div {...fade} className="max-w-2xl">
           <p className="eyebrow">Built for the study day</p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Everything in its place.</h2>
+          <h2 className="mt-2 font-display text-[length:var(--type-title)] text-[var(--fg)]">Everything in its place.</h2>
         </motion.div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -143,7 +143,7 @@ export default function Home() {
         <motion.div {...fade} className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow">Student dashboard</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Your class, subjects and plan — at a glance.</h2>
+            <h2 className="mt-2 font-display text-[length:var(--type-title)] text-[var(--fg)]">Your class, subjects and plan — at a glance.</h2>
             <p className="mt-4 leading-relaxed text-[var(--muted)]">After onboarding, your dashboard shows only your subjects, your planner, bookmarks and notes. Until content arrives, everything is honestly empty — no fake progress, ever.</p>
             <Link href="/signup" className="btn-ghost mt-6 !min-h-11 !text-sm">Create your dashboard <ArrowRight size={15} aria-hidden /></Link>
           </div>
@@ -167,11 +167,11 @@ export default function Home() {
         <div className="grid gap-6 lg:grid-cols-2">
           <motion.article {...fade} className="card p-7">
             <Wand2 className="text-[var(--accent)]" size={24} aria-hidden />
-            <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">About CS</h2>
+            <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">About CS</h2>
             <p className="mt-3 leading-relaxed text-[var(--muted)]">CS — Commerce Students — exists for one reason: Class 11 and 12 commerce students deserve the same calm, considered workspace that professionals get. This release ships the full platform; teachers and the CS team then add real notes, questions and solutions inside it, chapter by chapter.</p>
           </motion.article>
           <motion.article {...fade} className="card p-7">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg)]">Coming after v1</h2>
+            <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Coming after v1</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {FUTURE.map((f) => (
                 <li key={f.t} className="flex gap-3">
@@ -187,7 +187,7 @@ export default function Home() {
       {/* FAQ */}
       <section id="faq" className="section mx-auto max-w-3xl scroll-mt-28 px-4 sm:px-6">
         <p className="eyebrow text-center">FAQ</p>
-        <h2 className="mt-2 text-center font-display text-3xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-4xl">Questions, answered</h2>
+        <h2 className="mt-2 text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Questions, answered</h2>
         <div className="mt-8 space-y-3">
           {FAQS.map((f, i) => (
             <div key={f.q} className="card overflow-hidden">
@@ -207,7 +207,7 @@ export default function Home() {
         </div>
         <div className="card mt-14 p-8 text-center">
           <LogoMark size={52} className="mx-auto" />
-          <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">Ready to study smarter?</h2>
+          <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">Ready to study smarter?</h2>
           <p className="mt-2 text-[var(--muted)]">Create your free CS account and pick your class and subjects.</p>
           <Link href="/signup" className="btn-primary mt-6">Get started — it’s free <ArrowRight size={16} aria-hidden /></Link>
         </div>

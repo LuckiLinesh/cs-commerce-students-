@@ -33,7 +33,7 @@ export default function ChapterView({ cls, slug, chapter }: { cls: ClassLevel; s
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Class {cls} · {s.name} · {SESSIONS[0]}</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold text-white">{isPreview ? "Chapter preview" : chapter.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</h1>
+          <h1 className="mt-2 font-display text-[length:var(--type-display)] text-white">{isPreview ? "Chapter preview" : chapter.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</h1>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-400"><Lock size={13} /> Learning material for this chapter is not published yet.</p>
         </div>
         <button onClick={() => toggleBookmark({ title: `${s.name} chapter · Class ${cls}`, href, kind: "Chapter" })} className="btn-ghost text-sm" aria-pressed={saved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {saved ? "Bookmarked" : "Bookmark chapter"}</button>

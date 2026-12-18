@@ -23,7 +23,7 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
               <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">Class {cls}</span>
               <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{SESSIONS[0]}</span>
             </div>
-            <h1 className="mt-4 font-display text-4xl font-extrabold text-white sm:text-5xl">{s.name}</h1>
+            <h1 className="mt-4 font-display text-[length:var(--type-display)] text-white">{s.name}</h1>
             <p className="mt-3 leading-relaxed text-slate-300">{s.blurb}</p>
           </div>
           <button onClick={() => toggleBookmark({ title: `${s.name} · Class ${cls}`, href, kind: "Subject" })} className="btn-ghost text-sm" aria-pressed={saved}>{saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />} {saved ? "Bookmarked" : "Bookmark"}</button>
@@ -35,12 +35,12 @@ export default function SubjectView({ cls, slug }: { cls: ClassLevel; slug: stri
 
       {sections && (
         <div className="mt-8">
-          <h2 className="font-display text-2xl font-bold text-white">Sections in Class {cls}</h2>
+          <h2 className="font-display text-[length:var(--type-title)] text-white">Sections in Class {cls}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">{sections.map(sec => <article key={sec} className="glass-soft p-6"><BookOpen className="text-cyan-300" /><h3 className="mt-3 font-display text-lg font-bold text-white">{sec}</h3><p className="mt-1 text-sm text-slate-300">Chapters will be listed here once published for session {SESSIONS[0]}.</p></article>)}</div>
         </div>
       )}
 
-      <h2 className="mt-10 font-display text-2xl font-bold text-white">Chapters</h2>
+      <h2 className="mt-10 font-display text-[length:var(--type-title)] text-white">Chapters</h2>
       <div className="mt-4"><EmptyState title="Chapter content coming soon" body="Chapters for this subject will appear here as CS publishes them." /></div>
       <p className="mt-4 text-center text-xs text-slate-400">Chapters are published subject by subject across the academic session.</p>
     </section>

@@ -6,7 +6,7 @@ export default function Notifications() {
   const { notifications } = useStore();
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><Bell size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Notifications</h1>
+      <h1 className="flex items-center gap-3 text-[length:var(--type-title)] text-[#eef0f5]"><Bell size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Notifications</h1>
       <p className="mt-2 text-sm text-[#a3a9b8]">Content releases, revision reminders and announcements</p>
       <div className="mt-6">
         {notifications.length === 0 ? (

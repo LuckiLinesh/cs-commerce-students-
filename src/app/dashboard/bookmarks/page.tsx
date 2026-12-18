@@ -7,7 +7,7 @@ export default function Bookmarks() {
   const { bookmarks, toggleBookmark } = useStore();
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-[28px] font-medium leading-[1.15] text-[#eef0f5]"><Bookmark size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Bookmarks</h1>
+      <h1 className="flex items-center gap-3 text-[length:var(--type-title)] text-[#eef0f5]"><Bookmark size={20} strokeWidth={1.5} className="text-[#8b95a7]" /> Bookmarks</h1>
       <p className="mt-2 text-sm text-[#a3a9b8]">Subjects and chapters you save, in one list</p>
       <div className="mt-6">
         {bookmarks.length === 0 ? <EmptyState title="Nothing bookmarked yet" body="Open any subject page and tap the bookmark icon. Saved items will collect here" cta="Browse subjects" href="/classes/11" />

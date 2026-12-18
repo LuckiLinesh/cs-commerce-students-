@@ -38,13 +38,13 @@ export default function Signup() {
         {verifyEmail ? (
           <>
             <MailCheck className="mx-auto mt-6 text-cyan-300" size={36} />
-            <h1 className="mt-4 text-center font-display text-2xl font-extrabold text-white">Check your inbox</h1>
+            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Check your inbox</h1>
             <p className="mt-3 text-center text-sm leading-relaxed text-slate-300">We sent a confirmation link to <span className="font-bold text-white">{verifyEmail}</span>. Click it to verify your account, then log in. Check spam if you don’t see it</p>
             <Link href="/login" className="btn-primary mt-6 w-full justify-center">Go to log in</Link>
           </>
         ) : (
           <>
-            <h1 className="mt-4 text-center font-display text-3xl font-extrabold text-white">Create your CS account</h1>
+            <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-white">Create your CS account</h1>
             <p className="mt-1 text-center text-sm text-slate-300">Free for Class 11 &amp; 12 commerce students</p>
             {!configured && (
               <p role="alert" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-100">

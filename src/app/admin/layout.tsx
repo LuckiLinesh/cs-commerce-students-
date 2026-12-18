@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <section className="mx-auto max-w-xl px-4 pb-24 pt-40 text-center">
       <div className="glass p-9">
         <ShieldAlert className="mx-auto text-rose-300" size={40} />
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-white">Admins only</h1>
+        <h1 className="mt-4 font-display text-[length:var(--type-title)] text-white">Admins only</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-300">You’re signed in as a student ({user.email}), so this area isn’t available. If you need admin access, contact the CS team.</p>
         <Link href="/dashboard" className="btn-primary mt-6 text-sm">Back to my dashboard</Link>
       </div>
