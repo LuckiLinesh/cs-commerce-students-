@@ -5,7 +5,6 @@ import { useStore } from "@/lib/store";
 import { SUBJECTS } from "@/lib/subjects";
 import { SESSIONS, type ClassLevel } from "@/lib/types";
 import ThemeToggle from "@/components/ThemeToggle";
-import { applyTheme, normaliseTheme, THEME_KEY, type ThemeMode } from "@/lib/theme";
 export default function Settings() {
   const { user, profile, setProfile, ready } = useStore();
   const [cls, setCls] = useState<ClassLevel>((profile.classLevel as ClassLevel) || "11");
@@ -16,7 +15,6 @@ export default function Settings() {
     "12": profile.subjectsByClass?.["12"] || [],
   });
   const [compact, setCompact] = useState(Boolean(profile.compact));
-  const [theme, setTheme] = useState<ThemeMode>(normaliseTheme(profile.theme));
   const [saved, setSaved] = useState(false);
   const inited = useRef(false);
   useEffect(() => {
@@ -27,13 +25,12 @@ export default function Settings() {
     setGoal(profile.goal || "Board preparation");
     setPicksByClass({ "11": profile.subjectsByClass?.["11"] || [], "12": profile.subjectsByClass?.["12"] || [] });
     setCompact(Boolean(profile.compact));
-    setTheme(normaliseTheme(profile.theme));
   }, [ready, profile]);
   const picked = picksByClass[cls] || [];
   const available = SUBJECTS.filter(s => s.classes.includes(cls));
   const toggle = (slug: string) => setPicksByClass(prev => ({ ...prev, [cls]: (prev[cls] || []).includes(slug) ? (prev[cls] || []).filter(x => x !== slug) : [...(prev[cls] || []), slug] }));
   const save = () => {
-    setProfile({ classLevel: cls, session, subjects: picked, goal, subjectsByClass: picksByClass, compact, theme });
+    setProfile({ classLevel: cls, session, subjects: picked, goal, subjectsByClass: picksByClass, compact });
     setSaved(true); setTimeout(() => setSaved(false), 2500);
   };
   return (
@@ -62,10 +59,10 @@ export default function Settings() {
         </div>
         <h2 className="mt-8 text-sm font-medium text-[#eef0f5]">Preferences</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div className="dash-raised flex h-11 items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Quick appearance <ThemeToggle compact /></div>
-          <label className="dash-raised flex h-11 cursor-pointer items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Theme
-            <select aria-label="Theme" className="dash-input !w-auto !py-1.5 text-xs" value={theme} onChange={e => { const mode = e.target.value as ThemeMode; setTheme(mode); applyTheme(mode); try { window.localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ } }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-          </label>
+          <div className="dash-raised flex flex-wrap items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm text-[#eef0f5] sm:col-span-2">
+            <span>Appearance</span>
+            <ThemeToggle />
+          </div>
           <label className="dash-raised flex h-11 cursor-pointer items-center justify-between rounded-lg px-3.5 text-sm text-[#eef0f5]">Compact cards
             <input type="checkbox" checked={compact} onChange={e => setCompact(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
           </label>

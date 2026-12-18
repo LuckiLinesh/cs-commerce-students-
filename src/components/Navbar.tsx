@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Search, Menu, X, LayoutDashboard, Shield } from "lucide-react";
 import { Logo } from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import { useStore } from "@/lib/store";
 
 export default function Navbar() {
@@ -37,7 +36,6 @@ export default function Navbar() {
               <Search size={14} aria-hidden /> Search
               <kbd className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-sans text-[10px] text-[var(--muted)]">Ctrl K</kbd>
             </button>
-            <div className="hidden md:block"><ThemeToggle compact /></div>
             {user?.role === "admin" && (
               <Link href="/admin" className="btn-ghost hidden !min-h-9 !rounded-full !px-3 !text-xs md:inline-flex"><Shield size={14} aria-hidden /> Admin</Link>
             )}
