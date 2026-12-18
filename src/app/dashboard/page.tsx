@@ -13,26 +13,21 @@ export default function DashboardHome() {
   const upcoming = [...plan].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
   return (
     <div className="space-y-8">
-      {/* Header — page name and period, real counts only */}
-      <header className="dash-panel px-6 py-6">
-        <div className="flex flex-wrap items-start justify-between gap-6">
+      {/* Header — page name and real counts only */}
+      <header className="dash-panel px-5 py-5 sm:px-6 sm:py-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-[28px] font-medium leading-[1.15] text-[#eef0f5]">{needsSetup ? "Dashboard" : `Class ${profile.classLevel}`}</h1>
-            <p className="mt-2 text-sm text-[#a3a9b8]">
-              {needsSetup
-                ? "Choose your class, session and subjects to set up this dashboard"
-                : `${profile.session} · ${profile.goal || "Learning"} · ${enrolled.length} ${enrolled.length === 1 ? "subject" : "subjects"} selected`}
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            {!needsSetup && (
-              <div className="text-right">
-                <p className="text-[28px] font-medium leading-none text-[#eef0f5] tabular-nums">{enrolled.length}</p>
-                <p className="mt-1.5 text-xs text-[#8b95a7]">subjects</p>
-              </div>
+            {needsSetup ? (
+              <p className="mt-2 text-sm text-[#a3a9b8]">Choose your class, session and subjects to set up this dashboard</p>
+            ) : (
+              <>
+                <p className="mt-1.5 text-sm text-[#eef0f5]">{enrolled.length} {enrolled.length === 1 ? "subject" : "subjects"} selected</p>
+                <p className="mt-1 text-sm text-[#a3a9b8]">{profile.session} · {profile.goal || "Learning"}</p>
+              </>
             )}
-            {needsSetup && <Link href="/onboarding" className="dash-btn-primary">Set up profile <ArrowRight size={16} strokeWidth={1.5} /></Link>}
           </div>
+          {needsSetup && <Link href="/onboarding" className="dash-btn-primary">Set up profile <ArrowRight size={16} strokeWidth={1.5} /></Link>}
         </div>
       </header>
 
