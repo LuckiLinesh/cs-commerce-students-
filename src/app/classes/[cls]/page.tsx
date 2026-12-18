@@ -17,7 +17,6 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {subs.map(s => (
           <Link key={s.slug} href={`/classes/${cls}/subjects/${s.slug}`} className="glass group relative overflow-hidden rounded-3xl p-5">
-            <div className={`absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${s.accent} opacity-25 blur-2xl transition group-hover:opacity-45`} />
             <span className="relative rounded-full border border-cyan-200/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-cyan-100">{categoryLabel(s.category)}{s.code ? ` · ${s.code}` : ""}</span>
             <h3 className="relative mt-4 font-display text-xl font-bold text-white">{s.name}</h3>
             <p className="relative mt-2 line-clamp-2 text-sm text-slate-300">{s.blurb}</p>
