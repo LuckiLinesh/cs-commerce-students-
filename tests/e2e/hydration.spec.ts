@@ -60,11 +60,11 @@ test.describe("Client behaviour under strict CSP", () => {
         "Accountancy",
         "Business Studies",
         "Economics",
-        "Information Technology",
         "Informatics Practices",
         "Entrepreneurship",
         "Mathematics",
         "Applied Mathematics",
+        "Information Technology",
       ]);
     }
     const missing = await page.goto("/classes/11/subjects/marketing");

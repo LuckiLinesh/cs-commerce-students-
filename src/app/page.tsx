@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, BookOpen, CalendarDays, FlaskConical, GraduationCap, NotebookPen, Search, ShieldCheck, Sparkles, Target, Trophy, Wand2, ChevronDown, Bot, FileText, Layers } from "lucide-react";
-import { SUBJECTS } from "@/lib/subjects";
+import { SUBJECTS, groupSubjectsByCategory } from "@/lib/subjects";
 import { SubjectCard } from "@/components/ui";
 import { LogoMark } from "@/components/Logo";
 
@@ -45,6 +45,7 @@ export default function Home() {
   const [faq, setFaq] = useState(0);
   const [q, setQ] = useState("");
   const shown = SUBJECTS.filter((s) => !q || s.name.toLowerCase().includes(q.toLowerCase()));
+  const groups = groupSubjectsByCategory(shown);
   return (
     <div className="overflow-x-clip">
       {/* HERO */}
@@ -113,8 +114,15 @@ export default function Home() {
         {shown.length === 0 ? (
           <p className="card mt-8 p-8 text-center text-[var(--muted)]">No subject matches “{q}”.</p>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((s) => <SubjectCard key={s.slug} s={s} />)}
+          <div className="mt-8 space-y-8">
+            {groups.map((g) => (
+              <div key={g.key}>
+                <p className="mb-3 text-sm font-medium text-[var(--muted)]">{g.label}</p>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.subjects.map((s) => <SubjectCard key={s.slug} s={s} />)}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </section>
