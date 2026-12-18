@@ -118,11 +118,45 @@ test.describe("Security controls", () => {
     }
   });
 
-  test("unknown class and subject URLs fail safely without stack traces", async ({ request }) => {
-    const cls = await request.get("/classes/13", { failOnStatusCode: false });
-    expect(cls.status()).toBe(404);
-    const body = await cls.text();
-    expect(body).not.toMatch(/at\s+\w+\s+\(.*:\d+:\d+\)/);
-    expect(body).not.toContain("NEXT_PUBLIC");
+  test("unknown class and subject URLs return real 404s without stack traces or developer copy", async ({ request }) => {
+    for (const path of [
+      "/classes/13",
+      "/classes/11/subjects/marketing",
+      "/classes/12/subjects/not-a-subject",
+      "/classes/13/subjects/accountancy",
+      "/classes/11/subjects/marketing/chapters/preview",
+    ]) {
+      const res = await request.get(path, { failOnStatusCode: false });
+      expect(res.status(), path).toBe(404);
+      const body = await res.text();
+      expect(body).not.toMatch(/at\s+\w+\s+\(.*:\d+:\d+\)/);
+      expect(body).not.toContain("NEXT_PUBLIC");
+      for (const banned of ["Structure ready", "is already built and waiting", "configurable per school"]) {
+        expect(body, `${path} leaks developer copy`).not.toContain(banned);
+        expect(body, `${path} leaks developer copy`).not.toMatch(/structure ready/i);
+      }
+    }
+    for (const path of ["/classes/11", "/classes/11/subjects/accountancy", "/classes/11/subjects/accountancy/chapters/preview"]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      const body = await res.text();
+      expect(body).not.toMatch(/structure ready|is already built and waiting|configurable per school/i);
+    }
+  });
+
+  test("legacy app URLs redirect to their dashboard equivalents", async ({ request }) => {
+    const expected: Record<string, string> = {
+      "/settings": "/dashboard/settings",
+      "/profile": "/dashboard/settings",
+      "/planner": "/dashboard/planner",
+      "/notes": "/dashboard/notes",
+      "/bookmarks": "/dashboard/bookmarks",
+      "/notifications": "/dashboard/notifications",
+    };
+    for (const [from, to] of Object.entries(expected)) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect(res.status(), from).toBe(307);
+      expect(res.headers()["location"], from).toBe(to);
+    }
   });
 });

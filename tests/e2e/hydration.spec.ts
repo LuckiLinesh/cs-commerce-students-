@@ -67,8 +67,9 @@ test.describe("Client behaviour under strict CSP", () => {
         "Applied Mathematics",
       ]);
     }
-    await page.goto("/classes/11/subjects/marketing");
-    await expect(page.getByText("Subject not found")).toBeVisible();
+    const missing = await page.goto("/classes/11/subjects/marketing");
+    expect(missing?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
   });
 
   test("subject page renders with no errors and a working bookmark toggle (anon shows sign-in prompt or local save)", async ({ page }) => {

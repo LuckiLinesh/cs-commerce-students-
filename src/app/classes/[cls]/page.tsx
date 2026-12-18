@@ -10,7 +10,7 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
   const subs = subjectsForClass(cls as ClassLevel);
   return (
     <section className="mx-auto max-w-7xl px-4 pb-24 pt-36 sm:px-6">
-      <p className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-hover)]"><GraduationCap size={14} /> CBSE · Session {SESSIONS[0]} · configurable per school</p>
+      <p className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-hover)]"><GraduationCap size={14} /> CBSE · Session {SESSIONS[0]}</p>
       <h1 className="mt-5 font-display text-5xl font-extrabold text-white">Class {cls}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-slate-300">Your {cls === "11" ? "foundation year" : "board year"} library. Pick a subject to see its chapter structure — chapters fill in as CS publishes content, subject by subject. Not every school offers every subject; enable yours in onboarding.</p>
       <h2 className="mt-10 font-display text-xl font-bold text-white">Subjects</h2>
