@@ -37,8 +37,8 @@ export default function Login() {
   };
   const google = async () => { setErr(""); const error = await signInWithGoogle(); if (error) setErr(error); };
   return (
-    <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
-      <div className="glass w-full rounded-[28px] p-8">
+    <section className="mx-auto flex min-h-[92vh] max-w-[360px] items-center px-4 pb-16 pt-24">
+      <div className="glass w-full rounded-[20px] p-8">
         <LogoMark size={52} className="mx-auto" />
         <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Log in to CS</h1>
         <p className="mt-1 text-center text-sm text-[var(--muted)]">Your subjects, planner and notes — on every device</p>

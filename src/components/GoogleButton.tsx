@@ -12,7 +12,7 @@ export function GoogleIcon({ size = 18 }: { size?: number }) {
 export default function GoogleButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled}
-      className="flex min-h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-white px-4 text-[15px] font-medium text-[#1f1f23] transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+      className="flex min-h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-[var(--card-line)] bg-[var(--surface)] px-4 text-[15px] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)] disabled:cursor-not-allowed disabled:opacity-50">
       <GoogleIcon /> Continue with Google
     </button>
   );
@@ -20,9 +20,9 @@ export default function GoogleButton({ onClick, disabled }: { onClick: () => voi
 export function OrDivider({ label = "or continue with email" }: { label?: string }) {
   return (
     <div className="my-5 flex items-center gap-3" aria-hidden="true">
-      <span className="h-px flex-1 bg-white/10" />
-      <span className="text-xs text-[#8b95a7]">{label}</span>
-      <span className="h-px flex-1 bg-white/10" />
+      <span className="h-px flex-1 bg-[var(--line)]" />
+      <span className="text-xs text-[var(--muted)]">{label}</span>
+      <span className="h-px flex-1 bg-[var(--line)]" />
     </div>
   );
 }

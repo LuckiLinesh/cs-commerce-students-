@@ -23,8 +23,8 @@ export default function Forgot() {
     setSent(true);
   };
   return (
-    <section className="mx-auto flex min-h-[92vh] max-w-md items-center px-4 pb-20 pt-36">
-      <div className="glass w-full p-8">
+    <section className="mx-auto flex min-h-[92vh] max-w-[360px] items-center px-4 pb-16 pt-24">
+      <div className="glass w-full rounded-[20px] p-8">
         <LogoMark size={52} className="mx-auto" />
         <h1 className="mt-4 text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Forgot password?</h1>
         {sent ? (<><MailCheck className="mx-auto mt-6 text-[var(--muted)]" size={36} aria-hidden /><p className="mt-3 text-center text-sm leading-relaxed text-[var(--muted)]">If an account exists for <span className="font-semibold text-[var(--fg)]">{email}</span>, a password reset link is on its way. Open it to choose a new password</p></>)
