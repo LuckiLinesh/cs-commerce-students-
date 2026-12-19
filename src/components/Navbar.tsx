@@ -19,7 +19,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-7xl px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] sm:px-6">
         <div className="glass-soft flex items-center justify-between gap-3 rounded-full py-2 pl-4 pr-2.5">
-          <Link href="/" className="shrink-0" aria-label="CS home"><Logo size={34} /></Link>
+          <Link href="/" className="shrink-0"><Logo size={34} /></Link>
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="btn-quiet !min-h-9 rounded-full !text-sm !font-medium text-[var(--fg-2)] hover:text-[var(--fg)]">
@@ -30,9 +30,9 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={search}
-              aria-label="Search"
               className="hidden min-h-9 items-center rounded-full border border-[var(--line)] px-3 text-xs font-medium text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--fill)] hover:text-[var(--fg)] md:inline-flex"
             >
+              <span className="sr-only">Search </span>
               <kbd className="font-sans tracking-wide">Ctrl K</kbd>
             </button>
             {user?.role === "admin" && (
