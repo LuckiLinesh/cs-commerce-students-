@@ -11,7 +11,9 @@
     "test:unit": "vitest run",
     "test:api": "vitest run tests/api",
     "test:e2e": "playwright test",
-    "test:e2e:desktop": "playwright test --project=desktop-chromium"
+    "test:e2e:desktop": "playwright test --project=desktop-chromium",
+    "notes:build": "node scripts/build-notes-manifest.mjs",
+    "notes:check": "node scripts/check-notes.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.27.0",
@@ -40,6 +42,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "jsdom": "^31.3.0",
+    "pdfjs-dist": "^6.5.438",
     "postcss": "^8.5.0",
     "supabase": "^3.6.0",
     "tailwindcss": "^4.1.0",

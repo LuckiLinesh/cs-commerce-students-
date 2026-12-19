@@ -4,6 +4,8 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 .embarko-base
+data/.notes-scan-cache.json
+data/.notes-scan-cache.json.*.tmp
 
 test-results/
 playwright-report/
