@@ -1,0 +1,353 @@
+{
+  "site": "https://cs-commerce-students.vercel.app",
+  "generatedAt": "Sun, 20 Dec 2026 09:09:02 GMT",
+  "axe": [
+    {
+      "path": "/",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/economics",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/entrepreneurship",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/informatics-practices",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/papers",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/accountancy/papers",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/search",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/economics",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/entrepreneurship",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/informatics-practices",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/papers",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/accountancy/papers",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/search",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    }
+  ],
+  "overflow": [
+    {
+      "width": 360,
+      "path": "/",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/economics",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/accountancy/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/search",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/economics",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/accountancy/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/search",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/economics",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/accountancy/papers",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/search",
+      "overflowPx": 0
+    }
+  ],
+  "menu": {
+    "opened": true,
+    "closed": true,
+    "downloadHeight": 52,
+    "downloadWidth": 294
+  },
+  "notFound": [
+    {
+      "path": "/classes/13",
+      "status": 404
+    },
+    {
+      "path": "/classes/11/subjects/not-a-subject",
+      "status": 404
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/not-a-chapter",
+      "status": 404
+    },
+    {
+      "path": "/classes/12/subjects/accountancy/papers/no-such-year",
+      "status": 404
+    },
+    {
+      "path": "/api/notes/no-such-file",
+      "status": 404
+    },
+    {
+      "path": "/classes/11/papers",
+      "status": 404
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/papers",
+      "status": 404
+    },
+    {
+      "path": "/classes/12/subjects/not-a-subject/papers",
+      "status": 404
+    }
+  ],
+  "search": {
+    "brsNoResults": true,
+    "bothClassLinks": true,
+    "foundHeading": true,
+    "paletteOpened": true,
+    "paletteFound": true
+  },
+  "preview": {
+    "pdfRequestsBeforePreview": 0,
+    "pdfRequestsAfterPreview": 1,
+    "chapterHtmlBytes": 70826,
+    "inlineXFO": "SAMEORIGIN",
+    "inlineCSPFrame": true,
+    "downloadXFO": "DENY",
+    "downloadDisposition": "attachment; filename=\"Bank Reconciliation Statement - Notes.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20Notes.pdf"
+  },
+  "keyboard": {
+    "focusedVia": "keyboard focus() then Enter (no pointer click)",
+    "suggested": "Bank Reconciliation Statement - Notes.pdf",
+    "bytes": 494694,
+    "expectedBytes": 494694,
+    "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2",
+    "expectedSha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+  },
+  "summary": {
+    "allOk": true,
+    "axePagesScanned": 24,
+    "axePagesWithViolations": 0,
+    "maxOverflowPx": 0,
+    "notFoundAll404": true,
+    "keyboardOk": true,
+    "searchOk": true,
+    "previewOk": true,
+    "menuOk": true
+  }
+}

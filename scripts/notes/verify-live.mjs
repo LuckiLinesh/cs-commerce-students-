@@ -109,7 +109,8 @@ await sPage.goto(SITE + "/", { waitUntil: "networkidle" });
 await sPage.keyboard.press("Control+k");
 const palette = sPage.getByRole("dialog", { name: "Search CS" });
 await palette.waitFor({ state: "visible", timeout: 15_000 });
-await palette.getByLabel("Search").fill("bank reconciliation");
+await palette.getByRole("textbox", { name: "Search", exact: true }).fill("bank reconciliation");
+await palette.getByRole("button", { name: /Bank Reconciliation Statement/ }).first().waitFor({ state: "visible", timeout: 15_000 });
 const paletteFound = await palette.getByRole("button", { name: /Bank Reconciliation Statement/ }).first().isVisible();
 result.search = { brsNoResults, bothClassLinks, foundHeading, paletteOpened: true, paletteFound };
 

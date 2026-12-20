@@ -176,6 +176,17 @@ const [slowDownload] = await Promise.all([
 const slowPath = await slowDownload.path();
 const tapToFileMs = Date.now() - tapStart;
 const slowBytes = (await readFile(slowPath)).length;
+// Chrome fulfils <a download> requests in the browser process, outside the page's
+// CDP network emulation, so the tap above finishes at full host speed. To get a
+// true slow-3G transfer number for the same download URL, fetch the exact URL
+// from inside the throttled page and time it to the last byte.
+const fetchStart = Date.now();
+const viaSlowNetwork = await slowPage.evaluate(async (id) => {
+  const res = await fetch(`/api/notes/${id}`);
+  const buf = await res.arrayBuffer();
+  return { status: res.status, bytes: buf.byteLength };
+}, slowTarget.file.id);
+const slowFetchMs = Date.now() - fetchStart;
 const slow = {
   url: slowUrl,
   profile: "400 kbps down / 400 kbps up / 2000 ms RTT",
@@ -185,6 +196,9 @@ const slow = {
   file: slowTarget.file.filename,
   fileBytes: slowBytes,
   tapToDownloadMs: tapToFileMs,
+  slowFetchMs,
+  slowFetchStatus: viaSlowNetwork.status,
+  slowFetchBytes: viaSlowNetwork.bytes,
 };
 
 await browser.close();
@@ -220,7 +234,9 @@ const md = [
   `- Profile: ${slow.profile}`,
   `- First load to \`load\` event: **${(loadMs / 1000).toFixed(1)} s** (heading visible at ${(headingMs / 1000).toFixed(1)} s; DOMContentLoaded ${(perf.domContentLoaded / 1000).toFixed(1)} s)`,
   `- Requests: ${perf.resources}; transferred: ${perf.transferBytes.toLocaleString("en-US")} bytes (HTML document ${perf.htmlTransfer.toLocaleString("en-US")} bytes)`,
-  `- Tap to download complete: **${(tapToFileMs / 1000).toFixed(1)} s** for ${slow.file} (${slowBytes.toLocaleString("en-US")} bytes)`,
+  `- Tap to download complete (real browser download, unthrottled by Chrome's download manager): **${(tapToFileMs / 1000).toFixed(1)} s** for ${slow.file} (${slowBytes.toLocaleString("en-US")} bytes)`,
+  `- Same download URL fetched inside the throttled page (true slow-3G transfer to the last byte): **${(slow.slowFetchMs / 1000).toFixed(1)} s** for ${slow.slowFetchBytes.toLocaleString("en-US")} bytes (HTTP ${slow.slowFetchStatus})`,
+  `- Tap-to-download copy byte size: ${slowBytes.toLocaleString("en-US")} bytes (expected ${slowTarget.file.bytes.toLocaleString("en-US")})`,
   "",
   `Result: **${rows.filter((r) => r.ok).length} / 12 downloads PASS**; slow-3G measurement ${slowBytes === slowTarget.file.bytes ? "completed" : "did not complete"}.`,
   "",
