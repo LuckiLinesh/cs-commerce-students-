@@ -51,25 +51,42 @@ test.describe("Client behaviour under strict CSP", () => {
     expect(problems).toEqual([]);
   });
 
-  test("subject library and class pages list exactly the nine subjects", async ({ page }) => {
-    for (const path of ["/classes/11", "/classes/12"]) {
-      await page.goto(path);
-      const headings = await page.locator("main article h3, main a h3, main a h2").allTextContents();
-      expect(headings.map(h => h.trim())).toEqual([
-        "English Core",
-        "Accountancy",
-        "Business Studies",
-        "Economics",
-        "Informatics Practices",
-        "Entrepreneurship",
-        "Mathematics",
-        "Applied Mathematics",
-        "Information Technology",
-      ]);
+  test("class pages list exactly the subjects in the manifest, with honest catalogue entries", async ({ page }) => {
+    await page.goto("/classes/11");
+    const c11 = await page.locator("main a h3").allTextContents();
+    expect(c11.map((h) => h.trim())).toEqual([
+      "Accountancy",
+      "Business Studies",
+      "Economics",
+      "English Core",
+      "Entrepreneurship",
+      "Informatics Practices",
+      "Information Technology",
+    ]);
+    await expect(page.getByText("1 chapter so far")).toHaveCount(2);
+    await expect(page.getByText("15 chapters", { exact: false }).first()).toBeVisible();
+
+    await page.goto("/classes/12");
+    const c12 = await page.locator("main a h3").allTextContents();
+    expect(c12.map((h) => h.trim())).toEqual([
+      "Accountancy",
+      "Business Studies",
+      "Economics",
+      "English Core",
+      "Information Technology",
+    ]);
+    // Empty Class 12 subjects stay catalogue entries with no link.
+    for (const name of ["Entrepreneurship", "Informatics Practices"]) {
+      await expect(page.getByText(name, { exact: true })).toBeVisible();
+      await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(0);
     }
-    const missing = await page.goto("/classes/11/subjects/marketing");
-    expect(missing?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Previous year papers/ }).first()).toBeVisible();
+
+    for (const path of ["/classes/11/subjects/marketing", "/classes/12/subjects/entrepreneurship", "/classes/12/subjects/informatics-practices"]) {
+      const missing = await page.goto(path);
+      expect(missing?.status(), path).toBe(404);
+      await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    }
   });
 
   test("subject page renders with no errors and a working bookmark toggle (anon shows sign-in prompt or local save)", async ({ page }) => {

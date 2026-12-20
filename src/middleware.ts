@@ -58,8 +58,13 @@ export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   let userId: string | null = null;
 
+  const skipSession = pathname.startsWith("/api/notes/");
   if (isCrossSiteWrite(request)) {
     response = NextResponse.json({ error: "Cross-site request blocked", traceId }, { status: 403 });
+    applyHeaders(response, csp, traceId);
+  } else if (skipSession) {
+    // Public file downloads need no session. Skipping the auth round-trip keeps
+    // downloads fast and keeps the PDF bytes streaming from the file host.
     applyHeaders(response, csp, traceId);
   } else {
     // Server-side session validation on every request (and cookie refresh for @supabase/ssr).
@@ -110,6 +115,17 @@ export async function middleware(request: NextRequest) {
       }
     }
     applyHeaders(response, csp, traceId);
+  }
+
+  // Same-origin PDF previews are framed by /classes/... chapter pages. The notes
+  // file route may be framed by this site only; every other page stays unframeable.
+  if (pathname.startsWith("/api/notes/")) {
+    const inline = request.nextUrl.searchParams.get("inline") === "1";
+    response.headers.set("x-frame-options", inline ? "SAMEORIGIN" : "DENY");
+    response.headers.set(
+      "content-security-policy",
+      csp.replace("frame-ancestors 'none'", inline ? "frame-ancestors 'self'" : "frame-ancestors 'none'"),
+    );
   }
 
   // One structured JSON log line per request: identifier only, never cookies, tokens or query strings.

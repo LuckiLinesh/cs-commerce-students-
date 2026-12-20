@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T10:39:44.145Z",
+  "generatedAt": "2026-12-19T10:57:17.086Z",
   "source": "C:\\Users\\lucki\\AppData\\Local\\Temp\\opencode\\cs-notes-source",
   "totals": {
     "files": 980,
@@ -25,6 +25,7 @@
             "sourcePath": "Class 11/Accountancy/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 15,
           "chapterCount": 15,
           "fileCount": 105,
           "bytes": 140813072,
@@ -1380,6 +1381,7 @@
             "sourcePath": "Class 11/Business Studies/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 11,
           "chapterCount": 11,
           "fileCount": 77,
           "bytes": 36530281,
@@ -3635,6 +3637,7 @@
               ]
             }
           ],
+          "expectedChapterCount": 13,
           "chapterCount": 13,
           "fileCount": 99,
           "bytes": 102357480,
@@ -4900,6 +4903,7 @@
             "sourcePath": "Class 11/English Core/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 16,
           "chapterCount": 16,
           "fileCount": 96,
           "bytes": 100190297,
@@ -6168,6 +6172,7 @@
             "sourcePath": "Class 11/Entrepreneurship/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 7,
           "chapterCount": 1,
           "fileCount": 7,
           "bytes": 7564097,
@@ -6277,6 +6282,7 @@
             "sourcePath": "Class 11/Informatics Practices/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 15,
           "chapterCount": 1,
           "fileCount": 7,
           "bytes": 9342664,
@@ -6386,6 +6392,7 @@
             "sourcePath": "Class 11/IT/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 12,
           "chapterCount": 12,
           "fileCount": 84,
           "bytes": 12368038,
@@ -7478,6 +7485,7 @@
             "sourcePath": "Class 12/Accountancy/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 14,
           "chapterCount": 14,
           "fileCount": 108,
           "bytes": 62504471,
@@ -8854,6 +8862,7 @@
             "sourcePath": "Class 12/Business Studies/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 12,
           "chapterCount": 12,
           "fileCount": 84,
           "bytes": 55136226,
@@ -9941,1397 +9950,8 @@
             "storagePath": "notes/12/economics/00-index.pdf",
             "sourcePath": "Class 12/Economics/00 Index.pdf"
           },
-          "sections": [
-            {
-              "name": "Introductory Macroeconomics",
-              "chapters": [
-                {
-                  "name": "Introduction to Macroeconomics",
-                  "slug": "introduction-to-macroeconomics",
-                  "folder": "Introduction to Macroeconomics",
-                  "section": "Introductory Macroeconomics",
-                  "order": 1,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Introduction to Macroeconomics - Notes.pdf",
-                      "bytes": 759761,
-                      "pages": 18,
-                      "sha256": "6ccafb7ab46ee7dd4587531a080227624236474bf798f29c712d632ef26c68d6",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Notes.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-notes",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Introduction to Macroeconomics - Quick Revision.pdf",
-                      "bytes": 419962,
-                      "pages": 9,
-                      "sha256": "bbbcb3dda777043235829f1a205a8da5ff1cd96f3358e973d05468071c200407",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Quick Revision.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-quick-revision",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Introduction to Macroeconomics - Definitions.pdf",
-                      "bytes": 398628,
-                      "pages": 9,
-                      "sha256": "d056ef4def499be32f74d2679235f3cc412ca6ed7e49dc67efa13c7ddb752fbb",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Definitions.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-definitions",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Introduction to Macroeconomics - MCQs.pdf",
-                      "bytes": 1025132,
-                      "pages": 26,
-                      "sha256": "bf5b13505d5a0c03540722f1242cdaa3c90b40edf8cca0b0edae09fd6a04e523",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - MCQs.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-mcqs",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Introduction to Macroeconomics - Short Answers.pdf",
-                      "bytes": 765609,
-                      "pages": 19,
-                      "sha256": "b50a10df0472c8682dfd659d11795490ef6bcc8c9f8739ee280f946ce1c5a396",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Short Answers.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-short-answers",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Introduction to Macroeconomics - Long Answers.pdf",
-                      "bytes": 583228,
-                      "pages": 14,
-                      "sha256": "c93776879160c0c5b4b04dee3661df90cbe767c120237a2d665404158779f8bb",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Long Answers.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-long-answers",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Introduction to Macroeconomics - Practice Test.pdf",
-                      "bytes": 772593,
-                      "pages": 19,
-                      "sha256": "1f106723be299ea9e0583c646eaf65edd7fb3d4e0f50258af0781639797030ae",
-                      "sourcePath": "Class 12/Economics/Introduction to Macroeconomics/Introduction to Macroeconomics - Practice Test.pdf",
-                      "id": "c12-economics-introduction-to-macroeconomics-practice-test",
-                      "storagePath": "notes/12/economics/introduction-to-macroeconomics/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "National Income Accounting",
-                  "slug": "national-income-accounting",
-                  "folder": "National Income Accounting",
-                  "section": "Introductory Macroeconomics",
-                  "order": 2,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "National Income Accounting - Notes.pdf",
-                      "bytes": 868613,
-                      "pages": 21,
-                      "sha256": "953e7ed6cb5207bc91f999aca0dbd84de46fe7934fd6cf0c2a2e7843a4891cec",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Notes.pdf",
-                      "id": "c12-economics-national-income-accounting-notes",
-                      "storagePath": "notes/12/economics/national-income-accounting/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "National Income Accounting - Quick Revision.pdf",
-                      "bytes": 384605,
-                      "pages": 8,
-                      "sha256": "59fb5d6d83556a37f55462561f7b10b3df9ed17951d8ea51b961ed2fd337df1c",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Quick Revision.pdf",
-                      "id": "c12-economics-national-income-accounting-quick-revision",
-                      "storagePath": "notes/12/economics/national-income-accounting/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "National Income Accounting - Definitions.pdf",
-                      "bytes": 435645,
-                      "pages": 10,
-                      "sha256": "3373a4a18ed920d4d40582f0d160111e9a85751b1f73c63f705cab2f3599339e",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Definitions.pdf",
-                      "id": "c12-economics-national-income-accounting-definitions",
-                      "storagePath": "notes/12/economics/national-income-accounting/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "National Income Accounting - MCQs.pdf",
-                      "bytes": 1243693,
-                      "pages": 32,
-                      "sha256": "cac237f19f3448b537948d724a978cea17906170674bd62be971e28e47ca767b",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - MCQs.pdf",
-                      "id": "c12-economics-national-income-accounting-mcqs",
-                      "storagePath": "notes/12/economics/national-income-accounting/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "National Income Accounting - Short Answers.pdf",
-                      "bytes": 804128,
-                      "pages": 20,
-                      "sha256": "114bce9a4b99b26cb28184f771ccab867854228d1bd8cac1bbb3e3d2ff08a53a",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Short Answers.pdf",
-                      "id": "c12-economics-national-income-accounting-short-answers",
-                      "storagePath": "notes/12/economics/national-income-accounting/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "National Income Accounting - Long Answers.pdf",
-                      "bytes": 657413,
-                      "pages": 16,
-                      "sha256": "262c9f3ccf764ae8eb206c93ae3c6bd26d9287295af1dd6e1dc5c4be308f3d59",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Long Answers.pdf",
-                      "id": "c12-economics-national-income-accounting-long-answers",
-                      "storagePath": "notes/12/economics/national-income-accounting/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "National Income Accounting - Practice Test.pdf",
-                      "bytes": 845141,
-                      "pages": 21,
-                      "sha256": "240536eb166555e3bd61d994aacb5782b2b18fec2586cc595faae2d06a1198d1",
-                      "sourcePath": "Class 12/Economics/National Income Accounting/National Income Accounting - Practice Test.pdf",
-                      "id": "c12-economics-national-income-accounting-practice-test",
-                      "storagePath": "notes/12/economics/national-income-accounting/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Money and Banking",
-                  "slug": "money-and-banking",
-                  "folder": "Money and Banking",
-                  "section": "Introductory Macroeconomics",
-                  "order": 3,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Money and Banking - Notes.pdf",
-                      "bytes": 683195,
-                      "pages": 16,
-                      "sha256": "156125839e62281969454f5c56487abf4fabd05a98bfd00a259ea56779491a5f",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Notes.pdf",
-                      "id": "c12-economics-money-and-banking-notes",
-                      "storagePath": "notes/12/economics/money-and-banking/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Money and Banking - Quick Revision.pdf",
-                      "bytes": 382944,
-                      "pages": 8,
-                      "sha256": "154821c29330fcff153efdfbb8b9470a8486c283089ecd61d02d2fc0ea36f505",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Quick Revision.pdf",
-                      "id": "c12-economics-money-and-banking-quick-revision",
-                      "storagePath": "notes/12/economics/money-and-banking/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Money and Banking - Definitions.pdf",
-                      "bytes": 434798,
-                      "pages": 10,
-                      "sha256": "f626c104da113e567871dcf8046ebbe23c5cbcb5c65d2626cb1fe55d28fdd734",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Definitions.pdf",
-                      "id": "c12-economics-money-and-banking-definitions",
-                      "storagePath": "notes/12/economics/money-and-banking/definitions.pdf"
-                    },
-                    {
-                      "type": "Formula Sheet",
-                      "filename": "Money and Banking - Formula Sheet.pdf",
-                      "bytes": 308536,
-                      "pages": 6,
-                      "sha256": "9e592fbecdc61d1631e4b8f08a7a50560f22a48e3ed433b971f259572672f5ce",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Formula Sheet.pdf",
-                      "id": "c12-economics-money-and-banking-formula-sheet",
-                      "storagePath": "notes/12/economics/money-and-banking/formula-sheet.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Money and Banking - MCQs.pdf",
-                      "bytes": 1170191,
-                      "pages": 30,
-                      "sha256": "7a37f8ca6a47c9bcbb023df6e117aba7aed0d0e87a19610d3f73d10d37010f75",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - MCQs.pdf",
-                      "id": "c12-economics-money-and-banking-mcqs",
-                      "storagePath": "notes/12/economics/money-and-banking/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Money and Banking - Short Answers.pdf",
-                      "bytes": 732632,
-                      "pages": 18,
-                      "sha256": "16db0e25a6699f5cd1dc7a3238ba5f6498d0d05d6ea8467c9e903785440789a1",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Short Answers.pdf",
-                      "id": "c12-economics-money-and-banking-short-answers",
-                      "storagePath": "notes/12/economics/money-and-banking/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Money and Banking - Long Answers.pdf",
-                      "bytes": 656826,
-                      "pages": 16,
-                      "sha256": "4692d85ec5bd67b63313144e5527e37de213c593d7c0e6f0e6f2fbc5a8e9f4e0",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Long Answers.pdf",
-                      "id": "c12-economics-money-and-banking-long-answers",
-                      "storagePath": "notes/12/economics/money-and-banking/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Money and Banking - Practice Test.pdf",
-                      "bytes": 844292,
-                      "pages": 21,
-                      "sha256": "cbc9e60b5f28148d9161dc139f45c7cb7de17feafbf786b118dd9b027b39369c",
-                      "sourcePath": "Class 12/Economics/Money and Banking/Money and Banking - Practice Test.pdf",
-                      "id": "c12-economics-money-and-banking-practice-test",
-                      "storagePath": "notes/12/economics/money-and-banking/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "Formula Sheet",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Determination of Income and Employment",
-                  "slug": "determination-of-income-and-employment",
-                  "folder": "Determination of Income and Employment",
-                  "section": "Introductory Macroeconomics",
-                  "order": 4,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Determination of Income and Employment - Notes.pdf",
-                      "bytes": 794165,
-                      "pages": 19,
-                      "sha256": "b32755f326108129804a500833f221ca71bc5af7f94ed99fa3328bad51253a9b",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Notes.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-notes",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Determination of Income and Employment - Quick Revision.pdf",
-                      "bytes": 383768,
-                      "pages": 8,
-                      "sha256": "a42d7ef83f727b24854aba8efb704b4bd8d36e053aea5b11d48ad64752636873",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Quick Revision.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-quick-revision",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Determination of Income and Employment - Definitions.pdf",
-                      "bytes": 398126,
-                      "pages": 9,
-                      "sha256": "861d91c114e36384b3e4142a56878956f9e1589176a4329c0f27354a1f897008",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Definitions.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-definitions",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/definitions.pdf"
-                    },
-                    {
-                      "type": "Formula Sheet",
-                      "filename": "Determination of Income and Employment - Formula Sheet.pdf",
-                      "bytes": 307961,
-                      "pages": 6,
-                      "sha256": "f022644fa6cb9d9dec6cf24ac856fe08c344ff359280b3f313dd1da2b76d2681",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Formula Sheet.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-formula-sheet",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/formula-sheet.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Determination of Income and Employment - MCQs.pdf",
-                      "bytes": 1132325,
-                      "pages": 29,
-                      "sha256": "752bb08bab3102ebe54e90d61ee430c264770bad7918935e2558c7f9b066046d",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - MCQs.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-mcqs",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Determination of Income and Employment - Short Answers.pdf",
-                      "bytes": 584975,
-                      "pages": 14,
-                      "sha256": "54064da3ba2ad9583b061289c77e5970787be572df8ad9aa904b533832aa9b82",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Short Answers.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-short-answers",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Determination of Income and Employment - Long Answers.pdf",
-                      "bytes": 655074,
-                      "pages": 16,
-                      "sha256": "5ce6b683742a94a1e46043aa9e82b6aeac1592134562e8faeafe1d3933d07f32",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Long Answers.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-long-answers",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Determination of Income and Employment - Practice Test.pdf",
-                      "bytes": 808304,
-                      "pages": 20,
-                      "sha256": "40ff1126a2a8b4f67edf81abbdafca65ad7876bd60c4a3e3543fe4ead9927ca3",
-                      "sourcePath": "Class 12/Economics/Determination of Income and Employment/Determination of Income and Employment - Practice Test.pdf",
-                      "id": "c12-economics-determination-of-income-and-employment-practice-test",
-                      "storagePath": "notes/12/economics/determination-of-income-and-employment/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "Formula Sheet",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Government Budget and the Economy",
-                  "slug": "government-budget-and-the-economy",
-                  "folder": "Government Budget and the Economy",
-                  "section": "Introductory Macroeconomics",
-                  "order": 5,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Government Budget and the Economy - Notes.pdf",
-                      "bytes": 793362,
-                      "pages": 19,
-                      "sha256": "fc68b059b67be2da9816eef6079fd6281b3462ba8d1ae5acc3c8ca8d845f0490",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Notes.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-notes",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Government Budget and the Economy - Quick Revision.pdf",
-                      "bytes": 419532,
-                      "pages": 9,
-                      "sha256": "e46aa67e3248f9c86cec05b34addaad689b9baf095c2a2089e90d456b30ca2d0",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Quick Revision.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-quick-revision",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Government Budget and the Economy - Definitions.pdf",
-                      "bytes": 435114,
-                      "pages": 10,
-                      "sha256": "ce0c2c60878281775c8de51ba5aeb8fd9b9dce41b1d70de8469f847f2d59183d",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Definitions.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-definitions",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/definitions.pdf"
-                    },
-                    {
-                      "type": "Formula Sheet",
-                      "filename": "Government Budget and the Economy - Formula Sheet.pdf",
-                      "bytes": 307989,
-                      "pages": 6,
-                      "sha256": "fe9d3b9cfd337d8d4b24b807164a6f7234a462e8c42dbd63147ec10a51287438",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Formula Sheet.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-formula-sheet",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/formula-sheet.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Government Budget and the Economy - MCQs.pdf",
-                      "bytes": 1243296,
-                      "pages": 32,
-                      "sha256": "113ef0a09571cab39c1d9ea3f7aa078e314551abd379ee131a3bf5dd7af8aac8",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - MCQs.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-mcqs",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Government Budget and the Economy - Short Answers.pdf",
-                      "bytes": 767475,
-                      "pages": 19,
-                      "sha256": "6b853de2589820530e8beeceb03c2062ae018c5d6d98be3201c1cecae361b66b",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Short Answers.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-short-answers",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Government Budget and the Economy - Long Answers.pdf",
-                      "bytes": 692513,
-                      "pages": 17,
-                      "sha256": "272f0c9eacc9091fa2bb09566de4c7ba96a8f4eefd9bf527c9ea5f5cc0845f39",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Long Answers.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-long-answers",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Government Budget and the Economy - Practice Test.pdf",
-                      "bytes": 882020,
-                      "pages": 22,
-                      "sha256": "95a6e1625c2f09303f4e5bd0d596a6ad5d0d71bfa30e47d3eba1a25ce1d18e31",
-                      "sourcePath": "Class 12/Economics/Government Budget and the Economy/Government Budget and the Economy - Practice Test.pdf",
-                      "id": "c12-economics-government-budget-and-the-economy-practice-test",
-                      "storagePath": "notes/12/economics/government-budget-and-the-economy/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "Formula Sheet",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Open Economy Macroeconomics",
-                  "slug": "open-economy-macroeconomics",
-                  "folder": "Open Economy Macroeconomics",
-                  "section": "Introductory Macroeconomics",
-                  "order": 6,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Open Economy Macroeconomics - Notes.pdf",
-                      "bytes": 792094,
-                      "pages": 19,
-                      "sha256": "ff1792faef48c66e31ba4fca837eecab1b1c42079297bdc72cca785b7a6be73e",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Notes.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-notes",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Open Economy Macroeconomics - Quick Revision.pdf",
-                      "bytes": 420566,
-                      "pages": 9,
-                      "sha256": "009a759ae65fa202c347abe6a37bd095ec89853e99ea49ad5f1f68f0b9f91ac8",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Quick Revision.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-quick-revision",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Open Economy Macroeconomics - Definitions.pdf",
-                      "bytes": 397324,
-                      "pages": 9,
-                      "sha256": "eb70a1aecec472d4830812b089152a0f1f02958a3ee5af37f96a5eafb5e07693",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Definitions.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-definitions",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/definitions.pdf"
-                    },
-                    {
-                      "type": "Formula Sheet",
-                      "filename": "Open Economy Macroeconomics - Formula Sheet.pdf",
-                      "bytes": 271166,
-                      "pages": 5,
-                      "sha256": "669b97abac180777cd5b6408ea9cd0a0df64ed91bc1d1af90d9e76b85a797fd4",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Formula Sheet.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-formula-sheet",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/formula-sheet.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Open Economy Macroeconomics - MCQs.pdf",
-                      "bytes": 1096825,
-                      "pages": 28,
-                      "sha256": "9b6e844632ecf474ad2c92f817d0c7e077a021bf14f6e780cfa0df337d57aae9",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - MCQs.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-mcqs",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Open Economy Macroeconomics - Short Answers.pdf",
-                      "bytes": 731178,
-                      "pages": 18,
-                      "sha256": "4f722d5be09da5f2c1bd56d099829062ffb4d234713c9cf1986b5884a5a8f751",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Short Answers.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-short-answers",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Open Economy Macroeconomics - Long Answers.pdf",
-                      "bytes": 692497,
-                      "pages": 17,
-                      "sha256": "c17814c44b8a851003e3fd51bcab018e3502e65f35b979b0e0c56d910fe86e86",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Long Answers.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-long-answers",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Open Economy Macroeconomics - Practice Test.pdf",
-                      "bytes": 882489,
-                      "pages": 22,
-                      "sha256": "b35afe9668722c46c6d4b8a49ee94f6c6e318d3afdf165009d9770a6b0fb4422",
-                      "sourcePath": "Class 12/Economics/Open Economy Macroeconomics/Open Economy Macroeconomics - Practice Test.pdf",
-                      "id": "c12-economics-open-economy-macroeconomics-practice-test",
-                      "storagePath": "notes/12/economics/open-economy-macroeconomics/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "Formula Sheet",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Indian Economic Development",
-              "chapters": [
-                {
-                  "name": "Indian Economy on the Eve of Independence",
-                  "slug": "indian-economy-on-the-eve-of-independence",
-                  "folder": "Indian Economy on the Eve of Independence",
-                  "section": "Indian Economic Development",
-                  "order": 7,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Indian Economy on the Eve of Independence - Notes.pdf",
-                      "bytes": 760636,
-                      "pages": 18,
-                      "sha256": "a4072cb42232161c64a5a6a3b174add120210bccab9975ecb1345233bbccc955",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Notes.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-notes",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Indian Economy on the Eve of Independence - Quick Revision.pdf",
-                      "bytes": 421004,
-                      "pages": 9,
-                      "sha256": "b5619c7854e5124425ee74f5fd5e95d3b79a89308a112338b5012e3d93bc7caa",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Quick Revision.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-quick-revision",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Indian Economy on the Eve of Independence - Definitions.pdf",
-                      "bytes": 435119,
-                      "pages": 10,
-                      "sha256": "2f217216ca518e110f41471743f795f31c2653d79feb81b910f638fef3df4d01",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Definitions.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-definitions",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Indian Economy on the Eve of Independence - MCQs.pdf",
-                      "bytes": 1061827,
-                      "pages": 27,
-                      "sha256": "3eec87668b492baf62cfd7454877704477226125c254524856aab5704d0db6c1",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - MCQs.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-mcqs",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Indian Economy on the Eve of Independence - Short Answers.pdf",
-                      "bytes": 804126,
-                      "pages": 20,
-                      "sha256": "547449a1cf09e9c658608ecab13cd34e14e9eb09684d29c7bb0b847b990a15a2",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Short Answers.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-short-answers",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Indian Economy on the Eve of Independence - Long Answers.pdf",
-                      "bytes": 731102,
-                      "pages": 18,
-                      "sha256": "3e3a1e51b69e6b595d141c302355ad2b679d4aeb42af3927950c61b57fc32889",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Long Answers.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-long-answers",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Indian Economy on the Eve of Independence - Practice Test.pdf",
-                      "bytes": 919781,
-                      "pages": 23,
-                      "sha256": "b8caa4a9644345e47c98a1c5753609e8c95188a8561139b077e6aaa75d498c8f",
-                      "sourcePath": "Class 12/Economics/Indian Economy on the Eve of Independence/Indian Economy on the Eve of Independence - Practice Test.pdf",
-                      "id": "c12-economics-indian-economy-on-the-eve-of-independence-practice-test",
-                      "storagePath": "notes/12/economics/indian-economy-on-the-eve-of-independence/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Indian Economy 1950 to 1990",
-                  "slug": "indian-economy-1950-to-1990",
-                  "folder": "Indian Economy 1950 to 1990",
-                  "section": "Indian Economic Development",
-                  "order": 8,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Indian Economy 1950 to 1990 - Notes.pdf",
-                      "bytes": 982457,
-                      "pages": 24,
-                      "sha256": "dfb621a9bfe3f9c2997c3dbbdcad9b603e73faa5a3ae903c8391db0988e55087",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Notes.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-notes",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Indian Economy 1950 to 1990 - Quick Revision.pdf",
-                      "bytes": 405537,
-                      "pages": 9,
-                      "sha256": "91e875e57b4e286c8c002ec91429b7a84ea2ccdd710db066129be4ed1b646977",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Quick Revision.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-quick-revision",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Indian Economy 1950 to 1990 - Definitions.pdf",
-                      "bytes": 472650,
-                      "pages": 11,
-                      "sha256": "b3b90ff135d403784bdd71d29b5c0e3f547f3496e80190652c7b9f4417054ed1",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Definitions.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-definitions",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Indian Economy 1950 to 1990 - MCQs.pdf",
-                      "bytes": 989270,
-                      "pages": 25,
-                      "sha256": "7af38f66ae736795034a0c3dd67613907d2b6e166ad97611f1d377f64354c715",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - MCQs.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-mcqs",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Indian Economy 1950 to 1990 - Short Answers.pdf",
-                      "bytes": 770979,
-                      "pages": 19,
-                      "sha256": "5eebb43ec6a2724bd9734e80cdd0230009521520529227bafad3c229f03d25f6",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Short Answers.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-short-answers",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Indian Economy 1950 to 1990 - Long Answers.pdf",
-                      "bytes": 548701,
-                      "pages": 13,
-                      "sha256": "b861da2a9fb97684e0ed0a22bb6d18ec02d3922b924eb9be8bbd202527f82e19",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Long Answers.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-long-answers",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Indian Economy 1950 to 1990 - Practice Test.pdf",
-                      "bytes": 774369,
-                      "pages": 19,
-                      "sha256": "1053c73f726c23b52d96e9fa1150ec8a848fa6e7c101266855ef3bce02b6e40b",
-                      "sourcePath": "Class 12/Economics/Indian Economy 1950 to 1990/Indian Economy 1950 to 1990 - Practice Test.pdf",
-                      "id": "c12-economics-indian-economy-1950-to-1990-practice-test",
-                      "storagePath": "notes/12/economics/indian-economy-1950-to-1990/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Liberalisation, Privatisation and Globalisation: An Appraisal",
-                  "slug": "liberalisation-privatisation-and-globalisation-an-appraisal",
-                  "folder": "Liberalisation, Privatisation and Globalisation_ An Appraisal",
-                  "section": "Indian Economic Development",
-                  "order": 9,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Notes.pdf",
-                      "bytes": 797690,
-                      "pages": 19,
-                      "sha256": "4488084b49aea76f174850a5afd3c5327b114f156ba9f413cc70fd7bbef0ffde",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Notes.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-notes",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Quick Revision.pdf",
-                      "bytes": 403297,
-                      "pages": 9,
-                      "sha256": "1d3d7533dbedc14dc57b9f0ba154467ab7d5460d579767427a58eac360fa5592",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Quick Revision.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-quick-revision",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Definitions.pdf",
-                      "bytes": 472574,
-                      "pages": 11,
-                      "sha256": "c8dc88e25967ae05938f47714561ba970f2838c2125c32f4bce2164d81d4bd55",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Definitions.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-definitions",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - MCQs.pdf",
-                      "bytes": 1026003,
-                      "pages": 26,
-                      "sha256": "84c6a410cca11f7bdbb684a1f0d72a15de6c79f4eca0cd9344eae6fb79c42a57",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - MCQs.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-mcqs",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Short Answers.pdf",
-                      "bytes": 807531,
-                      "pages": 20,
-                      "sha256": "cf87fa2c4005c34c15c4c79e8518fdcd2e1e116475dc901005fd21fa21740645",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Short Answers.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-short-answers",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Long Answers.pdf",
-                      "bytes": 585317,
-                      "pages": 14,
-                      "sha256": "068e67c0990d825d51c3d966a978f08d1d8f11183ce7f3c65ec8993c32d876de",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Long Answers.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-long-answers",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Liberalisation, Privatisation and Globalisation_ An Appraisal - Practice Test.pdf",
-                      "bytes": 810968,
-                      "pages": 20,
-                      "sha256": "5e69e52862db7ab7b968422036c946181400ff458a75a749090d2619f4576740",
-                      "sourcePath": "Class 12/Economics/Liberalisation, Privatisation and Globalisation_ An Appraisal/Liberalisation, Privatisation and Globalisation_ An Appraisal - Practice Test.pdf",
-                      "id": "c12-economics-liberalisation-privatisation-and-globalisation-an-appraisal-practice-test",
-                      "storagePath": "notes/12/economics/liberalisation-privatisation-and-globalisation-an-appraisal/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Poverty as a Challenge",
-                  "slug": "poverty-as-a-challenge",
-                  "folder": "Poverty as a Challenge",
-                  "section": "Indian Economic Development",
-                  "order": 10,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Poverty as a Challenge - Notes.pdf",
-                      "bytes": 2131798,
-                      "pages": 24,
-                      "sha256": "5cf3bf7f1294401c53d7590c7af05ab14558be620172e216c37a02619b04c0c6",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Notes.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-notes",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Poverty as a Challenge - Quick Revision.pdf",
-                      "bytes": 743246,
-                      "pages": 8,
-                      "sha256": "7d90c98455f4d8617321bf64e752991cbe5ba6820dbf53757670f002430db029",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Quick Revision.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-quick-revision",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Poverty as a Challenge - Definitions.pdf",
-                      "bytes": 745032,
-                      "pages": 8,
-                      "sha256": "0d6219106962a95625babbd0551b7d2a55d9c9108317154a756574ef7d36249f",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Definitions.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-definitions",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Poverty as a Challenge - MCQs.pdf",
-                      "bytes": 1840695,
-                      "pages": 21,
-                      "sha256": "5fcfa33ee7c8584b891981f3c57d1e5c5322523df2620632829470fed00137a1",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - MCQs.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-mcqs",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Poverty as a Challenge - Short Answers.pdf",
-                      "bytes": 914327,
-                      "pages": 10,
-                      "sha256": "eb3712ff7eab818fcc50d923f71379396085bf1d7f8baf1b9ea72164d0b39f9f",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Short Answers.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-short-answers",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Poverty as a Challenge - Long Answers.pdf",
-                      "bytes": 1001166,
-                      "pages": 11,
-                      "sha256": "fce9fa43435f8c534a6ac67cb7842468733956e140e3d11ae5a096b31a27aa2e",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Long Answers.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-long-answers",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Poverty as a Challenge - Practice Test.pdf",
-                      "bytes": 1080727,
-                      "pages": 12,
-                      "sha256": "a0c55d255b2ff91f07a240d58e599db01f7e2153990a552215441749a6e8c53c",
-                      "sourcePath": "Class 12/Economics/Poverty as a Challenge/Poverty as a Challenge - Practice Test.pdf",
-                      "id": "c12-economics-poverty-as-a-challenge-practice-test",
-                      "storagePath": "notes/12/economics/poverty-as-a-challenge/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Human Capital Formation in India",
-                  "slug": "human-capital-formation-in-india",
-                  "folder": "Human Capital Formation in India",
-                  "section": "Indian Economic Development",
-                  "order": 11,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Human Capital Formation in India - Notes.pdf",
-                      "bytes": 834102,
-                      "pages": 20,
-                      "sha256": "c740df892b3b9ab6dfd36e6aa6488e439d85cc9947ba7d3e16228723d3412876",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Notes.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-notes",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Human Capital Formation in India - Quick Revision.pdf",
-                      "bytes": 366570,
-                      "pages": 8,
-                      "sha256": "71997eeb327c44a2f86d241f6539ccb3d2f4bc0f454d8c4669518cfc2db0e8d1",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Quick Revision.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-quick-revision",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Human Capital Formation in India - Definitions.pdf",
-                      "bytes": 436230,
-                      "pages": 10,
-                      "sha256": "672da7a34ecee3a7a2c24029bc2ffb5d5b81f560a74fb4f31a6907ad282d8fe1",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Definitions.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-definitions",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Human Capital Formation in India - MCQs.pdf",
-                      "bytes": 1060134,
-                      "pages": 27,
-                      "sha256": "383d85a6a07cbfa92d70cbc97c4b1652b1518c505134a76f77d0fe00d422731d",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - MCQs.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-mcqs",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Human Capital Formation in India - Short Answers.pdf",
-                      "bytes": 915998,
-                      "pages": 23,
-                      "sha256": "f80c8e1e27c8025fc003b64d0511e0b8bb5111d7005f731086df416f7c1a35bf",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Short Answers.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-short-answers",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Human Capital Formation in India - Long Answers.pdf",
-                      "bytes": 548245,
-                      "pages": 13,
-                      "sha256": "adf51cb3f13408501ad89ef296d1579451551fb9b3922fc03b35d6217431f242",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Long Answers.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-long-answers",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Human Capital Formation in India - Practice Test.pdf",
-                      "bytes": 847101,
-                      "pages": 21,
-                      "sha256": "63fa820fe96660fac8a1fdef3b476e5fa57bc0f8195d2219581138b7dbb2fe8f",
-                      "sourcePath": "Class 12/Economics/Human Capital Formation in India/Human Capital Formation in India - Practice Test.pdf",
-                      "id": "c12-economics-human-capital-formation-in-india-practice-test",
-                      "storagePath": "notes/12/economics/human-capital-formation-in-india/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Rural Development",
-                  "slug": "rural-development",
-                  "folder": "Rural Development",
-                  "section": "Indian Economic Development",
-                  "order": 12,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Rural Development - Notes.pdf",
-                      "bytes": 759176,
-                      "pages": 18,
-                      "sha256": "4cc8b4cfbc38617b1b210446a11ac84cc7e0f096a80bc9a9541d77cede621086",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Notes.pdf",
-                      "id": "c12-economics-rural-development-notes",
-                      "storagePath": "notes/12/economics/rural-development/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Rural Development - Quick Revision.pdf",
-                      "bytes": 402073,
-                      "pages": 9,
-                      "sha256": "4b12a081a9a6db5b36890ef73138981d07caa051d7a4d59ed59f95afe1253d17",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Quick Revision.pdf",
-                      "id": "c12-economics-rural-development-quick-revision",
-                      "storagePath": "notes/12/economics/rural-development/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Rural Development - Definitions.pdf",
-                      "bytes": 436394,
-                      "pages": 10,
-                      "sha256": "5864d762bf1cbff223b0d174e087640e12028996d939259aae6d57afb594c364",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Definitions.pdf",
-                      "id": "c12-economics-rural-development-definitions",
-                      "storagePath": "notes/12/economics/rural-development/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Rural Development - MCQs.pdf",
-                      "bytes": 951944,
-                      "pages": 24,
-                      "sha256": "c85885df3ca0d9fbf7cd55e0fedfa925ed66b12f7e6c6001575144a2ceecce8c",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - MCQs.pdf",
-                      "id": "c12-economics-rural-development-mcqs",
-                      "storagePath": "notes/12/economics/rural-development/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Rural Development - Short Answers.pdf",
-                      "bytes": 917425,
-                      "pages": 23,
-                      "sha256": "753a29de76661755a2cdcfba18441ff2470aca0e5d4c47d08d72c3efbfec8171",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Short Answers.pdf",
-                      "id": "c12-economics-rural-development-short-answers",
-                      "storagePath": "notes/12/economics/rural-development/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Rural Development - Long Answers.pdf",
-                      "bytes": 585780,
-                      "pages": 14,
-                      "sha256": "39a639deedf6ed4fdef9e799a5a86630ed19aea3fa97876fd5c64b4ff191d32b",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Long Answers.pdf",
-                      "id": "c12-economics-rural-development-long-answers",
-                      "storagePath": "notes/12/economics/rural-development/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Rural Development - Practice Test.pdf",
-                      "bytes": 846692,
-                      "pages": 21,
-                      "sha256": "0579dfcb711e292c76769d50216e2529c391938cb4217edb3643549c4b4af496",
-                      "sourcePath": "Class 12/Economics/Rural Development/Rural Development - Practice Test.pdf",
-                      "id": "c12-economics-rural-development-practice-test",
-                      "storagePath": "notes/12/economics/rural-development/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Employment: Growth, Informalisation and Other Issues",
-                  "slug": "employment-growth-informalisation-and-other-issues",
-                  "folder": "Employment_ Growth, Informalisation and Other Issues",
-                  "section": "Indian Economic Development",
-                  "order": 13,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Notes.pdf",
-                      "bytes": 834632,
-                      "pages": 20,
-                      "sha256": "7b90d620b4d48039ea8f2fb7f149a62443022a4468ea3ecf207d89a96b784501",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Notes.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-notes",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Quick Revision.pdf",
-                      "bytes": 404040,
-                      "pages": 9,
-                      "sha256": "45a490a907c9f31da0c478ec5dc53395be14407e21b89b9390053638a66c5124",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Quick Revision.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-quick-revision",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Definitions.pdf",
-                      "bytes": 436765,
-                      "pages": 10,
-                      "sha256": "8e835de2220f69f4511f65eac989b0b0643ed196509a068f7b403a0affb412d8",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Definitions.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-definitions",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - MCQs.pdf",
-                      "bytes": 913409,
-                      "pages": 23,
-                      "sha256": "826a39380c792053fec6f4b8e70094932f631d7182f332e1203b1a0bf14602fa",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - MCQs.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-mcqs",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Short Answers.pdf",
-                      "bytes": 1026856,
-                      "pages": 26,
-                      "sha256": "081783e18f273cf88e5693ef34eef4d7303a85d65037044d5e25084a155c04e6",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Short Answers.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-short-answers",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Long Answers.pdf",
-                      "bytes": 620738,
-                      "pages": 15,
-                      "sha256": "437e7e5d8d5c19725a530fb49516cb6e7f835d0b95e2eae2aae02d9d41c6b612",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Long Answers.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-long-answers",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Employment_ Growth, Informalisation and Other Issues - Practice Test.pdf",
-                      "bytes": 847642,
-                      "pages": 21,
-                      "sha256": "1ba121e7badacc4e47bcc880f75ddc9a4293ef8ebab0c049be04f7eef06fce33",
-                      "sourcePath": "Class 12/Economics/Employment_ Growth, Informalisation and Other Issues/Employment_ Growth, Informalisation and Other Issues - Practice Test.pdf",
-                      "id": "c12-economics-employment-growth-informalisation-and-other-issues-practice-test",
-                      "storagePath": "notes/12/economics/employment-growth-informalisation-and-other-issues/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Environment and Sustainable Development",
-                  "slug": "environment-and-sustainable-development",
-                  "folder": "Environment and Sustainable Development",
-                  "section": "Indian Economic Development",
-                  "order": 14,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Environment and Sustainable Development - Notes.pdf",
-                      "bytes": 757228,
-                      "pages": 18,
-                      "sha256": "e4d890d98fd4e189df10fbb565fb459fae23e1c6baea6d5035fe3300e6e9185e",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Notes.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-notes",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Environment and Sustainable Development - Quick Revision.pdf",
-                      "bytes": 367130,
-                      "pages": 8,
-                      "sha256": "0a597b96b8561d4759200b4499f2a501ca2b9ee96e50dcf54871bd4e7d78ced1",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Quick Revision.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-quick-revision",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Environment and Sustainable Development - Definitions.pdf",
-                      "bytes": 436383,
-                      "pages": 10,
-                      "sha256": "3ca1890f233d77fea2028e6486679b9af3e24551739c8bd7432d2734f6a0c961",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Definitions.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-definitions",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Environment and Sustainable Development - MCQs.pdf",
-                      "bytes": 987438,
-                      "pages": 25,
-                      "sha256": "4db0307e3ea882f9757c71991cdeb30cee8768097b264440505349c9c981b831",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - MCQs.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-mcqs",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Environment and Sustainable Development - Short Answers.pdf",
-                      "bytes": 1027597,
-                      "pages": 26,
-                      "sha256": "20eac8bb62732b52a61aa4dbd05ca76d3ffa444d8ccc3f7d30a33842af074190",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Short Answers.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-short-answers",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Environment and Sustainable Development - Long Answers.pdf",
-                      "bytes": 621625,
-                      "pages": 15,
-                      "sha256": "62b0a96dad8a503a86757de01c79b88cb1a1cbb2053e7050df12665da8b31f0e",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Long Answers.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-long-answers",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Environment and Sustainable Development - Practice Test.pdf",
-                      "bytes": 884632,
-                      "pages": 22,
-                      "sha256": "1b80b180fe99bdc04cbbad41609a080c546af49df6c60f4adabda18aa12a9b22",
-                      "sourcePath": "Class 12/Economics/Environment and Sustainable Development/Environment and Sustainable Development - Practice Test.pdf",
-                      "id": "c12-economics-environment-and-sustainable-development-practice-test",
-                      "storagePath": "notes/12/economics/environment-and-sustainable-development/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                },
-                {
-                  "name": "Comparative Development Experiences of India and its Neighbours",
-                  "slug": "comparative-development-experiences-of-india-and-its-neighbours",
-                  "folder": "Comparative Development Experiences of India and its Neighbours",
-                  "section": "Indian Economic Development",
-                  "order": 15,
-                  "files": [
-                    {
-                      "type": "Notes",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Notes.pdf",
-                      "bytes": 796198,
-                      "pages": 19,
-                      "sha256": "bdf051e95931f694b5e5c016347ea7d190dc4538067a2c23053da45d5f5353d9",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Notes.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-notes",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/notes.pdf"
-                    },
-                    {
-                      "type": "Quick Revision",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Quick Revision.pdf",
-                      "bytes": 366864,
-                      "pages": 8,
-                      "sha256": "3f050dbbe5a6aa659443a1ef7978898cfd4c1c39ab14c56d404a8ce6175e73d8",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Quick Revision.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-quick-revision",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/quick-revision.pdf"
-                    },
-                    {
-                      "type": "Definitions",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Definitions.pdf",
-                      "bytes": 436254,
-                      "pages": 10,
-                      "sha256": "4a23382a5c92a52b019a5d828e3c5f7a4351a22f2c7a2dd6885de81ff31610b3",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Definitions.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-definitions",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/definitions.pdf"
-                    },
-                    {
-                      "type": "MCQs",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - MCQs.pdf",
-                      "bytes": 1058875,
-                      "pages": 27,
-                      "sha256": "ffcf4597dbdc5305e4f1c3147a26b90e64317762c9b61775ecd67746e33cf39f",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - MCQs.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-mcqs",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/mcqs.pdf"
-                    },
-                    {
-                      "type": "Short Answers",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Short Answers.pdf",
-                      "bytes": 991112,
-                      "pages": 25,
-                      "sha256": "c1d82081870de9b54676341afd248baa5f5e222549908d2dc2e06eeff094fb0d",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Short Answers.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-short-answers",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/short-answers.pdf"
-                    },
-                    {
-                      "type": "Long Answers",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Long Answers.pdf",
-                      "bytes": 620959,
-                      "pages": 15,
-                      "sha256": "55c9fee032b6f175890a7a028b31e49e327894e25c0d481fbf4b14cf6545bb03",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Long Answers.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-long-answers",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/long-answers.pdf"
-                    },
-                    {
-                      "type": "Practice Test",
-                      "filename": "Comparative Development Experiences of India and its Neighbours - Practice Test.pdf",
-                      "bytes": 848643,
-                      "pages": 21,
-                      "sha256": "5774a90b278b867f84958e01ae9ab239a66c7d8de9a611d2f891a16390a1572f",
-                      "sourcePath": "Class 12/Economics/Comparative Development Experiences of India and its Neighbours/Comparative Development Experiences of India and its Neighbours - Practice Test.pdf",
-                      "id": "c12-economics-comparative-development-experiences-of-india-and-its-neighbours-practice-test",
-                      "storagePath": "notes/12/economics/comparative-development-experiences-of-india-and-its-neighbours/practice-test.pdf"
-                    }
-                  ],
-                  "missing": [],
-                  "expectedTypes": [
-                    "Notes",
-                    "Quick Revision",
-                    "Definitions",
-                    "MCQs",
-                    "Short Answers",
-                    "Long Answers",
-                    "Practice Test"
-                  ]
-                }
-              ]
-            }
-          ],
+          "sections": null,
+          "expectedChapterCount": 15,
           "chapterCount": 15,
           "fileCount": 109,
           "bytes": 79698516,
@@ -11340,7 +9960,7 @@
               "name": "Introduction to Macroeconomics",
               "slug": "introduction-to-macroeconomics",
               "folder": "Introduction to Macroeconomics",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 1,
               "files": [
                 {
@@ -11429,7 +10049,7 @@
               "name": "National Income Accounting",
               "slug": "national-income-accounting",
               "folder": "National Income Accounting",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 2,
               "files": [
                 {
@@ -11518,7 +10138,7 @@
               "name": "Money and Banking",
               "slug": "money-and-banking",
               "folder": "Money and Banking",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 3,
               "files": [
                 {
@@ -11618,7 +10238,7 @@
               "name": "Determination of Income and Employment",
               "slug": "determination-of-income-and-employment",
               "folder": "Determination of Income and Employment",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 4,
               "files": [
                 {
@@ -11718,7 +10338,7 @@
               "name": "Government Budget and the Economy",
               "slug": "government-budget-and-the-economy",
               "folder": "Government Budget and the Economy",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 5,
               "files": [
                 {
@@ -11818,7 +10438,7 @@
               "name": "Open Economy Macroeconomics",
               "slug": "open-economy-macroeconomics",
               "folder": "Open Economy Macroeconomics",
-              "section": "Introductory Macroeconomics",
+              "section": null,
               "order": 6,
               "files": [
                 {
@@ -11918,7 +10538,7 @@
               "name": "Indian Economy on the Eve of Independence",
               "slug": "indian-economy-on-the-eve-of-independence",
               "folder": "Indian Economy on the Eve of Independence",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 7,
               "files": [
                 {
@@ -12007,7 +10627,7 @@
               "name": "Indian Economy 1950 to 1990",
               "slug": "indian-economy-1950-to-1990",
               "folder": "Indian Economy 1950 to 1990",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 8,
               "files": [
                 {
@@ -12096,7 +10716,7 @@
               "name": "Liberalisation, Privatisation and Globalisation: An Appraisal",
               "slug": "liberalisation-privatisation-and-globalisation-an-appraisal",
               "folder": "Liberalisation, Privatisation and Globalisation_ An Appraisal",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 9,
               "files": [
                 {
@@ -12185,7 +10805,7 @@
               "name": "Poverty as a Challenge",
               "slug": "poverty-as-a-challenge",
               "folder": "Poverty as a Challenge",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 10,
               "files": [
                 {
@@ -12274,7 +10894,7 @@
               "name": "Human Capital Formation in India",
               "slug": "human-capital-formation-in-india",
               "folder": "Human Capital Formation in India",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 11,
               "files": [
                 {
@@ -12363,7 +10983,7 @@
               "name": "Rural Development",
               "slug": "rural-development",
               "folder": "Rural Development",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 12,
               "files": [
                 {
@@ -12452,7 +11072,7 @@
               "name": "Employment: Growth, Informalisation and Other Issues",
               "slug": "employment-growth-informalisation-and-other-issues",
               "folder": "Employment_ Growth, Informalisation and Other Issues",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 13,
               "files": [
                 {
@@ -12541,7 +11161,7 @@
               "name": "Environment and Sustainable Development",
               "slug": "environment-and-sustainable-development",
               "folder": "Environment and Sustainable Development",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 14,
               "files": [
                 {
@@ -12630,7 +11250,7 @@
               "name": "Comparative Development Experiences of India and its Neighbours",
               "slug": "comparative-development-experiences-of-india-and-its-neighbours",
               "folder": "Comparative Development Experiences of India and its Neighbours",
-              "section": "Indian Economic Development",
+              "section": null,
               "order": 15,
               "files": [
                 {
@@ -12731,6 +11351,7 @@
             "sourcePath": "Class 12/English/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 22,
           "chapterCount": 22,
           "fileCount": 132,
           "bytes": 76129647,
@@ -14467,6 +13088,7 @@
             "sourcePath": "Class 12/Information Technology/00 Index.pdf"
           },
           "sections": null,
+          "expectedChapterCount": 8,
           "chapterCount": 8,
           "fileCount": 56,
           "bytes": 33678148,
@@ -15441,102 +14063,322 @@
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "An Entrepreneur"
+      "chapter": "An Entrepreneur",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "Entrepreneurial Journey"
+      "chapter": "Entrepreneurial Journey",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "Entrepreneurship as Innovation and Problem Solving"
+      "chapter": "Entrepreneurship as Innovation and Problem Solving",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "Understanding the Market"
+      "chapter": "Understanding the Market",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "Business Finance and Arithmetic"
+      "chapter": "Business Finance and Arithmetic",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "entrepreneurship",
-      "chapter": "Resource Mobilization"
+      "chapter": "Resource Mobilization",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Computer Memory"
+      "chapter": "Computer Memory",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Software and Its Types"
+      "chapter": "Software and Its Types",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Getting Started with Python"
+      "chapter": "Getting Started with Python",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Data Types, Operators and Expressions"
+      "chapter": "Data Types, Operators and Expressions",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Control Statements"
+      "chapter": "Control Statements",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Lists in Python"
+      "chapter": "Lists in Python",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Dictionaries in Python"
+      "chapter": "Dictionaries in Python",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Introduction to NumPy"
+      "chapter": "Introduction to NumPy",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Database Concepts and DBMS"
+      "chapter": "Database Concepts and DBMS",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Relational Data Model and Keys"
+      "chapter": "Relational Data Model and Keys",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "SQL Basics and Data Definition"
+      "chapter": "SQL Basics and Data Definition",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Data Query with SELECT"
+      "chapter": "Data Query with SELECT",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Data Manipulation: INSERT, UPDATE, DELETE"
+      "chapter": "Data Manipulation: INSERT, UPDATE, DELETE",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     },
     {
       "cls": "11",
       "subject": "informatics-practices",
-      "chapter": "Introduction to Emerging Trends"
+      "chapter": "Introduction to Emerging Trends",
+      "foundItems": 0,
+      "expectedItems": 7,
+      "missing": [
+        "Notes",
+        "Quick Revision",
+        "Definitions",
+        "MCQs",
+        "Short Answers",
+        "Long Answers",
+        "Practice Test"
+      ]
     }
   ],
   "emptySubjects": [
@@ -15549,7 +14391,5 @@
       "folder": "Informatics Practices"
     }
   ],
-  "assumptions": [
-    "Class 12 Economics is grouped into Introductory Macroeconomics and Indian Economic Development using the declared boundary chapter \"Indian Economy on the Eve of Independence\"; the index PDF itself is flat."
-  ]
+  "assumptions": []
 }

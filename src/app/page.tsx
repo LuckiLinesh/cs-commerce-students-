@@ -1,190 +1,242 @@
-"use client";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BookOpen, CalendarDays, FlaskConical, GraduationCap, NotebookPen, Search, ShieldCheck, Sparkles, Target, Trophy, Wand2, ChevronDown, Bot, FileText, Layers } from "lucide-react";
-import { SUBJECTS, groupSubjectsByCategory } from "@/lib/subjects";
-import { SubjectCard } from "@/components/ui";
+import type { Metadata } from "next";
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  ChevronDown,
+  Download,
+  FileText,
+  GraduationCap,
+  Library,
+  NotebookPen,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import { CLASS_LEVELS, getClass, manifest } from "@/lib/notes";
+import { formatBytes, subjectChapterLabel } from "@/lib/notes-format";
 import { LogoMark } from "@/components/Logo";
+import HomeHeroVisual from "@/components/HomeHeroVisual";
 
-const CrystalScene = dynamic(() => import("@/components/CrystalScene"), {
-  ssr: false,
-  loading: () => <div data-hero-visual className="grid h-full place-items-center"><LogoMark size={120} /></div>,
-});
+export const metadata: Metadata = {
+  title: "CS — Free Class 11 & 12 Commerce Notes and Papers",
+  description:
+    "Free Class 11 and Class 12 commerce PDF notes, chapter-wise files and Class 12 previous year papers with worked answers. Preview or download every file. No account needed.",
+};
 
-const ease = [0.32, 0.72, 0, 1] as const;
-const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.45, ease } };
-
-const FEATURES = [
-  { icon: BookOpen, t: "One page per chapter", d: "Notes, definitions, formulas, MCQs, answers, case studies and previous-year questions are organised together — released subject by subject." },
-  { icon: CalendarDays, t: "Planner & revision calendar", d: "Plan study and revision sessions and see them on your own calendar. Your plan lives in your account." },
-  { icon: NotebookPen, t: "Personal notes & bookmarks", d: "Jot your own notes and bookmark subjects and chapters to revisit in one tap from your dashboard." },
-  { icon: Search, t: "Instant search", d: "Press Ctrl + K to jump to any subject or page. Chapter search lights up as content is added." },
-  { icon: Target, t: "Progress that stays honest", d: "No invented percentages. Progress appears only as you actually study chapters." },
-  { icon: ShieldCheck, t: "Student-safe by design", d: "Protected accounts, role-based access, and an admin area students cannot enter." },
-];
-
-const FUTURE = [
-  { icon: FlaskConical, t: "Accountancy Practice Lab", d: "Formats and numerical practice tools." },
-  { icon: Layers, t: "Economics Graph Studio", d: "Interactive diagrams and graphs." },
-  { icon: Bot, t: "AI Study Assistant", d: "Planned — not in v1." },
-  { icon: FileText, t: "PYQ Explorer", d: "Previous-year questions, topic-wise." },
-  { icon: Trophy, t: "Mock Examinations", d: "Timed papers with solutions." },
-  { icon: Sparkles, t: "Flashcards & spaced repetition", d: "Revision Centre, flashcards and analytics later." },
-];
-
-const FAQS = [
-  { q: "Which classes and subjects does CS cover?", a: "Class 11 and Class 12 commerce. CS carries nine subjects: English Core, Accountancy, Business Studies, Economics, Information Technology, Informatics Practices, Entrepreneurship, Mathematics and Applied Mathematics." },
-  { q: "Is study content available right now?", a: "This first release is the complete platform: accounts, onboarding, dashboards, subject and chapter pages, planner, notes, bookmarks and admin. Chapter content (notes, MCQs, PYQs, solutions) is added next, subject by subject — pages show a clear empty state until then." },
-  { q: "How do I choose my subjects?", a: "During sign-up onboarding you pick your class, academic session and subjects. You can change them any time in Settings, and your dashboard updates instantly." },
-  { q: "Is CS affiliated with CBSE?", a: "No. CS is an independent learning platform built around the CBSE Class 11–12 commerce curriculum. Subject codes shown (802, 065) are the published CBSE codes." },
+const STEPS = [
+  {
+    icon: GraduationCap,
+    title: "Pick your class",
+    body: "Open Class 11 or Class 12 and choose a subject. Every subject library starts with its index PDF, which lists every chapter and file in it.",
+  },
+  {
+    icon: BookOpen,
+    title: "Open a chapter",
+    body: "Chapters are listed in the order they appear in the subject index. Each chapter shows the files it actually has, with its real file names.",
+  },
+  {
+    icon: Download,
+    title: "Preview or download",
+    body: "Preview a file before downloading it. Download saves the exact PDF with its real name — no re-saving, no watermark and no account.",
+  },
+  {
+    icon: Search,
+    title: "Search by real names",
+    body: "Use Search or press Ctrl + K to find a chapter, subject or file by its name, then filter by class, subject, file type and chapter.",
+  },
 ];
 
 export default function Home() {
-  const [faq, setFaq] = useState(0);
-  const [q, setQ] = useState("");
-  const shown = SUBJECTS.filter((s) => !q || s.name.toLowerCase().includes(q.toLowerCase()));
-  const groups = groupSubjectsByCategory(shown);
+  const classes = CLASS_LEVELS.map((cls) => ({ cls, summary: getClass(cls)! }));
+  const totalChapters = classes.reduce((n, c) => n + c.summary.chapterCount, 0);
+  const totalFiles = classes.reduce((n, c) => n + c.summary.fileCount, 0);
+  const totalSubjects = classes.reduce((n, c) => n + c.summary.subjects.length, 0);
+  const papers = manifest.papers;
+  const paperFiles = (papers?.subjects || []).reduce((n, s) => n + s.years.reduce((m, y) => m + y.files.length, 0), 0);
+  const catalogueOnly = classes.flatMap((c) => c.summary.catalogueOnly.map((e) => ({ cls: c.cls, name: e.name })));
+
   return (
     <div className="overflow-x-clip">
       {/* HERO */}
       <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-32 sm:px-6 md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-40">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-          <span className="badge"><Sparkles size={13} aria-hidden /> For Class 11 &amp; 12 commerce students</span>
-          <h1 className="mt-5 font-display text-[length:var(--type-display)] leading-[1.05] text-[var(--fg)]">
-            Commerce,<br />beautifully organised.
+        <div>
+          <h1 className="font-display text-[length:var(--type-display)] leading-[1.05] text-[var(--fg)]">
+            Commerce,
+            <br />
+            beautifully organised.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
-            Accountancy, Business Studies, Economics, English Core, Mathematics and more — one calm workspace for your subjects, planner, notes and revision.
+            Free PDF notes for Class 11 and Class 12 commerce students — Accountancy, Business Studies, Economics, English Core, Information
+            Technology and more, organised by subject and chapter.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/signup" className="btn-primary">Start learning <ArrowRight size={17} aria-hidden /></Link>
-            <Link href="/classes/11" className="btn-ghost">Explore subjects</Link>
+            <Link href="/classes/11" className="btn-primary">
+              Browse Class 11 notes <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/classes/12" className="btn-ghost">
+              Browse Class 12 notes
+            </Link>
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-sm text-[var(--muted)]">
-            <span className="inline-flex items-center gap-2"><GraduationCap className="text-[var(--muted)]" size={17} aria-hidden /> Class 11 &amp; 12</span>
-            <span className="inline-flex items-center gap-2"><BookOpen className="text-[var(--muted)]" size={17} aria-hidden /> Nine subjects</span>
-            <span className="inline-flex items-center gap-2"><ShieldCheck className="text-[var(--muted)]" size={17} aria-hidden /> Free to start</span>
-          </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.08 }} className="relative mx-auto aspect-[4/3] w-full max-w-[620px]">
-          <CrystalScene className="absolute inset-0" />
-          <div className="glass animate-floaty absolute left-0 top-4 rounded-2xl px-4 py-3 sm:left-2">
-            <p className="text-xs font-medium text-[var(--muted)]">Class 12</p>
-            <p className="mt-0.5 text-sm font-semibold text-[var(--fg)]">Macroeconomics-ready</p>
-          </div>
-          <div className="glass animate-floaty absolute bottom-6 right-0 rounded-2xl px-4 py-3 [animation-delay:1.2s] sm:right-2">
-            <p className="text-xs font-medium text-[var(--muted)]">Accountancy</p>
-            <p className="mt-0.5 text-sm font-semibold text-[var(--fg)]">Practice Lab soon</p>
-          </div>
-          <div className="glass absolute bottom-1 left-3 flex items-center gap-3 rounded-2xl px-4 py-3">
-            <LogoMark size={32} />
-            <div><p className="text-sm font-semibold text-[var(--fg)]">Your dashboard</p><p className="text-xs text-[var(--muted)]">Subjects · planner · notes</p></div>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* CLASS ENTRY */}
-      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-6 md:grid-cols-2">
-          {(["11", "12"] as const).map((c) => (
-            <motion.div key={c} {...fade} className="card group relative overflow-hidden p-7">
-              <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Class {c}</h2>
-              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">
-                {c === "11" ? "Build your foundation — statistics, microeconomics, accountancy basics and more, organised from day one." : "Go board-ready — macroeconomics, Indian Economic Development and board-focused subjects, organised for the year that counts."}
-              </p>
-              <Link href={`/classes/${c}`} className="btn-ghost relative mt-6 !min-h-11 !text-sm">Enter Class {c} <ArrowRight size={16} aria-hidden /></Link>
-            </motion.div>
-          ))}
+          <nav aria-label="Library links" className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-medium text-[var(--fg)]">
+            <Link href="#classes" className="link-quiet">
+              All notes
+            </Link>
+            <span className="text-[var(--muted)]" aria-hidden>
+              /
+            </span>
+            <Link href="/classes/12/papers" className="link-quiet">
+              Previous year papers
+            </Link>
+            <span className="text-[var(--muted)]" aria-hidden>
+              /
+            </span>
+            <Link href="#start-here" className="link-quiet">
+              Start here
+            </Link>
+          </nav>
+          <p className="mt-5 flex items-center gap-2 text-sm font-medium text-[var(--fg-2)]">
+            <ShieldCheck size={17} aria-hidden className="text-[var(--muted)]" /> Every file is free. No account needed.
+          </p>
+          <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <Library size={15} aria-hidden /> {totalSubjects} subject libraries
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen size={15} aria-hidden /> {totalChapters} chapters
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FileText size={15} aria-hidden /> {totalFiles} PDF files
+            </span>
+          </p>
+        </div>
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-[620px]">
+          <HomeHeroVisual className="absolute inset-0" />
         </div>
       </section>
 
-      {/* SUBJECTS */}
-      <section id="subjects" className="section mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-6">
-        <motion.div {...fade} className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Every commerce subject.<br className="hidden sm:block" /> One home.</h2>
-          </div>
-          <label className="surface flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5">
-            <Search size={16} className="text-[var(--muted)]" aria-hidden />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search subjects…" className="w-44 bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none" aria-label="Search subjects" />
-          </label>
-        </motion.div>
-        {shown.length === 0 ? (
-          <p className="card mt-8 p-8 text-center text-[var(--muted)]">No subject matches “{q}”.</p>
-        ) : (
-          <div className="mt-8 space-y-8">
-            {groups.map((g) => (
-              <div key={g.key}>
-                <p className="mb-3 text-sm font-medium text-[var(--muted)]">{g.label}</p>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {g.subjects.map((s) => <SubjectCard key={s.slug} s={s} />)}
-                </div>
+      {/* CLASSES */}
+      <section id="classes" className="section mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-6">
+        <div className="grid gap-6 md:grid-cols-2">
+          {classes.map(({ cls, summary }) => (
+            <article key={cls} className="card flex flex-col p-6 sm:p-7">
+              <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Class {cls}</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
+                {summary.subjects.length} {summary.subjects.length === 1 ? "subject library" : "subject libraries"} · {summary.chapterCount}{" "}
+                {summary.chapterCount === 1 ? "chapter" : "chapters"} · {summary.fileCount} files · {formatBytes(summary.bytes)}
+              </p>
+              <ul className="mt-4 grid gap-1.5 text-sm text-[var(--fg-2)]">
+                {summary.subjects.map((subject) => (
+                  <li key={subject.slug} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <span>{subject.name}</span>
+                    <span className="text-[var(--muted)]">
+                      {subjectChapterLabel(subject.chapterCount, subject.expectedChapterCount)} · {subject.fileCount} files
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {summary.catalogueOnly.length > 0 && (
+                <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+                  {summary.catalogueOnly.map((e) => e.name).join(" and ")} {summary.catalogueOnly.length === 1 ? "is" : "are"} in the Class {cls}{" "}
+                  catalogue with no chapters published yet.
+                </p>
+              )}
+              <div className="mt-6 flex flex-wrap gap-3 pt-1">
+                <Link href={`/classes/${cls}`} className="btn-ghost !min-h-11 !text-sm">
+                  Open Class {cls} <ArrowRight size={16} aria-hidden />
+                </Link>
+                {cls === "12" && paperFiles > 0 && (
+                  <Link href="/classes/12/papers" className="btn-quiet !min-h-11 !text-sm">
+                    Previous year papers
+                  </Link>
+                )}
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
+        </div>
+        {catalogueOnly.length > 0 && (
+          <p className="mt-4 text-sm text-[var(--muted)]">
+            {catalogueOnly.map((e) => `Class ${e.cls} ${e.name}`).join(" and ")} have no chapters published yet, so they are not linked to an
+            empty page.
+          </p>
         )}
       </section>
 
-      {/* FEATURES */}
-      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div {...fade} className="max-w-2xl">
-          <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Everything in its place.</h2>
-        </motion.div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <motion.article key={f.t} {...fade} className="card p-6">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--fill)] text-[var(--muted)]"><f.icon size={20} aria-hidden /></span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-[var(--fg)]">{f.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{f.d}</p>
-            </motion.article>
+      {/* START HERE */}
+      <section id="start-here" className="section mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <p className="eyebrow">Start here</p>
+          <h2 className="mt-2 font-display text-[length:var(--type-title)] text-[var(--fg)]">How to use the notes library</h2>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">
+            Everything on CS follows the same simple path: class, then subject, then chapter, then the PDF you need. Here is how to get to any
+            file in four steps.
+          </p>
+        </div>
+        <ol className="mt-8 grid gap-5 sm:grid-cols-2">
+          {STEPS.map((step, i) => (
+            <li key={step.title} className="card p-6">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--fill)] text-[var(--muted)]">
+                  <step.icon size={20} aria-hidden />
+                </span>
+                <h3 className="font-display text-lg font-semibold text-[var(--fg)]">
+                  <span className="mr-1.5 tabular-nums text-[var(--muted)]">{i + 1}.</span>
+                  {step.title}
+                </h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{step.body}</p>
+            </li>
           ))}
+        </ol>
+        <div className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm leading-relaxed text-[var(--fg-2)] sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <p>
+            Looking for board papers? Class 12 previous year papers each include the question paper and worked answers, newest first.
+          </p>
+          <Link href="/classes/12/papers" className="btn-ghost mt-4 shrink-0 !min-h-11 !text-sm sm:mt-0">
+            Open papers <ArrowRight size={16} aria-hidden />
+          </Link>
         </div>
       </section>
 
-      {/* DASHBOARD PREVIEW */}
-      <section className="section mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div {...fade} className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Your class, subjects and plan — at a glance.</h2>
-            <p className="mt-4 leading-relaxed text-[var(--muted)]">After onboarding, your dashboard shows only your subjects, your planner, bookmarks and notes. Until content arrives, everything is honestly empty — no fake progress, ever.</p>
-            <Link href="/signup" className="btn-ghost mt-6 !min-h-11 !text-sm">Create your dashboard <ArrowRight size={15} aria-hidden /></Link>
-          </div>
-          <div className="card overflow-hidden">
-            <div className="flex items-center gap-2 border-b border-[var(--line)] px-5 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-3 text-xs text-[var(--muted)]">cs / dashboard — preview</span>
-            </div>
-            <div className="grid gap-4 p-5 sm:grid-cols-2">
-              <div className="rounded-2xl bg-[var(--surface-2)] p-4"><p className="text-xs font-medium text-[var(--muted)]">Welcome back</p><p className="mt-1 text-sm font-semibold text-[var(--fg)]">Pick your class to begin</p><p className="mt-1 text-xs text-[var(--muted)]">Onboarding takes under a minute.</p></div>
-              <div className="rounded-2xl bg-[var(--surface-2)] p-4"><p className="text-xs font-medium text-[var(--muted)]">Study progress</p><p className="mt-1 text-sm text-[var(--muted)]">No activity yet — progress will appear here as you study.</p></div>
-              <div className="rounded-2xl bg-[var(--surface-2)] p-4"><p className="text-xs font-medium text-[var(--muted)]">Planner</p><p className="mt-1 text-sm text-[var(--muted)]">Add your first study session.</p></div>
-              <div className="rounded-2xl bg-[var(--surface-2)] p-4"><p className="text-xs font-medium text-[var(--muted)]">Bookmarks</p><p className="mt-1 text-sm text-[var(--muted)]">Saved subjects will live here.</p></div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ABOUT + FUTURE */}
+      {/* ACCOUNT */}
       <section className="section mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
-          <motion.article {...fade} className="card p-7">
-            <Wand2 className="text-[var(--muted)]" size={24} aria-hidden />
-            <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">About CS</h2>
-            <p className="mt-3 leading-relaxed text-[var(--muted)]">CS — Commerce Students — exists for one reason: Class 11 and 12 commerce students deserve the same calm, considered workspace that professionals get. This release ships the full platform; teachers and the CS team then add real notes, questions and solutions inside it, chapter by chapter.</p>
-          </motion.article>
-          <motion.article {...fade} className="card p-7">
-            <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">Coming after v1</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {FUTURE.map((f) => (
-                <li key={f.t} className="flex gap-3">
-                  <f.icon className="mt-0.5 shrink-0 text-[var(--muted)]" size={19} aria-hidden />
-                  <span><span className="block text-sm font-semibold text-[var(--fg)]">{f.t}</span><span className="text-xs leading-relaxed text-[var(--muted)]">{f.d}</span></span>
-                </li>
-              ))}
+          <article className="card p-6 sm:p-7">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--fill)] text-[var(--muted)]">
+              <NotebookPen size={20} aria-hidden />
+            </span>
+            <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">A free account is optional</h2>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">
+              You do not need an account to read, preview or download any file. If you want a personal workspace, a free CS account adds your
+              dashboard, study planner, personal notes and bookmarks.
+            </p>
+            <Link href="/signup" className="btn-ghost mt-5 !min-h-11 !text-sm">
+              Create a free account <ArrowRight size={15} aria-hidden />
+            </Link>
+          </article>
+          <article className="card p-6 sm:p-7">
+            <h2 className="font-display text-[length:var(--type-title)] text-[var(--fg)]">What is in the library</h2>
+            <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-[var(--fg-2)]">
+              <li className="flex gap-3">
+                <BookOpen size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--muted)]" />
+                <span>
+                  <strong className="font-semibold text-[var(--fg)]">{totalChapters} chapters</strong> across {totalSubjects} subject libraries in Class 11 and Class 12.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <FileText size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--muted)]" />
+                <span>
+                  <strong className="font-semibold text-[var(--fg)]">{totalFiles} chapter and index PDFs</strong>: notes, quick revision, definitions, formula sheets, MCQs, short answers, long answers and practice tests — whichever exist for each chapter.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <CalendarDays size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--muted)]" />
+                <span>
+                  <strong className="font-semibold text-[var(--fg)]">{paperFiles} Class 12 paper PDFs</strong> with question papers and worked answers, newest first.
+                </span>
+              </li>
             </ul>
-          </motion.article>
+          </article>
         </div>
       </section>
 
@@ -192,27 +244,49 @@ export default function Home() {
       <section id="faq" className="section mx-auto max-w-3xl scroll-mt-28 px-4 sm:px-6">
         <h2 className="text-center font-display text-[length:var(--type-title)] text-[var(--fg)]">Questions, answered</h2>
         <div className="mt-8 space-y-3">
-          {FAQS.map((f, i) => (
-            <div key={f.q} className="card overflow-hidden">
-              <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-[15px] font-semibold text-[var(--fg)]">
+          {[
+            {
+              q: "Which classes and subjects does CS cover?",
+              a: `CS carries free PDF notes for Class 11 and Class 12 commerce. ${totalSubjects} subject libraries have chapters published. Class 11 Entrepreneurship and Informatics Practices have 1 chapter so far; Class 12 Entrepreneurship and Informatics Practices are in the catalogue with no chapters published yet.`,
+            },
+            {
+              q: "Is every file free, and do I need an account?",
+              a: "Every file is free and no account is needed to preview or download it. An account only adds personal tools: your dashboard, planner, notes and bookmarks.",
+            },
+            {
+              q: "Are the downloads the original files?",
+              a: "Yes. Download saves the PDF exactly as it is in the library — the same pages and the same real file name, with nothing added, re-saved or converted. Previews are separate from downloads.",
+            },
+            {
+              q: "Why do some chapters show fewer files than others?",
+              a: "Where the index lists a file that is not written yet, the chapter shows only the files that exist and says how many are still to come. There are no placeholder downloads and nothing is listed unless the file is really there.",
+            },
+            {
+              q: "Is CS affiliated with CBSE?",
+              a: "No. CS is an independent learning platform built around the CBSE Class 11 and 12 commerce curriculum. Subject codes shown (802, 065) are the published CBSE codes.",
+            },
+          ].map((f) => (
+            <details key={f.q} className="card group overflow-hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-left text-[15px] font-semibold text-[var(--fg)] [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <ChevronDown className={`shrink-0 text-[var(--muted)] transition-transform duration-200 ease-out ${faq === i ? "rotate-180" : ""}`} size={18} aria-hidden />
-              </button>
-              <AnimatePresence initial={false}>
-                {faq === i && (
-                  <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease }} className="overflow-hidden px-6 pb-5 text-sm leading-relaxed text-[var(--muted)]">
-                    {f.a}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
+                <ChevronDown className="shrink-0 text-[var(--muted)] transition-transform duration-200 ease-out group-open:rotate-180" size={18} aria-hidden />
+              </summary>
+              <p className="px-6 pb-5 text-sm leading-relaxed text-[var(--muted)]">{f.a}</p>
+            </details>
           ))}
         </div>
         <div className="card mt-14 p-8 text-center">
           <LogoMark size={52} className="mx-auto" />
-          <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">Ready to study smarter?</h2>
-          <p className="mt-2 text-[var(--muted)]">Create your free CS account and pick your class and subjects.</p>
-          <Link href="/signup" className="btn-ghost mt-6">Get started — it’s free <ArrowRight size={16} aria-hidden /></Link>
+          <h2 className="mt-4 font-display text-[length:var(--type-title)] text-[var(--fg)]">Ready to study?</h2>
+          <p className="mt-2 text-[var(--muted)]">Every note and paper is free to open. Start with your class.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/classes/11" className="btn-primary !min-h-11 !text-sm">
+              Class 11 notes
+            </Link>
+            <Link href="/classes/12" className="btn-ghost !min-h-11 !text-sm">
+              Class 12 notes
+            </Link>
+          </div>
         </div>
       </section>
     </div>

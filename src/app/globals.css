@@ -194,6 +194,26 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 }
 .btn-ghost:hover { background: var(--fill); border-color: var(--line-strong); }
 .btn-ghost:active { transform: scale(0.975); }
+/* Full-width download action: the one primary action on a file card, ≥48px tall. */
+.btn-download {
+  display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 52px; background: var(--accent); color: var(--accent-fg);
+  font-weight: 600; font-size: 1rem; border-radius: 14px; padding: 0.5rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+.btn-download:hover { background: var(--accent-hover); }
+.btn-download:active { transform: scale(0.985); }
+/* Search / filter chip: real toggle button with pressed state. */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  padding: 0.3rem 0.8rem; font-size: 0.875rem; font-weight: 500; color: var(--fg-2);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.chip:hover { border-color: var(--line-strong); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.chip .chip-count { font-variant-numeric: tabular-nums; opacity: 0.75; }
 .btn-quiet {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   min-height: 40px; border-radius: 12px; padding: 0 0.9rem; font-weight: 500; font-size: 0.9375rem;

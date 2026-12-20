@@ -11,7 +11,12 @@ export default function Navbar() {
   const links = [
     { href: "/classes/11", label: "Class 11" },
     { href: "/classes/12", label: "Class 12" },
-    { href: "/#subjects", label: "Subjects" },
+    { href: "/classes/12/papers", label: "Papers" },
+    { href: "/search", label: "Search" },
+  ];
+  const mobileLinks = [
+    ...links,
+    { href: "/#start-here", label: "Start here" },
     { href: "/#faq", label: "FAQ" },
   ];
   const search = () => window.dispatchEvent(new Event("cs:search"));
@@ -27,26 +32,29 @@ export default function Navbar() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              onClick={search}
-              className="hidden min-h-9 items-center rounded-full border border-[var(--line)] px-3 text-xs font-medium text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--fill)] hover:text-[var(--fg)] md:inline-flex"
-            >
-              <span className="sr-only">Search </span>
-              <kbd className="font-sans tracking-wide">Ctrl K</kbd>
-            </button>
-            {user?.role === "admin" && (
-              <Link href="/admin" className="btn-ghost hidden !min-h-9 !rounded-full !px-3 !text-xs md:inline-flex"><Shield size={14} aria-hidden /> Admin</Link>
-            )}
-            {user ? (
-              <Link href="/dashboard" className="btn-quiet hidden whitespace-nowrap !min-h-10 !rounded-full !px-3.5 !text-sm md:inline-flex"><LayoutDashboard size={15} aria-hidden /> Dashboard</Link>
-            ) : (
-              <>
-                <Link href="/login" className="btn-quiet hidden !min-h-10 rounded-full !px-3.5 !text-sm md:inline-flex">Log in</Link>
-                <Link href="/signup" className="btn-quiet hidden whitespace-nowrap !min-h-10 !rounded-full !px-3.5 !text-sm font-semibold md:inline-flex">Get started</Link>
-              </>
-            )}
-            <button className="grid h-10 w-10 place-items-center rounded-full text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)] lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Desktop/tablet controls. Hidden as a group on phones so button display rules cannot push the menu button off-screen. */}
+            <div className="hidden items-center gap-1.5 sm:gap-2 md:flex">
+              <button
+                onClick={search}
+                className="hidden min-h-9 items-center rounded-full border border-[var(--line)] px-3 text-xs font-medium text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--fill)] hover:text-[var(--fg)] md:inline-flex"
+              >
+                <span className="sr-only">Search </span>
+                <kbd className="font-sans tracking-wide">Ctrl K</kbd>
+              </button>
+              {user?.role === "admin" && (
+                <Link href="/admin" className="btn-ghost !min-h-9 !rounded-full !px-3 !text-xs"><Shield size={14} aria-hidden /> Admin</Link>
+              )}
+              {user ? (
+                <Link href="/dashboard" className="btn-quiet whitespace-nowrap !min-h-10 !rounded-full !px-3.5 !text-sm"><LayoutDashboard size={15} aria-hidden /> Dashboard</Link>
+              ) : (
+                <>
+                  <Link href="/login" className="btn-quiet !min-h-10 rounded-full !px-3.5 !text-sm">Log in</Link>
+                  <Link href="/signup" className="btn-quiet whitespace-nowrap !min-h-10 rounded-full !px-3.5 !text-sm font-semibold">Get started</Link>
+                </>
+              )}
+            </div>
+            <button className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)] lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
               {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
             </button>
           </div>
@@ -54,7 +62,7 @@ export default function Navbar() {
       </div>
       {open && (
         <nav className="glass mx-4 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[20px] p-3 shadow-[var(--shadow-2)] lg:hidden" aria-label="Mobile">
-          {links.map((l) => (
+          {mobileLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]">{l.label}</Link>
           ))}
           <button onClick={() => { setOpen(false); search(); }} className="block w-full rounded-2xl px-4 py-3 text-left text-[var(--body-size)] font-medium text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--fill)]">Search</button>

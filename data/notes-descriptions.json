@@ -1,0 +1,702 @@
+{
+  "11/accountancy/bank-reconciliation-statement": {
+    "text": "Two records of the same money: A trader keeps a bank column in his cash book, and every cheque he issues or receives passes through it.",
+    "heading": "Two records of the same money",
+    "sentence": "A trader keeps a bank column in his cash book, and every cheque he issues or receives passes through it."
+  },
+  "11/accountancy/theory-base-of-accounting": {
+    "text": "Why the business needs rules: This chapter is about them: the assumptions the accountant starts with, the concepts he applies while recording, and the standards that bind every company in the country to the same practice.",
+    "heading": "Why the business needs rules",
+    "sentence": "This chapter is about them: the assumptions the accountant starts with, the concepts he applies while recording, and the standards that bind every company in the country to the same practice."
+  },
+  "11/accountancy/recording-of-transactions": {
+    "text": "What it means to record a transaction: A business does four things all day: it buys, it sells, it pays and it receives.",
+    "heading": "What it means to record a transaction",
+    "sentence": "A business does four things all day: it buys, it sells, it pays and it receives."
+  },
+  "11/accountancy/introduction-to-accounting": {
+    "text": "What accounting means: Every business does hundreds of money events in a month. Goods are bought, goods are sold, rent is paid, a loan is taken, a customer pays part of his bill.",
+    "heading": "What accounting means",
+    "sentence": "Every business does hundreds of money events in a month. Goods are bought, goods are sold, rent is paid, a loan is taken, a customer pays part of his bill."
+  },
+  "11/accountancy/trial-balance": {
+    "text": "The first check on the books: Every transaction is recorded with two sides, and every posting carries those two sides into the ledger.",
+    "heading": "The first check on the books",
+    "sentence": "Every transaction is recorded with two sides, and every posting carries those two sides into the ledger."
+  },
+  "11/accountancy/ledger": {
+    "text": "What a ledger is: The journal records every transaction in the order in which it happened.",
+    "heading": "What a ledger is",
+    "sentence": "The journal records every transaction in the order in which it happened."
+  },
+  "11/accountancy/rectification-of-errors": {
+    "text": "No set of books is perfect: This chapter sorts errors into the kinds that disturb the trial balance and the kinds that do not, and then shows the entry needed for each.",
+    "heading": "No set of books is perfect",
+    "sentence": "This chapter sorts errors into the kinds that disturb the trial balance and the kinds that do not, and then shows the entry needed for each."
+  },
+  "11/accountancy/depreciation-provisions-and-reserves": {
+    "text": "The machine that wears out: A business buys a machine for 2,00,000 and expects to use it for ten years.",
+    "heading": "The machine that wears out",
+    "sentence": "A business buys a machine for 2,00,000 and expects to use it for ten years."
+  },
+  "11/accountancy/cash-book": {
+    "text": "The book every business needs first: A trader makes dozens of cash payments in a week: wages, carriage, postage, tea for the staff, a taxi, a small repair.",
+    "heading": "The book every business needs first",
+    "sentence": "A trader makes dozens of cash payments in a week: wages, carriage, postage, tea for the staff, a taxi, a small repair."
+  },
+  "11/accountancy/special-purpose-books-ii-other-books": {
+    "text": "Why one journal is not enough: This chapter deals with the rest: the purchases book, the sales book, the two returns books, and the journal proper.",
+    "heading": "Why one journal is not enough",
+    "sentence": "This chapter deals with the rest: the purchases book, the sales book, the two returns books, and the journal proper."
+  },
+  "11/accountancy/accounting-of-gst": {
+    "text": "A tax that travels with the goods: This chapter is about what GST is, how it is split between the centre and the state, and, most importantly for this subject, how a trader records it in the books.",
+    "heading": "A tax that travels with the goods",
+    "sentence": "This chapter is about what GST is, how it is split between the centre and the state, and, most importantly for this subject, how a trader records it in the books."
+  },
+  "11/accountancy/financial-statements-of-sole-proprietorship": {
+    "text": "What the owner wants to know: At the end of the year a trader wants three answers. Did the business make a profit, and how much?",
+    "heading": "What the owner wants to know",
+    "sentence": "At the end of the year a trader wants three answers. Did the business make a profit, and how much?"
+  },
+  "11/accountancy/bases-of-accounting": {
+    "text": "The same year, two different profits: This chapter is about those two bases, the mixed basis that some businesses use, and the effect each one has on the profit and on the balance sheet.",
+    "heading": "The same year, two different profits",
+    "sentence": "This chapter is about those two bases, the mixed basis that some businesses use, and the effect each one has on the profit and on the balance sheet."
+  },
+  "11/accountancy/adjustments-in-preparation-of-financial-statements": {
+    "text": "Why adjustments are needed: The trial balance is drawn from the ledger on the last day of the year, but the ledger is never quite ready to become the final accounts.",
+    "heading": "Why adjustments are needed",
+    "sentence": "The trial balance is drawn from the ledger on the last day of the year, but the ledger is never quite ready to become the final accounts."
+  },
+  "11/accountancy/accounts-from-incomplete-records": {
+    "text": "What incomplete records means: A trader who keeps a proper set of books records every transaction twice, so that every account can be balanced and a trial balance can be drawn.",
+    "heading": "What incomplete records means",
+    "sentence": "A trader who keeps a proper set of books records every transaction twice, so that every account can be balanced and a trial balance can be drawn."
+  },
+  "11/business-studies/business-trade-and-commerce": {
+    "text": "This chapter gives you the whole skeleton of the subject. Once you know what business is, what it is not, and how its parts fit together, every later chapter (forms of organisation, finance, trade) simply hangs on that skeleton.",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter gives you the whole skeleton of the subject. Once you know what business is, what it is not, and how its parts fit together, every later chapter (forms of organisation, finance, trade) simply hangs on that skeleton."
+  },
+  "11/business-studies/forms-of-business-organisation": {
+    "text": "This one answers a practical question: who owns it, and in what legal shape?",
+    "heading": "What this chapter is about",
+    "sentence": "This one answers a practical question: who owns it, and in what legal shape?"
+  },
+  "11/business-studies/private-public-and-global-enterprises": {
+    "text": "A business can be owned by private people, by the government, or by both together.",
+    "heading": "What this chapter is about",
+    "sentence": "A business can be owned by private people, by the government, or by both together."
+  },
+  "11/business-studies/business-services": {
+    "text": "This chapter explains what a service is and studies five business services in detail: banking, insurance, transport, warehousing and communication.",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter explains what a service is and studies five business services in detail: banking, insurance, transport, warehousing and communication."
+  },
+  "11/business-studies/emerging-modes-of-business": {
+    "text": "This chapter studies business done on a screen: e- business . It explains what e-business is, the scope of electronic transactions, how online payments work, the risks of doing business online, and how firms hand over whole…",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter studies business done on a screen: e- business . It explains what e-business is, the scope of electronic transactions, how online payments work, the risks of doing business online, and how firms hand over whole…"
+  },
+  "11/business-studies/formation-of-a-company": {
+    "text": "This chapter follows that process from the first idea to the first day of business: promotion , incorporation , capital subscription and commencement of business .",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter follows that process from the first idea to the first day of business: promotion , incorporation , capital subscription and commencement of business ."
+  },
+  "11/business-studies/social-responsibilities-of-business-and-business-ethics": {
+    "text": "This chapter asks what a business owes in return, and how it should behave while earning profit.",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter asks what a business owes in return, and how it should behave while earning profit."
+  },
+  "11/business-studies/sources-of-business-finance": {
+    "text": "This chapter studies those doors, called sources of business finance , and explains what each one costs, what risk it carries and when it suits a firm.",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter studies those doors, called sources of business finance , and explains what each one costs, what risk it carries and when it suits a firm."
+  },
+  "11/business-studies/msme-and-business-entrepreneurship": {
+    "text": "This chapter studies what they are, how they are classified, why they matter, what problems they face, how the government helps them, and what it takes to be an entrepreneur .",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter studies what they are, how they are classified, why they matter, what problems they face, how the government helps them, and what it takes to be an entrepreneur ."
+  },
+  "11/business-studies/internal-trade": {
+    "text": "This chapter studies both, the different kinds of retail shops, and the tax that applies to the whole chain, the GST .",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter studies both, the different kinds of retail shops, and the tax that applies to the whole chain, the GST ."
+  },
+  "11/business-studies/international-business": {
+    "text": "This chapter studies international business : why firms cross borders, how exports and imports are actually carried out, the documents involved, the support given by government, and the international organisations that set the…",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter studies international business : why firms cross borders, how exports and imports are actually carried out, the documents involved, the support given by government, and the international organisations that set the…"
+  },
+  "11/economics/statistics-for-economics-introduction": {
+    "text": "The one big idea of this chapter: This chapter is not really about numbers. It is about a single uncomfortable fact: the world gives us less than we want.",
+    "heading": "The one big idea of this chapter",
+    "sentence": "This chapter is not really about numbers. It is about a single uncomfortable fact: the world gives us less than we want."
+  },
+  "11/economics/collection-of-data": {
+    "text": "Why collection decides the answer: This chapter is about that first step. Where do numbers come from, who collects them, what methods are used, what can go wrong, and how to judge data that somebody else collected.",
+    "heading": "Why collection decides the answer",
+    "sentence": "This chapter is about that first step. Where do numbers come from, who collects them, what methods are used, what can go wrong, and how to judge data that somebody else collected."
+  },
+  "11/economics/organisation-of-data": {
+    "text": "From a heap of numbers to something readable: This chapter builds the first two steps, because every later chapter on averages, dispersion and graphs assumes them.",
+    "heading": "From a heap of numbers to something readable",
+    "sentence": "This chapter builds the first two steps, because every later chapter on averages, dispersion and graphs assumes them."
+  },
+  "11/economics/presentation-of-data": {
+    "text": "A table is not always enough: The last chapter ended with a table: classes in one column, frequencies in the other.",
+    "heading": "A table is not always enough",
+    "sentence": "The last chapter ended with a table: classes in one column, frequencies in the other."
+  },
+  "11/economics/measures-of-dispersion": {
+    "text": "Two series with the same mean: Two students score a mean of 50 marks each. The first has marks of 48, 49, 50, 51 and 52.",
+    "heading": "Two series with the same mean",
+    "sentence": "Two students score a mean of 50 marks each. The first has marks of 48, 49, 50, 51 and 52."
+  },
+  "11/economics/measures-of-central-tendency": {
+    "text": "One number that stands for all of them: A frequency distribution of fifty families and their monthly income is a table, and a table is not an answer to the question what does a family here earn.",
+    "heading": "One number that stands for all of them",
+    "sentence": "A frequency distribution of fifty families and their monthly income is a table, and a table is not an answer to the question what does a family here earn."
+  },
+  "11/economics/index-numbers": {
+    "text": "Why index numbers matter: A newspaper reports that the cost of living has gone up by 6 per cent.",
+    "heading": "Why index numbers matter",
+    "sentence": "A newspaper reports that the cost of living has gone up by 6 per cent."
+  },
+  "11/economics/correlation": {
+    "text": "Two things that move together: A shopkeeper notices that on the days he sells more cold drinks he also sells more ice cream.",
+    "heading": "Two things that move together",
+    "sentence": "A shopkeeper notices that on the days he sells more cold drinks he also sells more ice cream."
+  },
+  "11/economics/introductory-microeconomics-introduction": {
+    "text": "What economics is about: Think of any society. The people in it need a very large number of goods and services every day: food, clothing, shelter, roads and railways, postal services, and the work of teachers and doctors.",
+    "heading": "What economics is about",
+    "sentence": "Think of any society. The people in it need a very large number of goods and services every day: food, clothing, shelter, roads and railways, postal services, and the work of teachers and doctors."
+  },
+  "11/economics/theory-of-consumer-behaviour": {
+    "text": "The consumer's problem: This chapter studies both halves, first with a simple theory that measures satisfaction in numbers, and then with a more general theory that only ranks bundles.",
+    "heading": "The consumer's problem",
+    "sentence": "This chapter studies both halves, first with a simple theory that measures satisfaction in numbers, and then with a more general theory that only ranks bundles."
+  },
+  "11/economics/the-theory-of-the-firm-under-perfect-competition": {
+    "text": "The firm's problem: This chapter asks the next question: how much should the firm produce?",
+    "heading": "The firm's problem",
+    "sentence": "This chapter asks the next question: how much should the firm produce?"
+  },
+  "11/economics/production-and-costs": {
+    "text": "The firm and the problem of production: A firm takes inputs and turns them into output that somebody is willing to buy.",
+    "heading": "The firm and the problem of production",
+    "sentence": "A firm takes inputs and turns them into output that somebody is willing to buy."
+  },
+  "11/economics/market-equilibrium": {
+    "text": "Where the two sides of the market meet: This chapter puts the two together and asks what price the market settles at.",
+    "heading": "Where the two sides of the market meet",
+    "sentence": "This chapter puts the two together and asks what price the market settles at."
+  },
+  "11/english-core/the-portrait-of-a-lady": {
+    "text": "What this chapter is: This is not a story with a plot full of twists. It is a memory.",
+    "heading": "What this chapter is",
+    "sentence": "This is not a story with a plot full of twists. It is a memory."
+  },
+  "11/english-core/a-photograph": {
+    "text": "What kind of poem this is: This is a short lyric in three stanzas, written in free verse, which means it has no fixed rhyme scheme and no regular beat.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a short lyric in three stanzas, written in free verse, which means it has no fixed rhyme scheme and no regular beat."
+  },
+  "11/english-core/were-not-afraid-to-die-if-we-can-all-be-together": {
+    "text": "This is a first person account of a real voyage, written by the man who captained the boat.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a first person account of a real voyage, written by the man who captained the boat."
+  },
+  "11/english-core/discovering-tut-the-saga-continues": {
+    "text": "This is a piece of reportage, not fiction. A. R. Williams wrote it for a magazine, and it reads like a good newspaper feature: a scene, some history, a scientific procedure, and a quiet ending.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a piece of reportage, not fiction. A. R. Williams wrote it for a magazine, and it reads like a good newspaper feature: a scene, some history, a scientific procedure, and a quiet ending."
+  },
+  "11/english-core/the-laburnum-top": {
+    "text": "What kind of poem this is: This is a short poem of fifteen lines in three stanzas, written in free verse, so it has no rhyme scheme and no regular beat.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a short poem of fifteen lines in three stanzas, written in free verse, so it has no rhyme scheme and no regular beat."
+  },
+  "11/english-core/childhood": {
+    "text": "What kind of poem this is: This is a short reflective poem in four stanzas, written in free verse.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a short reflective poem in four stanzas, written in free verse."
+  },
+  "11/english-core/the-ailing-planet-the-green-movements-role": {
+    "text": "This is a persuasive article, not a story. Nani Palkhivala wrote it for The Indian Express and it was published on 24 November 1994.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a persuasive article, not a story. Nani Palkhivala wrote it for The Indian Express and it was published on 24 November 1994."
+  },
+  "11/english-core/the-voice-of-the-rain": {
+    "text": "What kind of poem this is: This is a short poem by the American poet Walt Whitman, and it is really a conversation.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a short poem by the American poet Walt Whitman, and it is really a conversation."
+  },
+  "11/english-core/the-adventure": {
+    "text": "This is a science fiction story by Jayant Narlikar, a physicist and writer.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a science fiction story by Jayant Narlikar, a physicist and writer."
+  },
+  "11/english-core/father-to-son": {
+    "text": "What kind of poem this is: This is a short dramatic lyric spoken by a father about his grown up son.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a short dramatic lyric spoken by a father about his grown up son."
+  },
+  "11/english-core/the-address": {
+    "text": "This is a short story by Marga Minco about a young woman in post war Holland who goes to recover her dead mother's belongings from a woman who had taken them for safe keeping.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a short story by Marga Minco about a young woman in post war Holland who goes to recover her dead mother's belongings from a woman who had taken them for safe keeping."
+  },
+  "11/english-core/silk-road": {
+    "text": "This is a travelogue, an account of a real journey written by the person who made it.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a travelogue, an account of a real journey written by the person who made it."
+  },
+  "11/english-core/the-summer-of-the-beautiful-white-horse": {
+    "text": "This is a short story by William Saroyan, told by a nine year old boy called Aram about one summer of his childhood.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a short story by William Saroyan, told by a nine year old boy called Aram about one summer of his childhood."
+  },
+  "11/english-core/the-tale-of-melon-city": {
+    "text": "What kind of poem this is: This is a narrative poem by Vikram Seth, written in 1981 and included in his Collected Poems.",
+    "heading": "What kind of poem this is",
+    "sentence": "This is a narrative poem by Vikram Seth, written in 1981 and included in his Collected Poems."
+  },
+  "11/entrepreneurship/entrepreneurship-concept-and-functions": {
+    "text": "This chapter explains what that act of starting a business is called, what the person who does it actually does all day, why a country needs more of them, and what the Indian scene looks like right now.",
+    "heading": "What this chapter is about",
+    "sentence": "This chapter explains what that act of starting a business is called, what the person who does it actually does all day, why a country needs more of them, and what the Indian scene looks like right now."
+  },
+  "11/english-core/birth": {
+    "text": "This chapter is an extract from A.J. Cronin's novel The Citadel. It is a single night in the life of a newly qualified doctor, and it is told from inside his head.",
+    "heading": "What kind of chapter this is",
+    "sentence": "This chapter is an extract from A.J. Cronin's novel The Citadel. It is a single night in the life of a newly qualified doctor, and it is told from inside his head."
+  },
+  "11/english-core/mothers-day": {
+    "text": "This is a one act play by J.B. Priestley, written in the 1950s. It is a comedy, but a comedy with a sharp point: it takes a mother who is treated as an unpaid servant by her husband and two grown children, and lets her answer…",
+    "heading": "What kind of chapter this is",
+    "sentence": "This is a one act play by J.B. Priestley, written in the 1950s. It is a comedy, but a comedy with a sharp point: it takes a mother who is treated as an unpaid servant by her husband and two grown children, and lets her answer…"
+  },
+  "11/information-technology/computer-organization-and-operating-system": {
+    "text": "What a computer really is: A computer is an electronic machine that takes in data, works on it under the control of a set of instructions called a program, keeps the result, and gives it back as information.",
+    "heading": "What a computer really is",
+    "sentence": "A computer is an electronic machine that takes in data, works on it under the control of a set of instructions called a program, keeps the result, and gives it back as information."
+  },
+  "11/information-technology/networking-and-internet": {
+    "text": "What a network is and why we build one: A network is two or more computers connected together so that they can share data, programs, files and hardware.",
+    "heading": "What a network is and why we build one",
+    "sentence": "A network is two or more computers connected together so that they can share data, programs, files and hardware."
+  },
+  "11/information-technology/word-processing": {
+    "text": "What a word processor is: A word processor is a program used to type, edit, format, save and print text documents.",
+    "heading": "What a word processor is",
+    "sentence": "A word processor is a program used to type, edit, format, save and print text documents."
+  },
+  "11/information-technology/presentation": {
+    "text": "What a presentation is: A presentation is a set of slides shown one after another on a screen while somebody speaks about them.",
+    "heading": "What a presentation is",
+    "sentence": "A presentation is a set of slides shown one after another on a screen while somebody speaks about them."
+  },
+  "11/information-technology/spreadsheet": {
+    "text": "What a spreadsheet is: A spreadsheet is a program that arranges data in a grid of rows and columns and calculates with it.",
+    "heading": "What a spreadsheet is",
+    "sentence": "A spreadsheet is a program that arranges data in a grid of rows and columns and calculates with it."
+  },
+  "11/information-technology/rdbms-with-mysql": {
+    "text": "From data to a database: Data is a collection of raw facts: a list of names, a list of marks, a list of fees.",
+    "heading": "From data to a database",
+    "sentence": "Data is a collection of raw facts: a list of names, a list of marks, a list of fees."
+  },
+  "11/information-technology/fundamentals-of-java": {
+    "text": "What Java is: Java is a high level, object oriented programming language. A program is written as text in a file, translated into a form the machine can run, and executed.",
+    "heading": "What Java is",
+    "sentence": "Java is a high level, object oriented programming language. A program is written as text in a file, translated into a form the machine can run, and executed."
+  },
+  "11/information-technology/communication-skills": {
+    "text": "What communication is: Communication is the process of exchanging information, ideas and feelings between two or more people so that the message received is understood as it was meant.",
+    "heading": "What communication is",
+    "sentence": "Communication is the process of exchanging information, ideas and feelings between two or more people so that the message received is understood as it was meant."
+  },
+  "11/information-technology/self-management-skills": {
+    "text": "What self-management is: Self-management is the ability to control your own behaviour, feelings and time so that you do what needs to be done, when it needs to be done, without someone standing over you.",
+    "heading": "What self-management is",
+    "sentence": "Self-management is the ability to control your own behaviour, feelings and time so that you do what needs to be done, when it needs to be done, without someone standing over you."
+  },
+  "11/information-technology/entrepreneurial-skills": {
+    "text": "What entrepreneurship is: Entrepreneurship is the activity of spotting a need, taking the risk of starting something to meet it, and organising the money, people and work to make it happen.",
+    "heading": "What entrepreneurship is",
+    "sentence": "Entrepreneurship is the activity of spotting a need, taking the risk of starting something to meet it, and organising the money, people and work to make it happen."
+  },
+  "11/information-technology/green-skills": {
+    "text": "Environment and natural resources: The environment is everything around us: air, water, soil, plants, animals, sunlight and the climate, together with the people and systems we live among.",
+    "heading": "Environment and natural resources",
+    "sentence": "The environment is everything around us: air, water, soil, plants, animals, sunlight and the climate, together with the people and systems we live among."
+  },
+  "11/information-technology/information-and-communication-technology-skills": {
+    "text": "What ICT is: ICT stands for Information and Communication Technology. It means every device and service used to create, store, process, send and receive information: a computer, a phone, a printer, a network, the internet, email, a…",
+    "heading": "What ICT is",
+    "sentence": "ICT stands for Information and Communication Technology. It means every device and service used to create, store, process, send and receive information: a computer, a phone, a printer, a network, the internet, email, a…"
+  },
+  "12/accountancy/partnership-basic-concepts": {
+    "text": "What a partnership is: A sole trader runs everything alone. The moment the work becomes bigger than one person can fund, control or carry, two or more people join hands and the business becomes a partnership.",
+    "heading": "What a partnership is",
+    "sentence": "A sole trader runs everything alone. The moment the work becomes bigger than one person can fund, control or carry, two or more people join hands and the business becomes a partnership."
+  },
+  "12/accountancy/admission-of-a-partner": {
+    "text": "What reconstitution means: A partnership is a contract between a fixed set of people. The moment that set changes, or the share each one takes changes, the old contract ends and a new one begins.",
+    "heading": "What reconstitution means",
+    "sentence": "A partnership is a contract between a fixed set of people. The moment that set changes, or the share each one takes changes, the old contract ends and a new one begins."
+  },
+  "12/accountancy/retirement-and-death-of-a-partner": {
+    "text": "What retirement and death do to a firm: A partner may leave a firm in two ways. He may retire, which is a decision taken with the consent of the others or in the manner the deed allows.",
+    "heading": "What retirement and death do to a firm",
+    "sentence": "A partner may leave a firm in two ways. He may retire, which is a decision taken with the consent of the others or in the manner the deed allows."
+  },
+  "12/accountancy/dissolution-of-a-partnership-firm": {
+    "text": "Two different endings: A firm can lose a partner without losing itself. When a partner retires, dies, or a new one joins, the partnership between the old set of people ends and a new partnership begins, but the shop stays open and the business goes on.",
+    "heading": "Two different endings",
+    "sentence": "A firm can lose a partner without losing itself. When a partner retires, dies, or a new one joins, the partnership between the old set of people ends and a new partnership begins, but the shop stays open and the business goes on."
+  },
+  "12/accountancy/accounting-for-share-capital": {
+    "text": "Why the company form exists: A sole trader runs out of money and a partnership runs out of people willing to risk everything they own.",
+    "heading": "Why the company form exists",
+    "sentence": "A sole trader runs out of money and a partnership runs out of people willing to risk everything they own."
+  },
+  "11/informatics-practices/computer-systems-and-their-components": {
+    "text": "What is a Computer? A computer is an electronic machine that accepts data and instructions, works on the data according to those instructions, stores the result, and gives it out as information.",
+    "heading": "What is a Computer?",
+    "sentence": "A computer is an electronic machine that accepts data and instructions, works on the data according to those instructions, stores the result, and gives it out as information."
+  },
+  "12/accountancy/issue-and-redemption-of-debentures": {
+    "text": "What a debenture is: A company rarely raises enough money by issuing shares. Shares bring in owners, and owners expect a share of the profit and a say in the running of the company.",
+    "heading": "What a debenture is",
+    "sentence": "A company rarely raises enough money by issuing shares. Shares bring in owners, and owners expect a share of the profit and a say in the running of the company."
+  },
+  "12/accountancy/financial-statements-of-a-company": {
+    "text": "What the financial statements are: A company is run by directors on money that belongs to thousands of shareholders and creditors.",
+    "heading": "What the financial statements are",
+    "sentence": "A company is run by directors on money that belongs to thousands of shareholders and creditors."
+  },
+  "12/accountancy/accounting-ratios": {
+    "text": "What a ratio is: A ratio is one number set against another to say something useful about the pair.",
+    "heading": "What a ratio is",
+    "sentence": "A ratio is one number set against another to say something useful about the pair."
+  },
+  "12/accountancy/analysis-of-financial-statements": {
+    "text": "What analysis of financial statements means: A balance sheet on its own tells you very little. It says the company owns so much and owes so much, and stops there.",
+    "heading": "What analysis of financial statements means",
+    "sentence": "A balance sheet on its own tells you very little. It says the company owns so much and owes so much, and stops there."
+  },
+  "12/accountancy/cash-flow-statement": {
+    "text": "Why a third statement is needed: The balance sheet shows what the firm owns and owes on one date. The statement of profit and loss shows what it earned over the period.",
+    "heading": "Why a third statement is needed",
+    "sentence": "The balance sheet shows what the firm owns and owes on one date. The statement of profit and loss shows what it earned over the period."
+  },
+  "12/accountancy/graphs-and-charts-for-business-data": {
+    "text": "Why business data are drawn as pictures: A page of sales figures tells a manager very little until he has read every line.",
+    "heading": "Why business data are drawn as pictures",
+    "sentence": "A page of sales figures tells a manager very little until he has read every line."
+  },
+  "12/accountancy/overview-of-computerised-accounting-system": {
+    "text": "What a computerised accounting system is: A computerised accounting system is the processing of accounting transactions with the help of hardware and software, so that the records and the reports come out of a machine instead of a ledger book.",
+    "heading": "What a computerised accounting system is",
+    "sentence": "A computerised accounting system is the processing of accounting transactions with the help of hardware and software, so that the records and the reports come out of a machine instead of a ledger book."
+  },
+  "12/accountancy/use-of-spreadsheet-in-business-applications": {
+    "text": "What this chapter does: This chapter puts it to work on the three jobs that every business does with figures: the payroll, the depreciation of the assets, and the repayment of a loan.",
+    "heading": "What this chapter does",
+    "sentence": "This chapter puts it to work on the three jobs that every business does with figures: the payroll, the depreciation of the assets, and the repayment of a loan."
+  },
+  "12/accountancy/spreadsheet": {
+    "text": "What a spreadsheet is: A spreadsheet is a configuration of rows and columns, with the rows running horizontally and the columns running vertically.",
+    "heading": "What a spreadsheet is",
+    "sentence": "A spreadsheet is a configuration of rows and columns, with the rows running horizontally and the columns running vertically."
+  },
+  "12/business-studies/nature-and-significance-of-management": {
+    "text": "Why every organisation needs management: A school, a hospital, a petrol pump, a steel plant and a small candle-making business have almost nothing in common except one thing: none of them reaches its goal by chance.",
+    "heading": "Why every organisation needs management",
+    "sentence": "A school, a hospital, a petrol pump, a steel plant and a small candle-making business have almost nothing in common except one thing: none of them reaches its goal by chance."
+  },
+  "12/business-studies/business-environment": {
+    "text": "The business does not stand alone: A firm buys its raw material, hires its workers, borrows from a bank, sells to customers, pays taxes to a government and answers to a court if it breaks a law.",
+    "heading": "The business does not stand alone",
+    "sentence": "A firm buys its raw material, hires its workers, borrows from a bank, sells to customers, pays taxes to a government and answers to a court if it breaks a law."
+  },
+  "12/business-studies/planning": {
+    "text": "What planning is: Planning is deciding in advance what to do and how to do it. It is the work a manager does before the work begins: fixing the destination, choosing the road, and deciding what to carry.",
+    "heading": "What planning is",
+    "sentence": "Planning is deciding in advance what to do and how to do it. It is the work a manager does before the work begins: fixing the destination, choosing the road, and deciding what to carry."
+  },
+  "12/business-studies/principles-of-management": {
+    "text": "Why managers need principles: This chapter studies the two classical thinkers, Frederick Winslow Taylor with scientific management and Henri Fayol with the administrative principles.",
+    "heading": "Why managers need principles",
+    "sentence": "This chapter studies the two classical thinkers, Frederick Winslow Taylor with scientific management and Henri Fayol with the administrative principles."
+  },
+  "12/business-studies/staffing": {
+    "text": "What staffing is: Planning decides the work and organising divides it. Staffing puts people on it.",
+    "heading": "What staffing is",
+    "sentence": "Planning decides the work and organising divides it. Staffing puts people on it."
+  },
+  "12/business-studies/organising": {
+    "text": "What organising is: A plan says what is to be done. It does not say who will do it, with what, and under whom.",
+    "heading": "What organising is",
+    "sentence": "A plan says what is to be done. It does not say who will do it, with what, and under whom."
+  },
+  "12/business-studies/controlling": {
+    "text": "What controlling is: Controlling is the function of the manager that measures the actual performance against the standards, finds the deviations and takes the corrective action, so that everything goes as it was planned.",
+    "heading": "What controlling is",
+    "sentence": "Controlling is the function of the manager that measures the actual performance against the standards, finds the deviations and takes the corrective action, so that everything goes as it was planned."
+  },
+  "12/business-studies/directing": {
+    "text": "What directing is: Planning, organising and staffing prepare the ground. Directing is the function that makes the people move on it.",
+    "heading": "What directing is",
+    "sentence": "Planning, organising and staffing prepare the ground. Directing is the function that makes the people move on it."
+  },
+  "12/business-studies/financial-markets": {
+    "text": "What a financial market is: A financial market is a market for the creation and the exchange of financial assets, such as shares, debentures and bonds.",
+    "heading": "What a financial market is",
+    "sentence": "A financial market is a market for the creation and the exchange of financial assets, such as shares, debentures and bonds."
+  },
+  "12/business-studies/financial-management": {
+    "text": "What financial management is: Business finance is the money that a business needs to carry on its activities.",
+    "heading": "What financial management is",
+    "sentence": "Business finance is the money that a business needs to carry on its activities."
+  },
+  "12/business-studies/marketing": {
+    "text": "What marketing is: Marketing is the set of activities involved in the exchange of goods and services between the producers and the consumers.",
+    "heading": "What marketing is",
+    "sentence": "Marketing is the set of activities involved in the exchange of goods and services between the producers and the consumers."
+  },
+  "12/business-studies/consumer-protection": {
+    "text": "Why the consumer needs protection: Every one of us is a consumer, from the moment we buy a loaf of bread to the moment we pay a doctor.",
+    "heading": "Why the consumer needs protection",
+    "sentence": "Every one of us is a consumer, from the moment we buy a loaf of bread to the moment we pay a doctor."
+  },
+  "12/economics/introduction-to-macroeconomics": {
+    "text": "What macroeconomics studies: Economics asks two kinds of questions. The first kind is about one buyer, one seller, one market: why does a family buy more rice when its income rises, why does a firm cut its price, what happens to the price of one good when…",
+    "heading": "What macroeconomics studies",
+    "sentence": "Economics asks two kinds of questions. The first kind is about one buyer, one seller, one market: why does a family buy more rice when its income rises, why does a firm cut its price, what happens to the price of one good when…"
+  },
+  "12/economics/national-income-accounting": {
+    "text": "Why the national income is counted: What makes a country rich or poor is not the mere possession of the natural resources, but the way the resources are used to produce a flow of the goods and the services, and the income that flows from that production.",
+    "heading": "Why the national income is counted",
+    "sentence": "What makes a country rich or poor is not the mere possession of the natural resources, but the way the resources are used to produce a flow of the goods and the services, and the income that flows from that production."
+  },
+  "12/economics/money-and-banking": {
+    "text": "Money and the barter: Money is the commonly accepted medium of exchange. Exchange without money is barter, where the goods are traded directly for other goods.",
+    "heading": "Money and the barter",
+    "sentence": "Money is the commonly accepted medium of exchange. Exchange without money is barter, where the goods are traded directly for other goods."
+  },
+  "12/economics/determination-of-income-and-employment": {
+    "text": "What this chapter does: This chapter finds the equilibrium level of the national income with the price of the final goods fixed and the rate of the interest constant, and the model is the one that John Maynard Keynes gave.",
+    "heading": "What this chapter does",
+    "sentence": "This chapter finds the equilibrium level of the national income with the price of the final goods fixed and the rate of the interest constant, and the model is the one that John Maynard Keynes gave."
+  },
+  "12/economics/open-economy-macroeconomics": {
+    "text": "The open economy: This chapter studies the first two. The foreign trade affects the aggregate demand in two ways.",
+    "heading": "The open economy",
+    "sentence": "This chapter studies the first two. The foreign trade affects the aggregate demand in two ways."
+  },
+  "12/economics/indian-economy-on-the-eve-of-independence": {
+    "text": "Why the colonial past matters: The Indian economy of today is not a fresh building on an empty plot. Its shape was cut in the two centuries of the British rule, which ended on the 15 August 1947, and the choices that the country made after the Independence…",
+    "heading": "Why the colonial past matters",
+    "sentence": "The Indian economy of today is not a fresh building on an empty plot. Its shape was cut in the two centuries of the British rule, which ended on the 15 August 1947, and the choices that the country made after the Independence…"
+  },
+  "12/economics/government-budget-and-the-economy": {
+    "text": "The government budget: An economy that has both a private sector and a government is a mixed economy.",
+    "heading": "The government budget",
+    "sentence": "An economy that has both a private sector and a government is a mixed economy."
+  },
+  "12/economics/indian-economy-1950-to-1990": {
+    "text": "Choosing an economic system: India became free on 15 August 1947, after about two hundred years of British rule.",
+    "heading": "Choosing an economic system",
+    "sentence": "India became free on 15 August 1947, after about two hundred years of British rule."
+  },
+  "12/economics/liberalisation-privatisation-and-globalisation-an-appraisal": {
+    "text": "Why 1991 is a dividing line: From 1947 to 1991 India ran a mixed economy: the state planned, the public sector led industry, the private sector worked under licences, and trade was protected.",
+    "heading": "Why 1991 is a dividing line",
+    "sentence": "From 1947 to 1991 India ran a mixed economy: the state planned, the public sector led industry, the private sector worked under licences, and trade was protected."
+  },
+  "12/economics/human-capital-formation-in-india": {
+    "text": "Why a country invests in people: A person can store knowledge and pass it on, but doing a thing efficiently needs training and skill.",
+    "heading": "Why a country invests in people",
+    "sentence": "A person can store knowledge and pass it on, but doing a thing efficiently needs training and skill."
+  },
+  "12/economics/poverty-as-a-challenge": {
+    "text": "What poverty really means: India has been an independent country for more than seven decades, and in that time its farms, factories, schools and hospitals have all grown.",
+    "heading": "What poverty really means",
+    "sentence": "India has been an independent country for more than seven decades, and in that time its farms, factories, schools and hospitals have all grown."
+  },
+  "12/economics/rural-development": {
+    "text": "Why the village comes first: Most of India's poor live in the villages, without access to the basic necessities of life, and agriculture is their main livelihood.",
+    "heading": "Why the village comes first",
+    "sentence": "Most of India's poor live in the villages, without access to the basic necessities of life, and agriculture is their main livelihood."
+  },
+  "12/economics/employment-growth-informalisation-and-other-issues": {
+    "text": "Why work matters, and why we study the workers: People do a great variety of work. They work on farms, in factories, in banks and shops, and at home.",
+    "heading": "Why work matters, and why we study the workers",
+    "sentence": "People do a great variety of work. They work on farms, in factories, in banks and shops, and at home."
+  },
+  "12/economics/environment-and-sustainable-development": {
+    "text": "The price of the development: The economic development that India has achieved has come at a heavy price, and the price is paid in the quality of the environment.",
+    "heading": "The price of the development",
+    "sentence": "The economic development that India has achieved has come at a heavy price, and the price is paid in the quality of the environment."
+  },
+  "12/economics/comparative-development-experiences-of-india-and-its-neighbours": {
+    "text": "Why India studies its neighbours: In a globalised world, the developing countries that share a region need to understand one another's development strategies, because they compete for a limited economic space in the world markets.",
+    "heading": "Why India studies its neighbours",
+    "sentence": "In a globalised world, the developing countries that share a region need to understand one another's development strategies, because they compete for a limited economic space in the world markets."
+  },
+  "12/english-core/the-last-lesson": {
+    "text": "The Last Lesson is a short story by the French writer Alphonse Daudet, published in 1873 and set in the Franco-Prussian War of 1870 to 1871.",
+    "heading": "The story at a glance",
+    "sentence": "The Last Lesson is a short story by the French writer Alphonse Daudet, published in 1873 and set in the Franco-Prussian War of 1870 to 1871."
+  },
+  "12/english-core/lost-spring": {
+    "text": "Lost Spring is an extract from Anees Jung's book Lost Spring: Stories of Stolen Childhood.",
+    "heading": "The chapter at a glance",
+    "sentence": "Lost Spring is an extract from Anees Jung's book Lost Spring: Stories of Stolen Childhood."
+  },
+  "12/english-core/deep-water": {
+    "text": "Deep Water is an extract from Of Men and Mountains, the autobiography of William O. Douglas, who was born in 1898 in Maine, Minnesota, taught school for two years after a degree in English and economics, took up law, became an…",
+    "heading": "The chapter at a glance",
+    "sentence": "Deep Water is an extract from Of Men and Mountains, the autobiography of William O. Douglas, who was born in 1898 in Maine, Minnesota, taught school for two years after a degree in English and economics, took up law, became an…"
+  },
+  "12/english-core/the-rattrap": {
+    "text": "The Rattrap is by Selma Lagerlöf, a Swedish writer born in 1858, whose stories have been translated into many languages.",
+    "heading": "The story at a glance",
+    "sentence": "The Rattrap is by Selma Lagerlöf, a Swedish writer born in 1858, whose stories have been translated into many languages."
+  },
+  "12/english-core/indigo": {
+    "text": "Indigo is an extract from The Life of Mahatma Gandhi by Louis Fischer, an American journalist born in Philadelphia in 1896, who served as a volunteer in the British Army between 1918 and 1920 and then wrote for The New York…",
+    "heading": "The chapter at a glance",
+    "sentence": "Indigo is an extract from The Life of Mahatma Gandhi by Louis Fischer, an American journalist born in Philadelphia in 1896, who served as a volunteer in the British Army between 1918 and 1920 and then wrote for The New York…"
+  },
+  "12/english-core/poets-and-pancakes": {
+    "text": "Poets and Pancakes is an extract from My Years with Boss, the memoir of the Tamil writer Asokamitran, who lived from 1931 to 2017.",
+    "heading": "The chapter at a glance",
+    "sentence": "Poets and Pancakes is an extract from My Years with Boss, the memoir of the Tamil writer Asokamitran, who lived from 1931 to 2017."
+  },
+  "12/english-core/the-interview": {
+    "text": "The Interview has two parts and two authors. Part one is by Christopher Silvester, born in 1959, who studied history at Peterhouse, Cambridge, worked for ten years as a reporter for Private Eye and has written for Vanity Fair; it…",
+    "heading": "The chapter at a glance",
+    "sentence": "The Interview has two parts and two authors. Part one is by Christopher Silvester, born in 1959, who studied history at Peterhouse, Cambridge, worked for ten years as a reporter for Private Eye and has written for Vanity Fair; it…"
+  },
+  "12/english-core/my-mother-at-sixty-six": {
+    "text": "The poem at a glance: My Mother at Sixty-six is by Kamala Das, who was born in 1934 in Malabar in Kerala and died in 2009.",
+    "heading": "The poem at a glance",
+    "sentence": "My Mother at Sixty-six is by Kamala Das, who was born in 1934 in Malabar in Kerala and died in 2009."
+  },
+  "12/english-core/going-places": {
+    "text": "Going Places is by A. R. Barton, a modern writer who lives in Zurich and writes in English.",
+    "heading": "The story at a glance",
+    "sentence": "Going Places is by A. R. Barton, a modern writer who lives in Zurich and writes in English."
+  },
+  "12/english-core/a-thing-of-beauty": {
+    "text": "The poem at a glance: A Thing of Beauty is by John Keats, who lived from 1795 to 1821 and is one of the British Romantic poets.",
+    "heading": "The poem at a glance",
+    "sentence": "A Thing of Beauty is by John Keats, who lived from 1795 to 1821 and is one of the British Romantic poets."
+  },
+  "12/english-core/an-elementary-school-classroom-in-a-slum": {
+    "text": "The poem at a glance: An Elementary School Classroom in a Slum is by Stephen Spender, an English poet born in 1909 and dead in 1995.",
+    "heading": "The poem at a glance",
+    "sentence": "An Elementary School Classroom in a Slum is by Stephen Spender, an English poet born in 1909 and dead in 1995."
+  },
+  "12/english-core/keeping-quiet": {
+    "text": "The poem at a glance: Keeping Quiet is by Pablo Neruda, the pen name of Neftali Ricardo Reyes Basoalto, who was born in Parral in Chile in 1904 and died in 1973.",
+    "heading": "The poem at a glance",
+    "sentence": "Keeping Quiet is by Pablo Neruda, the pen name of Neftali Ricardo Reyes Basoalto, who was born in Parral in Chile in 1904 and died in 1973."
+  },
+  "12/english-core/a-roadside-stand": {
+    "text": "The poem at a glance: A Roadside Stand is by Robert Frost, who lived from 1874 to 1963 and is the great American poet of rural New England.",
+    "heading": "The poem at a glance",
+    "sentence": "A Roadside Stand is by Robert Frost, who lived from 1874 to 1963 and is the great American poet of rural New England."
+  },
+  "12/english-core/journey-to-the-end-of-the-earth": {
+    "text": "Journey to the End of the Earth is a travel essay by the Indian writer Tishani Doshi.",
+    "heading": "The chapter at a glance",
+    "sentence": "Journey to the End of the Earth is a travel essay by the Indian writer Tishani Doshi."
+  },
+  "12/english-core/the-third-level": {
+    "text": "The Third Level is a short story by the American writer Jack Finney, first published in 1957.",
+    "heading": "The story at a glance",
+    "sentence": "The Third Level is a short story by the American writer Jack Finney, first published in 1957."
+  },
+  "12/english-core/the-tiger-king": {
+    "text": "The Tiger King is a short story by the Tamil writer Kalki, translated into English, and it is one of the funniest and sharpest satires in the Class 12 syllabus.",
+    "heading": "The story at a glance",
+    "sentence": "The Tiger King is a short story by the Tamil writer Kalki, translated into English, and it is one of the funniest and sharpest satires in the Class 12 syllabus."
+  },
+  "12/english-core/aunt-jennifers-tigers": {
+    "text": "The poem at a glance: Aunt Jennifer's Tigers is by Adrienne Rich, an American poet who lived from 1929 to 2012.",
+    "heading": "The poem at a glance",
+    "sentence": "Aunt Jennifer's Tigers is by Adrienne Rich, an American poet who lived from 1929 to 2012."
+  },
+  "12/english-core/the-enemy": {
+    "text": "The Enemy is a short story by the American writer Pearl S. Buck, set in Japan during the Second World War.",
+    "heading": "The story at a glance",
+    "sentence": "The Enemy is a short story by the American writer Pearl S. Buck, set in Japan during the Second World War."
+  },
+  "12/english-core/should-wizard-hit-mommy": {
+    "text": "Should Wizard Hit Mommy is a short story by the American writer John Updike.",
+    "heading": "The story at a glance",
+    "sentence": "Should Wizard Hit Mommy is a short story by the American writer John Updike."
+  },
+  "12/english-core/on-the-face-of-it": {
+    "text": "The play at a glance: On the Face of It is a short play in three scenes by the English writer Susan Hill.",
+    "heading": "The play at a glance",
+    "sentence": "On the Face of It is a short play in three scenes by the English writer Susan Hill."
+  },
+  "12/english-core/evans-tries-an-o-level": {
+    "text": "Evans Tries an O-Level is a crime story by Colin Dexter, the English writer who created Inspector Morse.",
+    "heading": "The story at a glance",
+    "sentence": "Evans Tries an O-Level is a crime story by Colin Dexter, the English writer who created Inspector Morse."
+  },
+  "12/information-technology/java-basics": {
+    "text": "This chapter is the first part of Unit 3, the Java unit, which carries twenty marks in the theory paper and most of the practical work.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter is the first part of Unit 3, the Java unit, which carries twenty marks in the theory paper and most of the practical work."
+  },
+  "12/information-technology/database-management-and-sql": {
+    "text": "This chapter is the whole of Unit 1 of Class 12 Information Technology: database concepts, the relational model, and SQL as it is used in MySQL.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter is the whole of Unit 1 of Class 12 Information Technology: database concepts, the relational model, and SQL as it is used in MySQL."
+  },
+  "12/english-core/memories-of-childhood": {
+    "text": "Memories of Childhood brings together two autobiographical extracts by women from marginalised communities in two very different parts of the world.",
+    "heading": "The chapter at a glance",
+    "sentence": "Memories of Childhood brings together two autobiographical extracts by women from marginalised communities in two very different parts of the world."
+  },
+  "12/information-technology/web-based-applications": {
+    "text": "This chapter is Unit 2 of Class 12 Information Technology: applications that run in a browser instead of on one machine.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter is Unit 2 of Class 12 Information Technology: applications that run in a browser instead of on one machine."
+  },
+  "12/information-technology/object-oriented-programming-and-classes": {
+    "text": "This chapter changes the unit of design. Instead of asking what the program must do, it asks what things the program is about.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter changes the unit of design. Instead of asking what the program must do, it asks what things the program is about."
+  },
+  "12/information-technology/control-flow-and-arrays": {
+    "text": "This chapter teaches what a program does with that material, which is to take decisions, repeat work, and hold many values at once.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter teaches what a program does with that material, which is to take decisions, repeat work, and hold many values at once."
+  },
+  "12/information-technology/java-gui-practical": {
+    "text": "This chapter is about the work the practical paper actually asks for: a form with boxes on it, a button, and a piece of code behind the button that reads the boxes, does the arithmetic and writes the answer back.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter is about the work the practical paper actually asks for: a form with boxes on it, a button, and a piece of code behind the button that reads the boxes, does the arithmetic and writes the answer back."
+  },
+  "12/information-technology/exceptions-threads-and-strings": {
+    "text": "This chapter teaches what happens when something goes wrong, how a program can do two things at once, and how it handles text properly.",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter teaches what happens when something goes wrong, how a program can do two things at once, and how it handles text properly."
+  },
+  "12/information-technology/employability-skills": {
+    "text": "This chapter is about the person who writes it. Employability skills are the qualities that make a person worth employing and worth keeping: the ability to speak and write clearly, to manage oneself, to work with others, to solve…",
+    "heading": "The chapter at a glance",
+    "sentence": "This chapter is about the person who writes it. Employability skills are the qualities that make a person worth employing and worth keeping: the ability to speak and write clearly, to manage oneself, to work with others, to solve…"
+  }
+}

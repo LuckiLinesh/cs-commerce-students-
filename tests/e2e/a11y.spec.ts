@@ -14,7 +14,22 @@ async function scan(page: import("@playwright/test").Page, label: string) {
 }
 
 test.describe("Accessibility (WCAG 2.1/2.2 AA)", () => {
-  for (const path of ["/", "/classes/11", "/classes/11/subjects/accountancy", "/login", "/signup"]) {
+  for (const path of [
+    "/",
+    "/classes/11",
+    "/classes/12",
+    "/classes/11/subjects/accountancy",
+    "/classes/11/subjects/economics",
+    "/classes/11/subjects/entrepreneurship",
+    "/classes/11/subjects/informatics-practices",
+    "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+    "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+    "/classes/12/papers",
+    "/classes/12/subjects/accountancy/papers",
+    "/search",
+    "/login",
+    "/signup",
+  ]) {
     test(`axe scan: ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(400);

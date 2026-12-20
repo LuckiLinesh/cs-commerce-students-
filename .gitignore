@@ -6,6 +6,8 @@ next-env.d.ts
 .embarko-base
 data/.notes-scan-cache.json
 data/.notes-scan-cache.json.*.tmp
+data/.notes-thumbs/
+data/.*.log
 
 test-results/
 playwright-report/

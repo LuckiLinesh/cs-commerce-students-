@@ -108,7 +108,7 @@ test.describe("Security controls", () => {
     expect(sameOrigin.status()).not.toBe(403);
   });
 
-  test("robots.txt and sitemap.xml are served and list only real pages with the nine subjects", async ({ request }) => {
+  test("robots.txt and sitemap.xml are served and list only real manifest pages", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     const robotsText = await robots.text();
@@ -119,22 +119,39 @@ test.describe("Security controls", () => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
     const xml = await sitemap.text();
-    for (const slug of ["english-core", "accountancy", "business-studies", "economics", "information-technology", "informatics-practices", "entrepreneurship", "mathematics", "applied-mathematics"]) {
+    for (const slug of ["accountancy", "business-studies", "economics", "english-core", "information-technology"]) {
       expect(xml).toContain(`/classes/11/subjects/${slug}`);
       expect(xml).toContain(`/classes/12/subjects/${slug}`);
     }
-    for (const gone of ["marketing", "legal-studies", "computer-science", "psychology"]) {
+    expect(xml).toContain("/classes/11/subjects/entrepreneurship");
+    expect(xml).toContain("/classes/11/subjects/informatics-practices");
+    // Class 12 Entrepreneurship and Informatics Practices have no chapters, so no page and no sitemap entry.
+    expect(xml).not.toContain("/classes/12/subjects/entrepreneurship");
+    expect(xml).not.toContain("/classes/12/subjects/informatics-practices");
+    for (const gone of ["marketing", "legal-studies", "computer-science", "psychology", "mathematics", "applied-mathematics"]) {
       expect(xml).not.toContain(`/subjects/${gone}`);
     }
+    expect(xml).toContain("/classes/11/subjects/accountancy/chapters/introduction-to-accounting");
+    expect(xml).toContain("/classes/12/papers");
+    expect(xml).toContain("/classes/12/subjects/accountancy/papers");
+    expect(xml).toContain("/search");
   });
 
-  test("unknown class and subject URLs return real 404s without stack traces or developer copy", async ({ request }) => {
+  test("unknown class, subject, chapter and file URLs return real 404s without stack traces or developer copy", async ({ request }) => {
     for (const path of [
       "/classes/13",
       "/classes/11/subjects/marketing",
       "/classes/12/subjects/not-a-subject",
+      "/classes/12/subjects/entrepreneurship",
+      "/classes/12/subjects/informatics-practices",
       "/classes/13/subjects/accountancy",
       "/classes/11/subjects/marketing/chapters/preview",
+      "/classes/11/subjects/accountancy/chapters/preview",
+      "/classes/11/subjects/accountancy/chapters/not-a-chapter",
+      "/classes/11/subjects/accountancy/papers",
+      "/classes/11/papers",
+      "/classes/12/subjects/entrepreneurship/papers",
+      "/api/notes/not-a-real-file-id",
     ]) {
       const res = await request.get(path, { failOnStatusCode: false });
       expect(res.status(), path).toBe(404);
@@ -146,7 +163,17 @@ test.describe("Security controls", () => {
         expect(body, `${path} leaks developer copy`).not.toMatch(/structure ready/i);
       }
     }
-    for (const path of ["/classes/11", "/classes/11/subjects/accountancy", "/classes/11/subjects/accountancy/chapters/preview"]) {
+    for (const path of [
+      "/classes/11",
+      "/classes/12",
+      "/classes/11/subjects/accountancy",
+      "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+      "/classes/11/subjects/economics",
+      "/classes/11/subjects/informatics-practices",
+      "/classes/12/papers",
+      "/classes/12/subjects/accountancy/papers",
+      "/search",
+    ]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
       const body = await res.text();
