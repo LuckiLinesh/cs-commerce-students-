@@ -1,6 +1,6 @@
 {
   "site": "https://cs-commerce-students.vercel.app",
-  "generatedAt": "Tue, 22 Dec 2026 09:46:10 GMT",
+  "generatedAt": "Tue, 22 Dec 2026 12:57:37 GMT",
   "results": [
     {
       "viewport": "phone-360",
@@ -19,7 +19,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
+      "minContrast": 5.57,
       "contrastChecked": 24,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -42,7 +42,7 @@
         "fontSize": 36,
         "lineHeight": "43.2px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 86,
         "width": 328
@@ -57,8 +57,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 88,
         "width": 328
       }
@@ -80,11 +80,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 29,
+      "minContrast": 7.19,
+      "contrastChecked": 30,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 1,
         "18": 8,
         "19": 7,
         "20": 7,
@@ -104,7 +105,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -119,8 +120,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 64,
         "width": 328
       }
@@ -142,11 +143,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 30,
+      "minContrast": 7.19,
+      "contrastChecked": 31,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 1,
         "18": 8,
         "19": 15,
         "22": 3,
@@ -165,7 +167,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -178,7 +180,7 @@
         "fontSize": 19,
         "lineHeight": "28.5px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 60,
         "width": 326
@@ -203,11 +205,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 29,
+      "minContrast": 7.19,
+      "contrastChecked": 30,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 1,
         "18": 8,
         "19": 14,
         "22": 3,
@@ -226,7 +229,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -239,7 +242,7 @@
         "fontSize": 19,
         "lineHeight": "28.5px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 60,
         "width": 326
@@ -264,22 +267,22 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
+      "minContrast": 5.57,
       "contrastChecked": 30,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
-        "16": 7,
-        "18": 16,
+        "16": 8,
+        "18": 15,
         "22": 3,
         "32": 1
       },
       "paragraph": {
-        "text": "Two records of the same money: A trader keeps a bank column in his cas",
-        "fontSize": 18,
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
         "lineHeightRatio": 1.6,
-        "width": 328,
-        "approxCharsPerLine": 40
+        "width": 360,
+        "approxCharsPerLine": 53
       },
       "chapterH1": {
         "sel": "main h1",
@@ -287,7 +290,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 77,
         "width": 328
@@ -298,7 +301,7 @@
         "fontSize": 18,
         "lineHeight": "27px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 81,
         "width": 171
@@ -309,8 +312,8 @@
         "fontSize": 16,
         "lineHeight": "25.6px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(0, 102, 204)",
         "height": 48,
         "width": 110
       },
@@ -321,7 +324,7 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 106,
         "width": 326
@@ -345,7 +348,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
+      "minContrast": 7.19,
       "contrastChecked": 25,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -369,7 +372,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -384,8 +387,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 64,
         "width": 328
       }
@@ -407,7 +410,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
+      "minContrast": 7.19,
       "contrastChecked": 53,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -430,7 +433,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -458,7 +461,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
+      "minContrast": 5.57,
       "contrastChecked": 28,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -482,7 +485,7 @@
         "fontSize": 52,
         "lineHeight": "62.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 62,
         "width": 976
@@ -497,8 +500,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 88,
         "width": 476
       }
@@ -520,11 +523,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 33,
+      "minContrast": 7.19,
+      "contrastChecked": 36,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 3,
         "18": 13,
         "19": 7,
         "20": 7,
@@ -544,7 +548,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 848
@@ -559,8 +563,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 64,
         "width": 848
       }
@@ -582,11 +586,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 34,
+      "minContrast": 7.19,
+      "contrastChecked": 39,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 5,
         "18": 13,
         "19": 15,
         "22": 2,
@@ -605,7 +610,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 848
@@ -618,7 +623,7 @@
         "fontSize": 19,
         "lineHeight": "28.5px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 60,
         "width": 846
@@ -643,11 +648,12 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
-      "contrastChecked": 33,
+      "minContrast": 7.19,
+      "contrastChecked": 38,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
+        "16": 5,
         "18": 13,
         "19": 14,
         "22": 2,
@@ -666,7 +672,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 848
@@ -679,7 +685,7 @@
         "fontSize": 19,
         "lineHeight": "28.5px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 60,
         "width": 846
@@ -704,22 +710,22 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
-      "contrastChecked": 34,
+      "minContrast": 5.57,
+      "contrastChecked": 40,
       "contrastBelow": [],
       "sizeHistogram": {
         "15": 3,
-        "16": 7,
-        "18": 21,
+        "16": 14,
+        "18": 20,
         "22": 2,
         "40": 1
       },
       "paragraph": {
-        "text": "Two records of the same money: A trader keeps a bank column in his cas",
-        "fontSize": 18,
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
         "lineHeightRatio": 1.6,
-        "width": 631,
-        "approxCharsPerLine": 78
+        "width": 1440,
+        "approxCharsPerLine": 213
       },
       "chapterH1": {
         "sel": "main h1",
@@ -727,7 +733,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 848
@@ -738,7 +744,7 @@
         "fontSize": 18,
         "lineHeight": "27px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 27,
         "width": 335
@@ -749,8 +755,8 @@
         "fontSize": 16,
         "lineHeight": "25.6px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(0, 102, 204)",
         "height": 48,
         "width": 110
       },
@@ -761,7 +767,7 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 74,
         "width": 846
@@ -785,7 +791,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
+      "minContrast": 7.19,
       "contrastChecked": 29,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -809,7 +815,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 848
@@ -824,8 +830,8 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(245, 245, 247)",
+        "bg": "rgb(28, 28, 30)",
         "height": 64,
         "width": 848
       }
@@ -847,7 +853,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 5.07,
+      "minContrast": 7.19,
       "contrastChecked": 57,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -870,7 +876,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 976
@@ -898,7 +904,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
+      "minContrast": 5.57,
       "contrastChecked": 55,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -921,7 +927,7 @@
         "fontSize": 32,
         "lineHeight": "38.4px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 38,
         "width": 328
@@ -932,7 +938,7 @@
         "fontSize": 18,
         "lineHeight": "27px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 108,
         "width": 129
@@ -943,8 +949,8 @@
         "fontSize": 16,
         "lineHeight": "25.6px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(0, 102, 204)",
         "height": 48,
         "width": 110
       },
@@ -955,7 +961,7 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 133,
         "width": 284
@@ -979,7 +985,7 @@
         "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
         "fontSize": 15
       },
-      "minContrast": 4.66,
+      "minContrast": 5.57,
       "contrastChecked": 59,
       "contrastBelow": [],
       "sizeHistogram": {
@@ -1002,7 +1008,7 @@
         "fontSize": 40,
         "lineHeight": "48px",
         "lineHeightRatio": 1.2,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 48,
         "width": 976
@@ -1013,7 +1019,7 @@
         "fontSize": 18,
         "lineHeight": "27px",
         "lineHeightRatio": 1.5,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 27,
         "width": 335
@@ -1024,8 +1030,8 @@
         "fontSize": 16,
         "lineHeight": "25.6px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
-        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(0, 102, 204)",
         "height": 48,
         "width": 110
       },
@@ -1036,7 +1042,7 @@
         "fontSize": 18,
         "lineHeight": "28.8px",
         "lineHeightRatio": 1.6,
-        "color": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
         "bg": "rgba(0, 0, 0, 0)",
         "height": 74,
         "width": 924
@@ -1065,7 +1071,7 @@
       "clipped": [],
       "headerHeight": 130,
       "mainWidth": 1440,
-      "scrollHeight": 2305
+      "scrollHeight": 2409
     },
     {
       "key": "subject",
@@ -1076,7 +1082,7 @@
       "clipped": [],
       "headerHeight": 130,
       "mainWidth": 1440,
-      "scrollHeight": 3081
+      "scrollHeight": 3185
     },
     {
       "key": "subject-ip12",
@@ -1087,7 +1093,7 @@
       "clipped": [],
       "headerHeight": 130,
       "mainWidth": 1440,
-      "scrollHeight": 2959
+      "scrollHeight": 3063
     },
     {
       "key": "chapter",
@@ -1098,7 +1104,7 @@
       "clipped": [],
       "headerHeight": 130,
       "mainWidth": 1440,
-      "scrollHeight": 2459
+      "scrollHeight": 2416
     },
     {
       "key": "pyqs",

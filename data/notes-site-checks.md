@@ -1,6 +1,6 @@
 # Deployed site checks (non-download)
 
-Generated Tue, 22 Dec 2026 09:45:02 GMT against https://cs-commerce-students.vercel.app. Output of `scripts/notes/verify-live.mjs`; do not edit by hand.
+Generated Tue, 22 Dec 2026 12:56:39 GMT against https://cs-commerce-students.vercel.app. Output of `scripts/notes/verify-live.mjs`; do not edit by hand.
 
 Overall: **PASS**
 
@@ -19,8 +19,10 @@ Overall: **PASS**
 
 ## Chapter page (BRS, desktop)
 
-- /api/notes or .pdf requests on load: **0**; iframes: 0; HTML size: **95,678 bytes**; inline critical CSS present: true; external stylesheet links: 0
-- h1: "Bank Reconciliation Statement"; rows: 7 of 7; paragraphs: 1; tabs: 0; count row text: 0; missing-files note: 0; eyebrow in header: 0
+- /api/notes or .pdf requests on load: **0**; iframes: 0; HTML size: **98,742 bytes**; inline critical CSS present: true; external stylesheet links: 0
+- h1: "Bank Reconciliation Statement"; rows: 7 of 7; paragraphs: 0; tabs: 0; count row text: 0; missing-files note: 0; eyebrow in header: 0
+- Description: paragraph under title removed (in main: false; header paragraphs: 0); meta description equals chapter description: true
+- Breadcrumbs (desktop): Home / Class 11 / Accountancy / Bank Reconciliation Statement -> PASS
 - First row: 74 px tall; Download button 110 x 48 px, right edge 1123 vs row right edge 1143
 - Row shape: [{"name":"Bank Reconciliation Statement - Notes.pdf","nameHref":"/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1","nameTarget":"_blank","nameRel":"noopener noreferrer","downloadText":"Download","downloadHref":"/api/notes/c11-accountancy-bank-reconciliation-statement-notes","extraLabelCount":0},{"name":"Bank Reconciliation Statement - Quick Revision.pdf","nameHref":"/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision?inline=1","nameTarget":"_blank","nameRel":"noopener noreferrer","downloadText":"Download","downloadHref":"/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision","extraLabelCount":0}]
 
@@ -106,23 +108,23 @@ Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml
 
 ## Libraries: every chapter listed, chapter names only
 
-| Class | Subject | Chapters | Manifest | Names match | Only chapter links | Paragraphs | Index mention | Index href | Shortfall note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 | accountancy | 15 | 15 | true | true | 0 | false | false | false |
-| 11 | business-studies | 11 | 11 | true | true | 0 | false | false | false |
-| 11 | economics | 13 | 13 | true | true | 0 | false | false | false |
-| 11 | english-core | 16 | 16 | true | true | 0 | false | false | false |
-| 11 | entrepreneurship | 7 | 7 | true | true | 0 | false | false | false |
-| 11 | informatics-practices | 15 | 15 | true | true | 0 | false | false | false |
-| 11 | information-technology | 12 | 12 | true | true | 0 | false | false | false |
-| 12 | accountancy | 14 | 14 | true | true | 0 | false | false | false |
-| 12 | business-studies | 12 | 12 | true | true | 0 | false | false | false |
-| 12 | introductory-macroeconomics | 6 | 6 | true | true | 0 | false | false | false |
-| 12 | indian-economic-development | 9 | 9 | true | true | 0 | false | false | false |
-| 12 | english-core | 22 | 22 | true | true | 0 | false | false | false |
-| 12 | entrepreneurship | 6 | 6 | true | true | 0 | false | false | false |
-| 12 | informatics-practices | 14 | 14 | true | true | 0 | false | false | false |
-| 12 | information-technology | 8 | 8 | true | true | 0 | false | false | false |
+| Class | Subject | Chapters | Manifest | Names match | Only chapter links | Breadcrumb links | Paragraphs | Index mention | Index href | Shortfall note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | accountancy | 15 | 15 | true | true | 2 | 0 | false | false | false |
+| 11 | business-studies | 11 | 11 | true | true | 2 | 0 | false | false | false |
+| 11 | economics | 13 | 13 | true | true | 2 | 0 | false | false | false |
+| 11 | english-core | 16 | 16 | true | true | 2 | 0 | false | false | false |
+| 11 | entrepreneurship | 7 | 7 | true | true | 2 | 0 | false | false | false |
+| 11 | informatics-practices | 15 | 15 | true | true | 2 | 0 | false | false | false |
+| 11 | information-technology | 12 | 12 | true | true | 2 | 0 | false | false | false |
+| 12 | accountancy | 14 | 14 | true | true | 2 | 0 | false | false | false |
+| 12 | business-studies | 12 | 12 | true | true | 2 | 0 | false | false | false |
+| 12 | introductory-macroeconomics | 6 | 6 | true | true | 2 | 0 | false | false | false |
+| 12 | indian-economic-development | 9 | 9 | true | true | 2 | 0 | false | false | false |
+| 12 | english-core | 22 | 22 | true | true | 2 | 0 | false | false | false |
+| 12 | entrepreneurship | 6 | 6 | true | true | 2 | 0 | false | false | false |
+| 12 | informatics-practices | 14 | 14 | true | true | 2 | 0 | false | false | false |
+| 12 | information-technology | 8 | 8 | true | true | 2 | 0 | false | false | false |
 
 All libraries ok: **PASS**
 

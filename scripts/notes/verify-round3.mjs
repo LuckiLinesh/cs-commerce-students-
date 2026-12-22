@@ -408,18 +408,30 @@ let authState = null;
   } else {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
-    try {
-      await page.goto(SITE + "/login", { waitUntil: "domcontentloaded", timeout: 60_000 });
-      await page.locator("#email").fill(creds.email);
-      await page.locator("#pw").fill(creds.password);
-      await page.getByRole("button", { name: "Log in", exact: true }).click();
-      await page.waitForURL((u) => new URL(u).pathname === "/dashboard", { timeout: 30_000 });
-      await page.getByRole("heading", { name: "My subjects" }).waitFor({ state: "visible", timeout: 30_000 });
-      authState = await ctx.storageState();
-      out.dashboardAuth = { ok: true, reason: null };
-    } catch {
-      const alert = await page.locator('main p[role="alert"]').innerText().catch(() => "");
-      out.dashboardAuth = { ok: false, reason: `login failed${alert ? `: ${alert.trim()}` : ""}` };
+    let lastAlert = "";
+    let attempts = 0;
+    // networkidle lets React hydrate before the click; a click on the server HTML
+    // before hydration would only submit the form natively. Retry once or twice if
+    // the first attempt still raced a cold page.
+    for (attempts = 1; attempts <= 3 && !authState; attempts += 1) {
+      try {
+        await page.goto(SITE + "/login", { waitUntil: "networkidle", timeout: 60_000 });
+        await page.locator("#email").fill(creds.email);
+        await page.locator("#pw").fill(creds.password);
+        await page.getByRole("button", { name: "Log in", exact: true }).click();
+        await page.waitForURL((u) => new URL(u).pathname === "/dashboard", { timeout: 20_000 });
+        await page.getByRole("heading", { name: "My subjects" }).waitFor({ state: "visible", timeout: 30_000 });
+        authState = await ctx.storageState();
+        out.dashboardAuth = { ok: true, reason: null, attempts };
+        break;
+      } catch {
+        const alerts = await page.locator('[role="alert"]').allInnerTexts().catch(() => []);
+        lastAlert = alerts.map((t) => t.trim()).filter(Boolean).join(" ");
+        if (attempts < 3) await page.waitForTimeout(1200);
+      }
+    }
+    if (!authState) {
+      out.dashboardAuth = { ok: false, reason: `login failed after ${attempts - 1} attempts${lastAlert ? `: ${lastAlert}` : ""}`, attempts: attempts - 1 };
     }
     await ctx.close();
   }
@@ -999,7 +1011,7 @@ const md = [
     (o) =>
       `- ${o.viewport} ${o.name}: background ${o.bg}, ${o.contrastChecked} text elements, ${o.belowCount} below AA, lowest normal ${o.minNormalContrast}:1, ${o.lightPanelCount} light panels -> ${yes(o.ok)}`,
   ),
-  `- Dashboard login (student A, local test account): **${out.dashboardAuth?.ok ? "ok" : `failed (${out.dashboardAuth?.reason})`}**. Signed-in pages checked: ${
+  `- Dashboard login (test account A from .env.test.local): **${out.dashboardAuth?.ok ? "ok" : `failed (${out.dashboardAuth?.reason})`}**. Signed-in pages checked: ${
     authState ? DASHBOARD_PAGES.map((d) => d.path).join(", ") : "none"
   }.`,
   ...(authState
