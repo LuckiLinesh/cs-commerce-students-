@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CLASS_LEVELS, getSubject, manifest, subjectSections } from "@/lib/notes";
-import { chapterHref } from "@/lib/notes-format";
+import { chapterHref, classHref } from "@/lib/notes-format";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export function generateStaticParams() {
   const params: { cls: string; slug: string }[] = [];
@@ -45,10 +46,16 @@ export default async function SubjectPage({ params }: { params: Promise<{ cls: s
   const { subject } = found;
   const sections = subjectSections(subject);
   const hasBooks = Boolean(subject.sections && subject.sections.length > 0);
+  const crumbs = [
+    { label: "Home", href: "/" },
+    { label: `Class ${cls}`, href: classHref(cls) },
+    { label: subject.name },
+  ];
 
   if (!hasBooks) {
     return (
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+        <Breadcrumbs items={crumbs} />
         <h1 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] sm:text-[40px]">{subject.name}</h1>
         <ChapterRows cls={cls} subjectSlug={subject.slug} chapters={sections[0]?.chapters || []} />
       </div>
@@ -57,6 +64,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ cls: s
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+      <Breadcrumbs items={crumbs} />
       <h1 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] sm:text-[40px]">{subject.name}</h1>
       <div className="mt-6 space-y-8">
         {sections.map((section) => (

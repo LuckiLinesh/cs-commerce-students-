@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import manifestJson from "../../data/notes-manifest.json";
+import descriptionsJson from "../../data/notes-descriptions.json";
 import { expectNoHorizontalOverflow } from "./helpers";
 
 interface MFile {
@@ -116,15 +117,21 @@ test.describe("Chapter pages", () => {
     const html = await (await request.get(BRS_PATH)).text();
     expect(Buffer.byteLength(html), "chapter HTML size in bytes").toBeLessThan(300 * 1024);
 
-    // Title and optional short description from the chapter's own notes; no chips, tabs or count row.
+    // Title only: the description stays in metadata and is not printed under the title.
+    // No chips, tabs or count row.
     await expect(page.getByRole("heading", { level: 1, name: BRS.name })).toBeVisible();
     const headerText = norm(await page.locator("main header").innerText());
-    expect(headerText.split(" ").length).toBeGreaterThan(12);
+    expect(headerText).toBe(BRS.name);
+    const description = (descriptionsJson as Record<string, { text: string }>)[`11/accountancy/${BRS.slug}`].text;
+    expect(description.length).toBeGreaterThan(20);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
+    await expect(page.locator("main header p")).toHaveCount(0);
+    await expect(page.locator("main p")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText(description);
     await expect(page.locator("main header .eyebrow")).toHaveCount(0);
     await expect(page.getByRole("tab")).toHaveCount(0);
     await expect(page.getByText(/files in this chapter|\d+ files\b/i)).toHaveCount(0);
     await expect(page.getByText(/not complete yet|Still missing/i)).toHaveCount(0);
-    await expect(page.locator("main p")).toHaveCount(1);
 
     // Every file is one row: file name (opens in a new tab) + Download at the right end.
     const rows = page.locator("main li.list-row");
@@ -182,10 +189,12 @@ test.describe("Subject pages", () => {
     const microNames = await sections.nth(1).locator("a.chapter-row span.min-w-0").allTextContents();
     expect(microNames.map(norm)).toEqual(micro.chapters.map((c) => c.name));
 
-    // No index card or index link: every link in main is a chapter row (and no paragraph or count row).
+    // No index card or index link: every link in main is a chapter row or a breadcrumb link.
     await expect(page.locator("main p")).toHaveCount(0);
-    await expect(page.locator("main a")).toHaveCount(eco.chapterCount);
-    await expect(page.locator("main a:not(.chapter-row)")).toHaveCount(0);
+    await expect(page.locator("main a.chapter-row")).toHaveCount(eco.chapterCount);
+    const crumbLinks = page.locator("main a:not(.chapter-row)");
+    expect(await crumbLinks.count()).toBeGreaterThanOrEqual(1);
+    for (const link of await crumbLinks.all()) await expect(link).toHaveAttribute("data-crumb", "");
     await expect(page.locator("main")).not.toContainText(/so far|\d+ files\b|all chapters/i);
 
     // Row is a single tappable target at least 56px tall with an 18-20px label; focus ring is visible.
@@ -594,5 +603,182 @@ test.describe("Mobile layout (360 / 390 / 414)", () => {
     // File name is 18px on a phone.
     const nameSize = await nameLink.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(nameSize).toBeGreaterThanOrEqual(18);
+  });
+});
+
+test.describe("Round 3: dark theme, download button and breadcrumbs", () => {
+  const DARK_PAGES = [
+    "/",
+    "/classes/11",
+    "/classes/11/subjects/accountancy",
+    BRS_PATH,
+    "/classes/11/subjects/economics",
+    "/classes/12/papers",
+    "/classes/12/subjects/accountancy/papers",
+    "/search",
+    "/login",
+    "/signup",
+    "/forgot-password",
+    "/reset-password",
+    "/not-a-real-page",
+  ];
+
+  test("every page is dark with no light panels and a 4.5:1 body colour", async ({ page }) => {
+    for (const path of DARK_PAGES) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const info = await page.evaluate(() => {
+        const rgb = (s: string) => {
+          const m = /rgba?\(([^)]+)\)/.exec(s || "");
+          if (!m) return null;
+          const p = m[1].split(/[,\s/]+/).map(Number);
+          return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+        };
+        const lum = (c: { r: number; g: number; b: number }) => {
+          const f = (v: number) => {
+            const x = v / 255;
+            return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+          };
+          return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+        };
+        const root = getComputedStyle(document.documentElement);
+        const body = getComputedStyle(document.body);
+        const bodyBg = rgb(body.backgroundColor)!;
+        const bodyFg = rgb(body.color)!;
+        const lb = lum(bodyBg);
+        const lf = lum(bodyFg);
+        const contrast = (Math.max(lb, lf) + 0.05) / (Math.min(lb, lf) + 0.05);
+        const lightPanels: string[] = [];
+        for (const el of document.querySelectorAll("body *")) {
+          if (!(el instanceof HTMLElement)) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") continue;
+          const r = el.getBoundingClientRect();
+          if (r.width * r.height < 900) continue;
+          const c = rgb(cs.backgroundColor);
+          if (c && c.a > 0.5 && lum(c) > 0.5) {
+            lightPanels.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 50)} ${Math.round(r.width)}x${Math.round(r.height)} ${cs.backgroundColor}`);
+          }
+        }
+        // Resolve the tokens through a probe element: the minified CSS may shorten hex values
+        // (#0066cc -> #06c), so compare the real computed colours instead of the raw strings.
+        const probe = document.createElement("span");
+        document.body.appendChild(probe);
+        const resolve = (token: string) => {
+          probe.style.color = `var(${token})`;
+          return getComputedStyle(probe).color;
+        };
+        const bgRgb = resolve("--bg");
+        const accentRgb = resolve("--accent");
+        const surfaceRgb = resolve("--surface");
+        probe.remove();
+        return {
+          colorScheme: root.colorScheme,
+          bg: bgRgb,
+          accent: accentRgb,
+          surface: surfaceRgb,
+          bodyBg: `${bodyBg.r},${bodyBg.g},${bodyBg.b}`,
+          bodyContrast: Math.round(contrast * 100) / 100,
+          lightPanels,
+        };
+      });
+      expect(info.colorScheme, path).toContain("dark");
+      expect(info.bg, path).toBe("rgb(14, 14, 16)");
+      expect(info.accent, path).toBe("rgb(0, 102, 204)");
+      expect(info.surface, path).toBe("rgb(28, 28, 30)");
+      expect(info.bodyBg, path).toBe("14,14,16");
+      expect(info.bodyContrast, path).toBeGreaterThanOrEqual(4.5);
+      expect(info.lightPanels, `${path} has light panels`).toEqual([]);
+    }
+  });
+
+  test(".btn-download is accent blue with white text and darkens on hover", async ({ page, isMobile }) => {
+    await page.goto(BRS_PATH);
+    const button = page.locator("main a.btn-download").first();
+    await expect(button).toBeVisible();
+    await expect(button).toHaveCSS("background-color", "rgb(0, 102, 204)");
+    await expect(button).toHaveCSS("border-top-color", "rgb(0, 102, 204)");
+    await expect(button).toHaveCSS("border-left-color", "rgb(0, 102, 204)");
+    await expect(button).toHaveCSS("border-top-width", "1px");
+    await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
+    if (!isMobile) {
+      await button.hover();
+      await expect(button).toHaveCSS("background-color", "rgb(0, 85, 173)");
+      await expect(button).toHaveCSS("border-top-color", "rgb(0, 85, 173)");
+    }
+  });
+
+  test("breadcrumbs: full trail on desktop, links except current, 44px targets, parent-only on phones", async ({ page }) => {
+    const readCrumbs = () =>
+      page.evaluate(() => {
+        const nav = document.querySelector('nav[aria-label="Breadcrumb"]');
+        if (!nav) return null;
+        const lis = [...nav.querySelectorAll("li")].filter((li) => getComputedStyle(li).display !== "none");
+        return {
+          visible: lis.map((li) => {
+            const a = li.querySelector("a");
+            const cur = li.querySelector('[aria-current="page"]');
+            const target = (a || cur) as HTMLElement | null;
+            const r = (target || li).getBoundingClientRect();
+            return {
+              label: target ? (target.textContent || "").trim() : null,
+              href: a ? a.getAttribute("href") : null,
+              current: cur ? (cur.textContent || "").trim() : null,
+              height: Math.round(r.height),
+            };
+          }),
+          separators: [...nav.querySelectorAll("li > span[aria-hidden='true']")].filter((s) => getComputedStyle(s).display !== "none").length,
+        };
+      });
+
+    const cases = [
+      {
+        path: "/classes/11",
+        desktop: [
+          { label: "Home", href: "/", current: null },
+          { label: "Class 11", href: null, current: "Class 11" },
+        ],
+        phone: [{ label: "Home", href: "/", current: null }],
+      },
+      {
+        path: "/classes/11/subjects/accountancy",
+        desktop: [
+          { label: "Home", href: "/", current: null },
+          { label: "Class 11", href: "/classes/11", current: null },
+          { label: "Accountancy", href: null, current: "Accountancy" },
+        ],
+        phone: [{ label: "Class 11", href: "/classes/11", current: null }],
+      },
+      {
+        path: BRS_PATH,
+        desktop: [
+          { label: "Home", href: "/", current: null },
+          { label: "Class 11", href: "/classes/11", current: null },
+          { label: "Accountancy", href: "/classes/11/subjects/accountancy", current: null },
+          { label: BRS.name, href: null, current: BRS.name },
+        ],
+        phone: [{ label: "Accountancy", href: "/classes/11/subjects/accountancy", current: null }],
+      },
+    ];
+
+    for (const c of cases) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(c.path);
+      const desktop = await readCrumbs();
+      expect(desktop, `${c.path} has a breadcrumb nav`).not.toBeNull();
+      expect(desktop!.visible.map((v) => ({ label: v.label, href: v.href, current: v.current })), `${c.path} desktop`).toEqual(c.desktop);
+      expect(desktop!.separators, `${c.path} desktop separators`).toBe(c.desktop.length - 1);
+      for (const v of desktop!.visible) expect(v.height, `${c.path} desktop crumb height`).toBeGreaterThanOrEqual(44);
+      // The current page is never a link.
+      expect(await page.locator('main nav[aria-label="Breadcrumb"] a[aria-current]').count()).toBe(0);
+      expect(await page.locator('main nav[aria-label="Breadcrumb"] [aria-current="page"]').count()).toBe(1);
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(100);
+      const phone = await readCrumbs();
+      expect(phone!.visible.map((v) => ({ label: v.label, href: v.href, current: v.current })), `${c.path} phone`).toEqual(c.phone);
+      expect(phone!.separators, `${c.path} phone separators`).toBe(0);
+      for (const v of phone!.visible) expect(v.height, `${c.path} phone crumb height`).toBeGreaterThanOrEqual(44);
+      await expectNoHorizontalOverflow(page);
+    }
   });
 });

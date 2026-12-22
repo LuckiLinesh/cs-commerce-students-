@@ -5,7 +5,7 @@ const FOOT_LINK = "inline-flex min-h-10 items-center text-base text-[var(--muted
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-[var(--line)] bg-white">
+    <footer className="mt-16 border-t border-[var(--line)] bg-[var(--surface)]">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <Logo size={38} />

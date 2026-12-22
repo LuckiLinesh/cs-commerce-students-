@@ -18,28 +18,33 @@
   --text-2xl--line-height: 1.25;
 }
 
+/* Dark theme tokens. Same neutral family and accent as the light palette,
+   inverted: page background, raised surfaces, and text that keeps at least
+   4.5:1 against every surface (muted #a8a8ae is 8.15:1 on bg, 7.19:1 on
+   surface, 6.05:1 on fill). Accent #0066cc is used as a fill with white text
+   (5.57:1) and for borders/focus rings, not as text on dark surfaces. */
 :root {
-  color-scheme: light;
-  --bg: #f5f5f7;
-  --surface: #ffffff;
-  --surface-2: #ffffff;
-  --surface-3: #f5f5f7;
-  --fill: #f5f5f7;
-  --fill-strong: #ebebef;
-  --fg: #1d1d1f;
-  --fg-2: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #e5e5ea;
-  --line-strong: #d2d2d7;
-  --card-line: #e5e5ea;
+  color-scheme: dark;
+  --bg: #0e0e10;
+  --surface: #1c1c1e;
+  --surface-2: #242426;
+  --surface-3: #242426;
+  --fill: #2c2c2f;
+  --fill-strong: #3a3a3d;
+  --fg: #f5f5f7;
+  --fg-2: #f5f5f7;
+  --muted: #a8a8ae;
+  --line: #2e2e32;
+  --line-strong: #5a5a63;
+  --card-line: #2e2e32;
   --accent: #0066cc;
   --accent-hover: #0055ad;
   --accent-fg: #ffffff;
-  --accent-soft: #eef5fc;
+  --accent-soft: #12243a;
   --accent-line: #0066cc;
-  --danger: #1d1d1f;
-  --warn: #6e6e73;
-  --success: #1d1d1f;
+  --danger: #f5f5f7;
+  --warn: #a8a8ae;
+  --success: #f5f5f7;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --body-size: 18px;
   --type-body: 18px;
@@ -68,6 +73,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 body {
   background: var(--bg);
@@ -88,7 +94,7 @@ p { line-height: 1.6; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 a, button, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
 
-/* One flat card style everywhere: white, 1px #E5E5EA border, 16px radius, no shadow. */
+/* One flat card style everywhere: raised surface, 1px card-line border, 16px radius, no shadow. */
 .card,
 .glass,
 .glass-soft,
@@ -123,13 +129,13 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .btn-ghost:hover { background: var(--fill); border-color: var(--line-strong); }
 .btn-download {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  min-height: 48px; min-width: 48px; background: var(--surface); color: var(--fg);
-  border: 1px solid var(--line-strong);
+  min-height: 48px; min-width: 48px; background: var(--accent); color: var(--accent-fg);
+  border: 1px solid var(--accent);
   font-weight: 600; font-size: 16px; border-radius: 12px; padding: 0.5rem 1.05rem;
   white-space: nowrap;
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
 }
-.btn-download:hover { background: var(--fill); border-color: var(--fg); }
+.btn-download:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-quiet {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   min-height: 44px; border-radius: 10px; padding: 0 0.9rem; font-weight: 500; font-size: 16px;
@@ -144,7 +150,7 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
 }
 .chip:hover { border-color: var(--fg); }
-.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: #ffffff; }
+.chip[aria-pressed="true"] { background: var(--fill-strong); border-color: var(--fg); color: var(--fg); }
 .chip .chip-count { font-variant-numeric: tabular-nums; opacity: 0.85; }
 .input {
   width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-strong);

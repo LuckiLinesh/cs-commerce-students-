@@ -22,7 +22,7 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white">
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--surface)]">
       <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="shrink-0">
           <Logo size={34} />
@@ -63,7 +63,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" className="border-t border-[var(--line)] bg-white px-4 py-2 md:hidden" aria-label="Mobile">
+        <nav id="mobile-menu" className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2 md:hidden" aria-label="Mobile">
           {LINKS.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={MOBILE_LINK}>
               {link.label}

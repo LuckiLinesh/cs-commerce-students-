@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CLASS_LEVELS, chapterDescription, getChapter, manifest } from "@/lib/notes";
-import { downloadHref, downloadLabel, previewHref, visibleTypeLabel } from "@/lib/notes-format";
+import { classHref, downloadHref, downloadLabel, previewHref, subjectHref, visibleTypeLabel } from "@/lib/notes-format";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export function generateStaticParams() {
   const params: { cls: string; slug: string; chapter: string }[] = [];
@@ -31,13 +32,19 @@ export default async function ChapterPage({ params }: { params: Promise<{ cls: s
   const found = getChapter(cls, slug, chapterSlug);
   if (!found) notFound();
   const { chapter } = found;
-  const description = chapterDescription(cls, slug, chapter.slug);
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: `Class ${cls}`, href: classHref(cls) },
+          { label: found.subject.name, href: subjectHref(cls, slug) },
+          { label: chapter.name },
+        ]}
+      />
       <header>
         <h1 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] sm:text-[40px]">{chapter.name}</h1>
-        {description ? <p className="mt-4 max-w-[65ch] text-[18px] leading-[1.6] text-[var(--muted)]">{description}</p> : null}
         {chapter.missing.length > 0 ? (
           <p className="mt-4 max-w-[65ch] text-[16px] leading-[1.6] text-[var(--muted)]">
             This chapter is not complete yet. Still missing: {chapter.missing.join(", ")}.

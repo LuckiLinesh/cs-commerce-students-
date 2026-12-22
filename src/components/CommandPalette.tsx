@@ -92,7 +92,7 @@ export default function CommandPalette() {
       aria-label="Search"
       onClick={() => setOpen(false)}
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--line)] bg-white" onClick={(event) => event.stopPropagation()}>
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]" onClick={(event) => event.stopPropagation()}>
         <div className="flex min-h-14 items-center gap-2 border-b border-[var(--line)] px-4 py-2">
           <input
             autoFocus

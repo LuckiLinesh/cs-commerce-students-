@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CLASS_LEVELS, getClass, isClassLevel } from "@/lib/notes";
 import { subjectHref } from "@/lib/notes-format";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export function generateStaticParams() {
   return CLASS_LEVELS.map((cls) => ({ cls }));
@@ -26,6 +27,7 @@ export default async function ClassPage({ params }: { params: Promise<{ cls: str
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: `Class ${cls}` }]} />
       <h1 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] sm:text-[40px]">Class {cls}</h1>
       <ul className="mt-6 grid gap-3">
         {summary.subjects.map((subject) => (

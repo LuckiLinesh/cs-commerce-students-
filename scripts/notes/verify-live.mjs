@@ -18,6 +18,7 @@ import { DATA_DIR, MANIFEST_PATH, ECON12_MAPPING } from "./lib.mjs";
 
 const SITE = (process.env.NOTES_SITE_URL || "https://cs-commerce-students.vercel.app").replace(/\/+$/, "");
 const manifest = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
+const descriptions = JSON.parse(await readFile(`${DATA_DIR}/notes-descriptions.json`, "utf8"));
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const norm = (s) => s.replace(/\s+/g, " ").trim();
 
@@ -174,6 +175,16 @@ await dPage.waitForTimeout(1000);
   }
   const firstRowBox = await rows.first().boundingBox();
   const firstBtnBox = await rows.first().getByRole("link", { name: /^Download / }).boundingBox();
+  const brsDescription = descriptions[`11/accountancy/${brs.slug}`]?.text || "";
+  const mainText = norm(await dPage.locator("main").innerText());
+  const breadcrumbLabels = await dPage.locator('nav[aria-label="Breadcrumb"] li').evaluateAll((lis) =>
+    lis
+      .filter((li) => getComputedStyle(li).display !== "none")
+      .map((li) => {
+        const target = li.querySelector("a") || li.querySelector('[aria-current="page"]');
+        return target ? (target.textContent || "").trim() : "";
+      }),
+  );
   result.chapterPage = {
     path: BRS_PATH,
     pdfRequestsAtLoad: pdfAtLoad,
@@ -186,6 +197,11 @@ await dPage.waitForTimeout(1000);
     missingNote: await dPage.getByText(/not complete yet|Still missing/i).count(),
     h1: norm(await dPage.locator("h1").first().innerText()),
     paragraphs: await dPage.locator("main p").count(),
+    headerParagraphs: await dPage.locator("main header p").count(),
+    descriptionExpected: brsDescription,
+    descriptionInMain: brsDescription.length > 0 && mainText.includes(norm(brsDescription)),
+    metaDescription: await dPage.locator('meta[name="description"]').getAttribute("content"),
+    breadcrumbLabels,
     eyebrowInHeader: await dPage.locator("main header .eyebrow").count(),
     rowShape,
     firstRowHeight: firstRowBox?.height ?? 0,
@@ -412,12 +428,15 @@ for (const cls of ["11", "12"]) {
     const names = (await rows.locator("span.min-w-0").allInnerTexts()).map(norm);
     const rowIds = await rows.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
     const mainHtml = await dPage.locator("main").innerHTML();
+    const crumbLinks = await dPage.locator('main nav[aria-label="Breadcrumb"] a').count();
+    const nonCrumbLinks = await dPage.locator('main a:not(nav[aria-label="Breadcrumb"] a)').count();
     result.libraries.push({
       cls, slug: s.slug, path,
       chapters: count,
       manifestChapters: s.chapters.length,
       namesMatch: JSON.stringify(names) === JSON.stringify(s.chapters.map((c) => c.name)),
-      linksAreChapterRowsOnly: (await dPage.locator("main a").count()) === count,
+      linksAreChapterRowsOnly: nonCrumbLinks === count,
+      breadcrumbLinks: crumbLinks,
       paragraphs: await dPage.locator("main p").count(),
       hasIndexMention: /00\s*index|index\.pdf|papers index|open the index|index card/i.test(norm(await dPage.locator("main").innerText())),
       hasIndexHref: /00%20Index|index\.pdf/i.test(mainHtml),
@@ -679,7 +698,7 @@ const axeBad = result.axe.filter((r) => r.violations.length > 0);
 const maxOverflow = Math.max(...result.overflow.map((o) => o.overflowPx));
 const menuOk = result.menu.opened && result.menu.closed && result.menu.row.height >= 56 && result.menu.row.nameFont >= 18 && result.menu.download.height >= 48 && result.menu.download.sameRow && result.menu.download.rightEdge > result.menu.download.rowRightEdge - 24;
 const cp = result.chapterPage;
-const chapterOk = cp.pdfRequestsAtLoad.length === 0 && cp.iframeCount === 0 && cp.rows === cp.expectedRows && cp.tabs === 0 && cp.countRowText === 0 && cp.missingNote === 0 && cp.htmlBytes < 300 * 1024 && cp.firstRowHeight >= 56 && cp.firstBtn.height >= 48;
+const chapterOk = cp.pdfRequestsAtLoad.length === 0 && cp.iframeCount === 0 && cp.rows === cp.expectedRows && cp.tabs === 0 && cp.countRowText === 0 && cp.missingNote === 0 && cp.htmlBytes < 300 * 1024 && cp.firstRowHeight >= 56 && cp.firstBtn.height >= 48 && cp.paragraphs === 0 && cp.headerParagraphs === 0 && !cp.descriptionInMain && cp.metaDescription === cp.descriptionExpected && cp.breadcrumbLabels.join(" / ") === "Home / Class 11 / Accountancy / Bank Reconciliation Statement";
 const econOk = result.redirects.economics.every((r) => r.status === 301 && r.location === "/classes/12");
 const chRedirOk = result.redirects.chapters.length === 15 && result.redirects.chapters.every((r) => r.status === 301 && r.location === r.expected);
 const legacyOk = result.redirects.legacy.every((r) => r.status === 307 && r.location === r.expected);
@@ -698,7 +717,7 @@ const paperOk = ps.yearHeadings.join(",") === ps.expectedYears.join(",") && !ps.
 const scanOk = result.copy.scan.length === 0;
 const eyebrowOk = result.copy.eyebrow.every((e) => e.count <= 1);
 const primaryOk = result.copy.primaryButtons.every((b) => b.count <= 1);
-const libsOk = result.libraries.every((l) => l.chapters === l.manifestChapters && l.linksAreChapterRowsOnly && l.paragraphs === 0 && !l.hasIndexMention && !l.hasIndexHref && !l.hasShortfallNote);
+const libsOk = result.libraries.every((l) => l.chapters === l.manifestChapters && l.linksAreChapterRowsOnly && l.breadcrumbLinks >= 1 && l.paragraphs === 0 && !l.hasIndexMention && !l.hasIndexHref && !l.hasShortfallNote);
 const searches = result.search;
 const searchOk = searches.idle.class11Chip && searches.idle.class12Chip && searches.brs.noResultsHeading && searches.brs.emptyCopy && searches.brs.brsChapterLinks === 0 && searches.bank.class11 && searches.bank.class12 && searches.bank.mcqs && searches.bank.chapterChip && searches.bank.headlineCount && searches.bank.downloadNotes && searches.filtered.mcqDownloadVisible && searches.filtered.notesDownloadGone && searches.filtered.chapterChipAfterFilter && searches.cleared.queryKept === "bank reconciliation" && searches.qr.quickRevisionDownload && searches.mb.heading && searches.empty.heading && searches.empty.copy;
 const paletteOk = result.palette.opened && result.palette.foundChapter && result.palette.foundSubject;
@@ -744,6 +763,8 @@ const md = [
   "",
   `- /api/notes or .pdf requests on load: **${cp.pdfRequestsAtLoad.length}**; iframes: ${cp.iframeCount}; HTML size: **${cp.htmlBytes.toLocaleString("en-US")} bytes**; inline critical CSS present: ${cp.htmlHasInlineStyle}; external stylesheet links: ${cp.htmlCssLinks}`,
   `- h1: "${cp.h1}"; rows: ${cp.rows} of ${cp.expectedRows}; paragraphs: ${cp.paragraphs}; tabs: ${cp.tabs}; count row text: ${cp.countRowText}; missing-files note: ${cp.missingNote}; eyebrow in header: ${cp.eyebrowInHeader}`,
+  `- Description: paragraph under title removed (in main: ${cp.descriptionInMain}; header paragraphs: ${cp.headerParagraphs}); meta description equals chapter description: ${cp.metaDescription === cp.descriptionExpected}`,
+  `- Breadcrumbs (desktop): ${cp.breadcrumbLabels.join(" / ")} -> ${yes(cp.breadcrumbLabels.join(" / ") === "Home / Class 11 / Accountancy / Bank Reconciliation Statement")}`,
   `- First row: ${Math.round(cp.firstRowHeight)} px tall; Download button ${Math.round(cp.firstBtn.width)} x ${Math.round(cp.firstBtn.height)} px, right edge ${Math.round(cp.firstBtn.rightEdge)} vs row right edge ${Math.round(cp.firstBtn.rowRightEdge)}`,
   `- Row shape: ${JSON.stringify(cp.rowShape)}`,
   "",
@@ -786,9 +807,9 @@ const md = [
   "",
   "## Libraries: every chapter listed, chapter names only",
   "",
-  "| Class | Subject | Chapters | Manifest | Names match | Only chapter links | Paragraphs | Index mention | Index href | Shortfall note |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-  ...result.libraries.map((l) => `| ${l.cls} | ${l.slug} | ${l.chapters} | ${l.manifestChapters} | ${l.namesMatch} | ${l.linksAreChapterRowsOnly} | ${l.paragraphs} | ${l.hasIndexMention} | ${l.hasIndexHref} | ${l.hasShortfallNote} |`),
+  "| Class | Subject | Chapters | Manifest | Names match | Only chapter links | Breadcrumb links | Paragraphs | Index mention | Index href | Shortfall note |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+  ...result.libraries.map((l) => `| ${l.cls} | ${l.slug} | ${l.chapters} | ${l.manifestChapters} | ${l.namesMatch} | ${l.linksAreChapterRowsOnly} | ${l.breadcrumbLinks} | ${l.paragraphs} | ${l.hasIndexMention} | ${l.hasIndexHref} | ${l.hasShortfallNote} |`),
   "",
   `All libraries ok: **${yes(libsOk)}**`,
   "",
