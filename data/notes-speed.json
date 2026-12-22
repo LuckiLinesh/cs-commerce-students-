@@ -1,0 +1,170 @@
+{
+  "generatedAt": "Tue, 22 Dec 2026 09:03:22 GMT",
+  "before": "https://cs-commerce-students-9guypyt47-lucki-linesh.vercel.app",
+  "after": "https://cs-commerce-students.vercel.app",
+  "profile": "Slow 3G 400 kbps / 2000 ms RTT + 4x CPU throttle, Pixel 7 viewport",
+  "routes": [
+    {
+      "key": "home",
+      "label": "Home",
+      "path": "/",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 65241,
+        "dclMs": 21478,
+        "loadMs": 65138,
+        "requests": 84,
+        "transferBytes": 1464389,
+        "htmlBytes": 38933,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 12736,
+        "dclMs": 11002,
+        "loadMs": 12627,
+        "requests": 9,
+        "transferBytes": 122619,
+        "htmlBytes": 4876,
+        "h1": "Notes for Class 11 and 12 commerce"
+      }
+    },
+    {
+      "key": "class",
+      "label": "Class page",
+      "path": "/classes/11",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 64129,
+        "dclMs": 27144,
+        "loadMs": 64025,
+        "requests": 84,
+        "transferBytes": 1464389,
+        "htmlBytes": 38795,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 7533,
+        "dclMs": 5751,
+        "loadMs": 7430,
+        "requests": 9,
+        "transferBytes": 122619,
+        "htmlBytes": 4881,
+        "h1": "Class 11"
+      }
+    },
+    {
+      "key": "subject",
+      "label": "Subject page",
+      "path": "/classes/11/subjects/accountancy",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 74491,
+        "dclMs": 23424,
+        "loadMs": 74382,
+        "requests": 84,
+        "transferBytes": 1464389,
+        "htmlBytes": 38880,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 9215,
+        "dclMs": 7463,
+        "loadMs": 9118,
+        "requests": 9,
+        "transferBytes": 122619,
+        "htmlBytes": 5333,
+        "h1": "Accountancy"
+      }
+    },
+    {
+      "key": "chapter",
+      "label": "Chapter page",
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 57028,
+        "dclMs": 21062,
+        "loadMs": 56935,
+        "requests": 84,
+        "transferBytes": 1464403,
+        "htmlBytes": 38271,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 9621,
+        "dclMs": 7666,
+        "loadMs": 9513,
+        "requests": 9,
+        "transferBytes": 122619,
+        "htmlBytes": 5342,
+        "h1": "Bank Reconciliation Statement"
+      }
+    },
+    {
+      "key": "pyqs",
+      "label": "PYQs",
+      "path": "/classes/12/papers",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 50464,
+        "dclMs": 24933,
+        "loadMs": 50352,
+        "requests": 84,
+        "transferBytes": 1464389,
+        "htmlBytes": 38772,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 9285,
+        "dclMs": 6959,
+        "loadMs": 9177,
+        "requests": 9,
+        "transferBytes": 122619,
+        "htmlBytes": 4850,
+        "h1": "PYQs"
+      }
+    },
+    {
+      "key": "search",
+      "label": "Search",
+      "path": "/search",
+      "before": {
+        "status": 200,
+        "error": null,
+        "headingMs": 54209,
+        "dclMs": 28715,
+        "loadMs": 54117,
+        "requests": 84,
+        "transferBytes": 1464389,
+        "htmlBytes": 38309,
+        "h1": "Log in to Vercel"
+      },
+      "after": {
+        "status": 200,
+        "error": null,
+        "headingMs": 8051,
+        "dclMs": 6469,
+        "loadMs": 7928,
+        "requests": 10,
+        "transferBytes": 126329,
+        "htmlBytes": 4533,
+        "h1": "Search"
+      }
+    }
+  ]
+}

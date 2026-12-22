@@ -33,6 +33,11 @@ function economicsRedirects() {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Inline the small critical stylesheet into each page so the first screen
+    // does not wait for a second round trip on slow 3G.
+    inlineCss: true,
+  },
   async headers() {
     return [
       {
