@@ -1,0 +1,1127 @@
+{
+  "site": "https://cs-commerce-students.vercel.app",
+  "generatedAt": "Tue, 22 Dec 2026 09:19:12 GMT",
+  "results": [
+    {
+      "viewport": "phone-360",
+      "key": "home",
+      "label": "Home",
+      "path": "/",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 24,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 15,
+        "22": 3,
+        "26": 2,
+        "36": 1
+      },
+      "paragraph": {
+        "text": "Accountancy, Business Studies, Economics, English Core, Information Te",
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "width": 328,
+        "approxCharsPerLine": 40
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Notes for Class 11 and 12 commerce",
+        "fontSize": 36,
+        "lineHeight": "43.2px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 86,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Class 11Open→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 88,
+        "width": 328
+      }
+    },
+    {
+      "viewport": "phone-360",
+      "key": "class",
+      "label": "Class page",
+      "path": "/classes/11",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 29,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 8,
+        "19": 7,
+        "20": 7,
+        "22": 3,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 360,
+        "approxCharsPerLine": 53
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Class 11",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Accountancy→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 64,
+        "width": 328
+      }
+    },
+    {
+      "viewport": "phone-360",
+      "key": "subject",
+      "label": "Subject page",
+      "path": "/classes/11/subjects/accountancy",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 30,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 8,
+        "19": 15,
+        "22": 3,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 360,
+        "approxCharsPerLine": 53
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Accountancy",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": {
+        "sel": "main a.chapter-row",
+        "text": "Introduction to Accounting",
+        "fontSize": 19,
+        "lineHeight": "28.5px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 60,
+        "width": 326
+      },
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "phone-360",
+      "key": "subject-ip12",
+      "label": "Subject page (IP Class 12)",
+      "path": "/classes/12/subjects/informatics-practices",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 29,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 8,
+        "19": 14,
+        "22": 3,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 360,
+        "approxCharsPerLine": 53
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Informatics Practices",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": {
+        "sel": "main a.chapter-row",
+        "text": "Python Libraries and Series",
+        "fontSize": 19,
+        "lineHeight": "28.5px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 60,
+        "width": 326
+      },
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "phone-360",
+      "key": "chapter",
+      "label": "Chapter page",
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 30,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "16": 7,
+        "18": 16,
+        "22": 3,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "Two records of the same money: A trader keeps a bank column in his cas",
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "width": 328,
+        "approxCharsPerLine": 40
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Bank Reconciliation Statement",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 77,
+        "width": 328
+      },
+      "fileName": {
+        "sel": "main a.file-name",
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "fontSize": 18,
+        "lineHeight": "27px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 81,
+        "width": 171
+      },
+      "downloadBtn": {
+        "sel": "main a.btn-download",
+        "text": "Download",
+        "fontSize": 16,
+        "lineHeight": "25.6px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 48,
+        "width": 110
+      },
+      "chapterRow": null,
+      "fileRow": {
+        "sel": "main li.list-row > div.file-row",
+        "text": "Bank Reconciliation Statement - Notes.pdfDownload",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 106,
+        "width": 326
+      },
+      "card": null
+    },
+    {
+      "viewport": "phone-360",
+      "key": "pyqs",
+      "label": "PYQs",
+      "path": "/classes/12/papers",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 25,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 8,
+        "19": 5,
+        "20": 5,
+        "22": 3,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 360,
+        "approxCharsPerLine": 53
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "PYQs",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Accountancy→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 64,
+        "width": 328
+      }
+    },
+    {
+      "viewport": "phone-360",
+      "key": "search",
+      "label": "Search",
+      "path": "/search",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 53,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 6,
+        "16": 26,
+        "18": 16,
+        "22": 4,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "Counts show matching chapters in each subject.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 294,
+        "approxCharsPerLine": 43
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Search",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "home",
+      "label": "Home",
+      "path": "/",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 28,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 19,
+        "20": 1,
+        "22": 2,
+        "26": 2,
+        "52": 1
+      },
+      "paragraph": {
+        "text": "Accountancy, Business Studies, Economics, English Core, Information Te",
+        "fontSize": 20,
+        "lineHeightRatio": 1.6,
+        "width": 701,
+        "approxCharsPerLine": 78
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Notes for Class 11 and 12 commerce",
+        "fontSize": 52,
+        "lineHeight": "62.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 62,
+        "width": 976
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Class 11Open→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 88,
+        "width": 476
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "class",
+      "label": "Class page",
+      "path": "/classes/11",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 33,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 13,
+        "19": 7,
+        "20": 7,
+        "22": 2,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 1440,
+        "approxCharsPerLine": 213
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Class 11",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 848
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Accountancy→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 64,
+        "width": 848
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "subject",
+      "label": "Subject page",
+      "path": "/classes/11/subjects/accountancy",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 34,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 13,
+        "19": 15,
+        "22": 2,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 1440,
+        "approxCharsPerLine": 213
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Accountancy",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 848
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": {
+        "sel": "main a.chapter-row",
+        "text": "Introduction to Accounting",
+        "fontSize": 19,
+        "lineHeight": "28.5px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 60,
+        "width": 846
+      },
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "subject-ip12",
+      "label": "Subject page (IP Class 12)",
+      "path": "/classes/12/subjects/informatics-practices",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 33,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 13,
+        "19": 14,
+        "22": 2,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 1440,
+        "approxCharsPerLine": 213
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Informatics Practices",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 848
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": {
+        "sel": "main a.chapter-row",
+        "text": "Python Libraries and Series",
+        "fontSize": 19,
+        "lineHeight": "28.5px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 60,
+        "width": 846
+      },
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "chapter",
+      "label": "Chapter page",
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 34,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "16": 7,
+        "18": 21,
+        "22": 2,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "Two records of the same money: A trader keeps a bank column in his cas",
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "width": 631,
+        "approxCharsPerLine": 78
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Bank Reconciliation Statement",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 848
+      },
+      "fileName": {
+        "sel": "main a.file-name",
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "fontSize": 18,
+        "lineHeight": "27px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 27,
+        "width": 335
+      },
+      "downloadBtn": {
+        "sel": "main a.btn-download",
+        "text": "Download",
+        "fontSize": 16,
+        "lineHeight": "25.6px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 48,
+        "width": 110
+      },
+      "chapterRow": null,
+      "fileRow": {
+        "sel": "main li.list-row > div.file-row",
+        "text": "Bank Reconciliation Statement - Notes.pdfDownload",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 74,
+        "width": 846
+      },
+      "card": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "pyqs",
+      "label": "PYQs",
+      "path": "/classes/12/papers",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 29,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 3,
+        "18": 13,
+        "19": 5,
+        "20": 5,
+        "22": 2,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "© 2026 CS, Commerce Students. Not affiliated with CBSE.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 1440,
+        "approxCharsPerLine": 213
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "PYQs",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 848
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": {
+        "sel": "main a.card",
+        "text": "Accountancy→",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 64,
+        "width": 848
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "search",
+      "label": "Search",
+      "path": "/search",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 5.07,
+      "contrastChecked": 57,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 6,
+        "16": 26,
+        "18": 21,
+        "22": 3,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "Counts show matching chapters in each subject.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 926,
+        "approxCharsPerLine": 137
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Search",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 976
+      },
+      "fileName": null,
+      "downloadBtn": null,
+      "chapterRow": null,
+      "fileRow": null,
+      "card": null
+    },
+    {
+      "viewport": "phone-360",
+      "key": "search-results",
+      "label": "Search results",
+      "path": "/search?q=bank reconciliation",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 55,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 8,
+        "16": 21,
+        "18": 21,
+        "22": 4,
+        "32": 1
+      },
+      "paragraph": {
+        "text": "Counts show matching chapters in each subject.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 294,
+        "approxCharsPerLine": 43
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Search",
+        "fontSize": 32,
+        "lineHeight": "38.4px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 38,
+        "width": 328
+      },
+      "fileName": {
+        "sel": "main a.file-name",
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "fontSize": 18,
+        "lineHeight": "27px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 108,
+        "width": 129
+      },
+      "downloadBtn": {
+        "sel": "main a.btn-download",
+        "text": "Download",
+        "fontSize": 16,
+        "lineHeight": "25.6px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 48,
+        "width": 110
+      },
+      "chapterRow": null,
+      "fileRow": {
+        "sel": "main li.list-row > div.file-row",
+        "text": "Bank Reconciliation Statement - Notes.pdfDownload",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 133,
+        "width": 284
+      },
+      "card": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "key": "search-results",
+      "label": "Search results",
+      "path": "/search?q=bank reconciliation",
+      "body": {
+        "fontSize": 18,
+        "lineHeightRatio": 1.6,
+        "lineHeight": "28.8px"
+      },
+      "minFont": 15,
+      "minFontInfo": {
+        "text": "Commerce Students",
+        "tag": "span",
+        "cls": "mt-1 block text-[15px] font-medium leading-none text-[var(--",
+        "fontSize": 15
+      },
+      "minContrast": 4.66,
+      "contrastChecked": 59,
+      "contrastBelow": [],
+      "sizeHistogram": {
+        "15": 8,
+        "16": 21,
+        "18": 26,
+        "22": 3,
+        "40": 1
+      },
+      "paragraph": {
+        "text": "Counts show matching chapters in each subject.",
+        "fontSize": 15,
+        "lineHeightRatio": 1.6,
+        "width": 926,
+        "approxCharsPerLine": 137
+      },
+      "chapterH1": {
+        "sel": "main h1",
+        "text": "Search",
+        "fontSize": 40,
+        "lineHeight": "48px",
+        "lineHeightRatio": 1.2,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 48,
+        "width": 976
+      },
+      "fileName": {
+        "sel": "main a.file-name",
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "fontSize": 18,
+        "lineHeight": "27px",
+        "lineHeightRatio": 1.5,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 27,
+        "width": 335
+      },
+      "downloadBtn": {
+        "sel": "main a.btn-download",
+        "text": "Download",
+        "fontSize": 16,
+        "lineHeight": "25.6px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgb(255, 255, 255)",
+        "height": 48,
+        "width": 110
+      },
+      "chapterRow": null,
+      "fileRow": {
+        "sel": "main li.list-row > div.file-row",
+        "text": "Bank Reconciliation Statement - Notes.pdfDownload",
+        "fontSize": 18,
+        "lineHeight": "28.8px",
+        "lineHeightRatio": 1.6,
+        "color": "rgb(29, 29, 31)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 74,
+        "width": 924
+      },
+      "card": null
+    }
+  ],
+  "zoomResults": [
+    {
+      "key": "home",
+      "label": "Home",
+      "path": "/",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 2163
+    },
+    {
+      "key": "class",
+      "label": "Class page",
+      "path": "/classes/11",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 2305
+    },
+    {
+      "key": "subject",
+      "label": "Subject page",
+      "path": "/classes/11/subjects/accountancy",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 3081
+    },
+    {
+      "key": "subject-ip12",
+      "label": "Subject page (IP Class 12)",
+      "path": "/classes/12/subjects/informatics-practices",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 2959
+    },
+    {
+      "key": "chapter",
+      "label": "Chapter page",
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 2459
+    },
+    {
+      "key": "pyqs",
+      "label": "PYQs",
+      "path": "/classes/12/papers",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 2001
+    },
+    {
+      "key": "search",
+      "label": "Search",
+      "path": "/search",
+      "viewport": 1440,
+      "overflowPx": 0,
+      "clipped": [],
+      "headerHeight": 130,
+      "mainWidth": 1440,
+      "scrollHeight": 3688
+    }
+  ],
+  "allOk": true
+}

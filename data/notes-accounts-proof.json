@@ -1,0 +1,700 @@
+{
+  "site": "https://cs-commerce-students.vercel.app",
+  "generatedAt": "Tue, 22 Dec 2026 09:25:09 GMT",
+  "signup": {
+    "email": "cs.proof.main.1797931509246@example.com",
+    "firstScreenHeading": "Your recovery code",
+    "recoveryCodePatternOk": true,
+    "recoveryCodeShown": "XXXX-XXXX-XXXX (pattern matched)",
+    "emailConfirmationScreen": 0,
+    "sessionCookieSet": true,
+    "sessionCookie": {
+      "sameSite": "Lax",
+      "secure": true,
+      "httpOnly": false,
+      "valuePrefixBase64": true
+    },
+    "emailConfirmedAt": "2026-12-22T09:25:22.790632Z",
+    "confirmedImmediately": true,
+    "dashboard": {
+      "h1": "Class 11",
+      "mySubjects": true,
+      "localStorageAuthKeys": []
+    },
+    "pages": [
+      {
+        "path": "/dashboard",
+        "status": 200,
+        "heading": "Class 11",
+        "ok": true,
+        "axe": {
+          "critical": 0,
+          "serious": 0
+        },
+        "url": "/dashboard"
+      },
+      {
+        "path": "/dashboard/planner",
+        "status": 200,
+        "heading": "Study planner",
+        "ok": true,
+        "axe": {
+          "critical": 0,
+          "serious": 0
+        },
+        "url": "/dashboard/planner"
+      },
+      {
+        "path": "/dashboard/bookmarks",
+        "status": 200,
+        "heading": "Bookmarks",
+        "ok": true,
+        "axe": {
+          "critical": 0,
+          "serious": 0
+        },
+        "url": "/dashboard/bookmarks"
+      },
+      {
+        "path": "/dashboard/notes",
+        "status": 200,
+        "heading": "My notes",
+        "ok": true,
+        "axe": {
+          "critical": 0,
+          "serious": 0
+        },
+        "url": "/dashboard/notes"
+      },
+      {
+        "path": "/dashboard/settings",
+        "status": 200,
+        "heading": "Settings and profile",
+        "ok": true,
+        "axe": {
+          "critical": 0,
+          "serious": 0
+        },
+        "url": "/dashboard/settings"
+      }
+    ]
+  },
+  "passwordStorage": {
+    "liveColumns": {
+      "profiles": [
+        "id",
+        "full_name",
+        "role",
+        "class_level",
+        "academic_session",
+        "goal",
+        "subject_slugs",
+        "created_at",
+        "subject_slugs_11",
+        "subject_slugs_12",
+        "compact_cards"
+      ],
+      "recovery_codes": [
+        "user_id",
+        "email",
+        "code_hash",
+        "created_at",
+        "updated_at"
+      ],
+      "auth_rate_limits": [
+        "action",
+        "key",
+        "window_start",
+        "count"
+      ]
+    },
+    "profileRowKeys": [
+      "id",
+      "full_name",
+      "role",
+      "class_level",
+      "academic_session",
+      "goal",
+      "subject_slugs",
+      "created_at",
+      "subject_slugs_11",
+      "subject_slugs_12",
+      "compact_cards"
+    ],
+    "recoveryRowKeys": [
+      "user_id",
+      "email",
+      "code_hash",
+      "created_at",
+      "updated_at"
+    ],
+    "codeHash": {
+      "length": 64,
+      "hex": true,
+      "prefix": "e397e432..."
+    },
+    "plainRecoveryCodeInRow": false
+  },
+  "reset": {
+    "wrongPassword": {
+      "alert": "Email or password is incorrect",
+      "stayedOnLogin": true
+    },
+    "recovery": {
+      "heading": "Password updated",
+      "codeRotated": true,
+      "newCodeShown": "XXXX-XXXX-XXXX (pattern matched)"
+    },
+    "oldCode": {
+      "status": 401,
+      "body": {
+        "error": "The email or recovery code is not correct"
+      }
+    },
+    "oldPassword": {
+      "alert": "Email or password is incorrect",
+      "stayedOnLogin": true
+    },
+    "newPasswordLogin": {
+      "landedOn": "/dashboard",
+      "h1": "Class 11"
+    }
+  },
+  "emailReset": {
+    "heading": "Reset your password",
+    "recoveryLink": "/reset-password",
+    "statusText": "If an account exists for cs.proof.main.1797931509246@example.com, a reset link is on its way. Open it to choose a new password.",
+    "emailDeliveryVerified": false,
+    "note": "Free-tier Supabase built-in SMTP delivery to a student inbox cannot be confirmed from this machine; the reset endpoint answers generically. The recovery-code method above is verified end to end."
+  },
+  "rateLimits": {
+    "login": {
+      "limit": "10 attempts per account per 15 minutes",
+      "first10": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 6,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 7,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 8,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 9,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        },
+        {
+          "attempt": 10,
+          "status": 401,
+          "error": "Email or password is incorrect"
+        }
+      ],
+      "eleventhUiAlert": "Too many login attempts for this account. Try again in 15 minutes.",
+      "twelfth": {
+        "status": 429,
+        "retryAfter": "885",
+        "body": {
+          "error": "Too many login attempts for this account. Try again in 15 minutes."
+        }
+      },
+      "counterRow": {
+        "action": "login",
+        "count": 12
+      }
+    },
+    "signupKeySeen": true,
+    "signup": {
+      "limit": "5 attempts per IP per hour",
+      "allowed": [
+        {
+          "attempt": 1,
+          "email": "cs.proof.limit.1797931509246.1@example.com",
+          "status": 200,
+          "ok": true,
+          "recoveryCodeShown": true
+        },
+        {
+          "attempt": 2,
+          "email": "cs.proof.limit.1797931509246.2@example.com",
+          "status": 200,
+          "ok": true,
+          "recoveryCodeShown": true
+        },
+        {
+          "attempt": 3,
+          "email": "cs.proof.limit.1797931509246.3@example.com",
+          "status": 200,
+          "ok": true,
+          "recoveryCodeShown": true
+        },
+        {
+          "attempt": 4,
+          "email": "cs.proof.limit.1797931509246.4@example.com",
+          "status": 200,
+          "ok": true,
+          "recoveryCodeShown": true
+        },
+        {
+          "attempt": 5,
+          "email": "cs.proof.limit.1797931509246.5@example.com",
+          "status": 200,
+          "ok": true,
+          "recoveryCodeShown": true
+        }
+      ],
+      "sixthUiAlert": "Too many signup attempts from this connection. Try again in 60 minutes.",
+      "sixthStayedOnSignup": true,
+      "sixthCreatedAccount": false,
+      "seventh": {
+        "status": 429,
+        "retryAfter": "3587",
+        "body": {
+          "error": "Too many signup attempts from this connection. Try again in 60 minutes."
+        }
+      },
+      "seventhCreatedAccount": false,
+      "counterRow": {
+        "action": "signup",
+        "count": 7
+      }
+    }
+  },
+  "admin": {
+    "signedIn": [
+      {
+        "path": "/admin",
+        "status": 404,
+        "heading": "Page not found"
+      },
+      {
+        "path": "/admin/login",
+        "status": 404,
+        "heading": "Page not found"
+      },
+      {
+        "path": "/admin/users",
+        "status": 404,
+        "heading": "Page not found"
+      },
+      {
+        "path": "/admin/notes",
+        "status": 404,
+        "heading": "Page not found"
+      },
+      {
+        "path": "/admin/upload",
+        "status": 404,
+        "heading": "Page not found"
+      },
+      {
+        "path": "/admin/dashboard",
+        "status": 404,
+        "heading": "Page not found"
+      }
+    ],
+    "signedInLinks": [],
+    "signedOut": [
+      {
+        "path": "/admin",
+        "status": 404
+      },
+      {
+        "path": "/admin/login",
+        "status": 404
+      },
+      {
+        "path": "/admin/users",
+        "status": 404
+      },
+      {
+        "path": "/admin/notes",
+        "status": 404
+      },
+      {
+        "path": "/admin/upload",
+        "status": 404
+      },
+      {
+        "path": "/admin/dashboard",
+        "status": 404
+      }
+    ],
+    "links": {
+      "homeHtmlAdminLinks": [],
+      "sitemapAdminEntries": [],
+      "robotsAdminLines": [],
+      "robotsDisallow": [
+        "Disallow: /dashboard",
+        "Disallow: /auth/",
+        "Disallow: /login",
+        "Disallow: /signup",
+        "Disallow: /forgot-password",
+        "Disallow: /reset-password"
+      ]
+    }
+  },
+  "signedOut": {
+    "redirects": [
+      {
+        "path": "/dashboard",
+        "status": 307,
+        "location": "/login?next=%2Fdashboard",
+        "ok": true
+      },
+      {
+        "path": "/dashboard/planner",
+        "status": 307,
+        "location": "/login?next=%2Fdashboard%2Fplanner",
+        "ok": true
+      },
+      {
+        "path": "/dashboard/bookmarks",
+        "status": 307,
+        "location": "/login?next=%2Fdashboard%2Fbookmarks",
+        "ok": true
+      },
+      {
+        "path": "/dashboard/notes",
+        "status": 307,
+        "location": "/login?next=%2Fdashboard%2Fnotes",
+        "ok": true
+      },
+      {
+        "path": "/dashboard/settings",
+        "status": 307,
+        "location": "/login?next=%2Fdashboard%2Fsettings",
+        "ok": true
+      }
+    ]
+  },
+  "axe": [
+    {
+      "label": "signed-in Dashboard (/dashboard)",
+      "critical": 0,
+      "serious": 0,
+      "violations": []
+    },
+    {
+      "label": "signed-in Planner (/dashboard/planner)",
+      "critical": 0,
+      "serious": 0,
+      "violations": []
+    },
+    {
+      "label": "signed-in Bookmarks (/dashboard/bookmarks)",
+      "critical": 0,
+      "serious": 0,
+      "violations": []
+    },
+    {
+      "label": "signed-in Notes (/dashboard/notes)",
+      "critical": 0,
+      "serious": 0,
+      "violations": []
+    },
+    {
+      "label": "signed-in Settings (/dashboard/settings)",
+      "critical": 0,
+      "serious": 0,
+      "violations": []
+    }
+  ],
+  "logs": {
+    "fetchedAt": "2026-12-22T09:27:29.238Z",
+    "authLines": 46,
+    "signup_ok": {
+      "ts": "2026-12-22T09:27:17.438Z",
+      "deploymentId": "dpl_8gz18kdNKkP21yMxSJpwyH54JMFg",
+      "requestPath": "/api/auth/signup",
+      "app": {
+        "ts": "2026-12-22T09:27:17.437Z",
+        "level": "info",
+        "msg": "auth",
+        "event": "signup_ok",
+        "userId": "fbd669e8-3262-4612-a6c0-3667eb737588",
+        "emailConfirmed": true,
+        "traceId": "5d750912-176d-455c-bc88-837f4bfc4b0c"
+      }
+    },
+    "recover_ok": {
+      "ts": "2026-12-22T09:26:16.751Z",
+      "deploymentId": "dpl_8gz18kdNKkP21yMxSJpwyH54JMFg",
+      "requestPath": "/api/auth/recover",
+      "app": {
+        "ts": "2026-12-22T09:26:16.751Z",
+        "level": "info",
+        "msg": "auth",
+        "event": "recover_ok",
+        "userId": "931dcd09-6296-4c71-9b71-404afb02e979",
+        "method": "recovery_code",
+        "traceId": "ac45f1f2-ffa6-4548-860e-b306e1b7849d"
+      }
+    },
+    "login_ok": {
+      "ts": "2026-12-22T09:26:28.948Z",
+      "deploymentId": "dpl_8gz18kdNKkP21yMxSJpwyH54JMFg",
+      "requestPath": "/api/auth/login",
+      "app": {
+        "ts": "2026-12-22T09:26:28.947Z",
+        "level": "info",
+        "msg": "auth",
+        "event": "login_ok",
+        "traceId": "4656be8f-1fd9-432a-bbf5-0210a7355b98"
+      }
+    },
+    "login_rate_limited": {
+      "ts": "2026-12-22T09:26:50.132Z",
+      "deploymentId": "dpl_8gz18kdNKkP21yMxSJpwyH54JMFg",
+      "requestPath": "/api/auth/login",
+      "app": {
+        "ts": "2026-12-22T09:26:50.131Z",
+        "level": "warn",
+        "msg": "auth",
+        "event": "login_rate_limited",
+        "traceId": "9c6b5c6d-5d07-40c7-b263-7dc103f36ca5"
+      }
+    },
+    "signup_rate_limited": {
+      "ts": "2026-12-22T09:27:21.153Z",
+      "deploymentId": "dpl_8gz18kdNKkP21yMxSJpwyH54JMFg",
+      "requestPath": "/api/auth/signup",
+      "app": {
+        "ts": "2026-12-22T09:27:21.153Z",
+        "level": "warn",
+        "msg": "auth",
+        "event": "signup_rate_limited",
+        "traceId": "66f82bef-90ed-4f53-a54c-022fd22239e7"
+      }
+    },
+    "eventsSeen": [
+      "signup_rate_limited",
+      "signup_ok",
+      "reset_request_failed",
+      "login_rate_limited",
+      "login_failed",
+      "login_ok",
+      "recover_failed",
+      "recover_ok"
+    ]
+  },
+  "cleanup": {
+    "usersDeleted": [
+      {
+        "email": "cs.proof.main.1797931509246@example.com",
+        "deleted": true
+      },
+      {
+        "email": "cs.proof.limit.1797931509246.1@example.com",
+        "deleted": true
+      },
+      {
+        "email": "cs.proof.limit.1797931509246.2@example.com",
+        "deleted": true
+      },
+      {
+        "email": "cs.proof.limit.1797931509246.3@example.com",
+        "deleted": true
+      },
+      {
+        "email": "cs.proof.limit.1797931509246.4@example.com",
+        "deleted": true
+      },
+      {
+        "email": "cs.proof.limit.1797931509246.5@example.com",
+        "deleted": true
+      }
+    ],
+    "usersStillPresent": [],
+    "signupRowAfterCleanup": null
+  },
+  "checks": [
+    {
+      "name": "profiles table has no password column (live schema)",
+      "ok": true,
+      "detail": "id,full_name,role,class_level,academic_session,goal,subject_slugs,created_at,subject_slugs_11,subject_slugs_12,compact_cards"
+    },
+    {
+      "name": "recovery_codes stores code_hash only",
+      "ok": true,
+      "detail": "user_id,email,code_hash,created_at,updated_at"
+    },
+    {
+      "name": "signup sets a session without any email confirmation step",
+      "ok": true,
+      "detail": "confirmScreen=0 cookie=true confirmed=2026-12-22T09:25:22.790632Z"
+    },
+    {
+      "name": "signup shows a one-time recovery code",
+      "ok": true,
+      "detail": "XXXX-XXXX-XXXX (pattern matched)"
+    },
+    {
+      "name": "profile row has no password field",
+      "ok": true,
+      "detail": "id,full_name,role,class_level,academic_session,goal,subject_slugs,created_at,subject_slugs_11,subject_slugs_12,compact_cards"
+    },
+    {
+      "name": "recovery_codes stores only a SHA-256 hash, not the code",
+      "ok": true,
+      "detail": "e397e4326ada..."
+    },
+    {
+      "name": "new student lands in the dashboard straight after signup",
+      "ok": true,
+      "detail": "Class 11"
+    },
+    {
+      "name": "signed-in /dashboard works",
+      "ok": true,
+      "detail": "status=200 h1=Class 11"
+    },
+    {
+      "name": "signed-in /dashboard/planner works",
+      "ok": true,
+      "detail": "status=200 h1=Study planner"
+    },
+    {
+      "name": "signed-in /dashboard/bookmarks works",
+      "ok": true,
+      "detail": "status=200 h1=Bookmarks"
+    },
+    {
+      "name": "signed-in /dashboard/notes works",
+      "ok": true,
+      "detail": "status=200 h1=My notes"
+    },
+    {
+      "name": "signed-in /dashboard/settings works",
+      "ok": true,
+      "detail": "status=200 h1=Settings and profile"
+    },
+    {
+      "name": "signed-out /dashboard redirects to login",
+      "ok": true,
+      "detail": "307 /login?next=%2Fdashboard"
+    },
+    {
+      "name": "signed-out /dashboard/planner redirects to login",
+      "ok": true,
+      "detail": "307 /login?next=%2Fdashboard%2Fplanner"
+    },
+    {
+      "name": "signed-out /dashboard/bookmarks redirects to login",
+      "ok": true,
+      "detail": "307 /login?next=%2Fdashboard%2Fbookmarks"
+    },
+    {
+      "name": "signed-out /dashboard/notes redirects to login",
+      "ok": true,
+      "detail": "307 /login?next=%2Fdashboard%2Fnotes"
+    },
+    {
+      "name": "signed-out /dashboard/settings redirects to login",
+      "ok": true,
+      "detail": "307 /login?next=%2Fdashboard%2Fsettings"
+    },
+    {
+      "name": "wrong password says so plainly",
+      "ok": true,
+      "detail": "Email or password is incorrect"
+    },
+    {
+      "name": "recovery-code reset updates the password and rotates the code",
+      "ok": true,
+      "detail": "{\"heading\":\"Password updated\",\"codeRotated\":true,\"newCodeShown\":\"XXXX-XXXX-XXXX (pattern matched)\"}"
+    },
+    {
+      "name": "used recovery code stops working",
+      "ok": true,
+      "detail": "{\"status\":401,\"body\":{\"error\":\"The email or recovery code is not correct\"}}"
+    },
+    {
+      "name": "new password logs in and opens the dashboard",
+      "ok": true,
+      "detail": "{\"landedOn\":\"/dashboard\",\"h1\":\"Class 11\"}"
+    },
+    {
+      "name": "login limit: first 10 attempts are 401",
+      "ok": true,
+      "detail": "401,401,401,401,401,401,401,401,401,401"
+    },
+    {
+      "name": "login limit: 11th shows the plain message in the form",
+      "ok": true,
+      "detail": "Too many login attempts for this account. Try again in 15 minutes."
+    },
+    {
+      "name": "login limit: over the limit returns 429 with Retry-After",
+      "ok": true,
+      "detail": "{\"status\":429,\"retryAfter\":\"885\",\"body\":{\"error\":\"Too many login attempts for this account. Try again in 15 minutes.\"}}"
+    },
+    {
+      "name": "forgot-password offers the recovery-code path",
+      "ok": true,
+      "detail": "/reset-password"
+    },
+    {
+      "name": "signup limit: first 5 succeed and return a recovery code",
+      "ok": true,
+      "detail": "200,200,200,200,200"
+    },
+    {
+      "name": "signup limit: 6th shows the plain message and creates nothing",
+      "ok": true,
+      "detail": "Too many signup attempts from this connection. Try again in 60 minutes."
+    },
+    {
+      "name": "signup limit: over the limit returns 429 with Retry-After",
+      "ok": true,
+      "detail": "{\"status\":429,\"retryAfter\":\"3587\",\"body\":{\"error\":\"Too many signup attempts from this connection. Try again in 60 minutes.\"}}"
+    },
+    {
+      "name": "every /admin* URL is a real 404, signed out and signed in",
+      "ok": true,
+      "detail": "{\"out\":[404,404,404,404,404,404],\"in\":[404,404,404,404,404,404]}"
+    },
+    {
+      "name": "no admin link in home HTML, sitemap or robots",
+      "ok": true,
+      "detail": "{\"homeHtmlAdminLinks\":[],\"sitemapAdminEntries\":[],\"robotsAdminLines\":[],\"robotsDisallow\":[\"Disallow: /dashboard\",\"Disallow: /auth/\",\"Disallow: /login\",\"Disallow: /signup\",\"Disallow: /forgot-password\",\"Disallow: /reset-password\"]}"
+    }
+  ],
+  "summary": {
+    "allOk": true,
+    "total": 30,
+    "failed": 0
+  }
+}

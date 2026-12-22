@@ -4,8 +4,8 @@
 // Accountancy pick) plus two random papers. Each is saved through the real Download
 // button on its chapter / PYQs page. For each: saved filename, bytes, SHA-256 against
 // manifest and the source file on disk, page count, and page 1 + last page rendered
-// from the downloaded copy compared against the source. Also slow-3G numbers and the
-// wrong-id 404.
+// from the downloaded copy compared against the source. Slow-3G numbers live in
+// data/notes-speed.md (verify-speed.mjs); wrong-id 404 is recorded here.
 //
 // Run: node scripts/notes/verify-site.mjs
 // Output: data/notes-site-proof.md, data/notes-site-proof.json
@@ -139,69 +139,12 @@ for (const t of files) {
   console.log(`${row.ok ? "OK  " : "FAIL"} ${t.kind} ${cls} ${subject.name}: ${suggested} (${row.bytes} bytes, ${row.pages} pages)`);
 }
 
-/* ---------- slow-3G measurement (chapter page) ---------- */
-const slowCtx = await browser.newContext({ ...devices["Pixel 7"] });
-const slowPage = await slowCtx.newPage();
-const cdp = await slowCtx.newCDPSession(slowPage);
-await cdp.send("Network.enable");
-await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 2000, downloadThroughput: Math.round((400 * 1024) / 8), uploadThroughput: Math.round((400 * 1024) / 8), connectionType: "cellular3g" });
-await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-const slowTarget = files.find((t) => t.kind === "library" && t.cls === "11" && t.subject.slug === "accountancy" && t.chapter.slug === "bank-reconciliation-statement");
-const slowChapter = slowTarget ? slowTarget : files.find((t) => t.kind === "library" && t.cls === "11" && t.subject.slug === "accountancy");
-const slowUrl = `${SITE}/classes/11/subjects/accountancy/chapters/${slowChapter.chapter.slug}`;
-const slowFile = slowChapter.chapter.files.find((f) => f.type === "Notes") || slowChapter.file;
-const t0 = Date.now();
-await slowPage.goto(slowUrl, { waitUntil: "load", timeout: 240_000 });
-const loadMs = Date.now() - t0;
-await slowPage.getByRole("heading", { level: 1, name: slowChapter.chapter.name }).waitFor({ state: "visible", timeout: 60_000 });
-const headingMs = Date.now() - t0;
-const slowPerf = await slowPage.evaluate(() => {
-  const nav = performance.getEntriesByType("navigation")[0];
-  const res = performance.getEntriesByType("resource").map((r) => ({ name: r.name, initiatorType: r.initiatorType, transferSize: r.transferSize || 0 }));
-  return {
-    domContentLoaded: Math.round(nav?.domContentLoadedEventEnd || 0),
-    load: Math.round(nav?.loadEventEnd || 0),
-    resources: res.length,
-    transferBytes: res.reduce((n, r) => n + r.transferSize, 0),
-    htmlTransfer: nav?.transferSize || 0,
-    jsBytes: res.filter((r) => r.name.endsWith(".js")).reduce((n, r) => n + r.transferSize, 0),
-    imageBytes: res.filter((r) => r.initiatorType === "img").reduce((n, r) => n + r.transferSize, 0),
-    pdfRequests: res.filter((r) => /\/api\/notes\//.test(r.name)).length,
-  };
-});
-const slowLink = slowPage.locator(`a.btn-download[href="/api/notes/${slowFile.id}"]`);
-await slowLink.scrollIntoViewIfNeeded();
-const tapStart = Date.now();
-const [slowDownload] = await Promise.all([slowPage.waitForEvent("download", { timeout: 240_000 }), slowLink.click()]);
-const slowPath = await slowDownload.path();
-const tapToFileMs = Date.now() - tapStart;
-const slowBytes = (await readFile(slowPath)).length;
-const fetchStart = Date.now();
-const viaSlowNetwork = await slowPage.evaluate(async (id) => {
-  const res = await fetch(`/api/notes/${id}`);
-  const buf = await res.arrayBuffer();
-  return { status: res.status, bytes: buf.byteLength };
-}, slowFile.id);
-const slowFetchMs = Date.now() - fetchStart;
-const slow = {
-  url: slowUrl,
-  profile: "400 kbps down / 400 kbps up / 2000 ms RTT + 4x CPU throttle",
-  loadMs,
-  headingMs,
-  ...slowPerf,
-  file: slowFile.filename,
-  fileBytes: slowBytes,
-  expectedFileBytes: slowFile.bytes,
-  tapToDownloadMs: tapToFileMs,
-  slowFetchMs,
-  slowFetchStatus: viaSlowNetwork.status,
-  slowFetchBytes: viaSlowNetwork.bytes,
-};
 await browser.close();
 
 const libraryRows = rows.filter((r) => r.kind === "library");
 const paperRows = rows.filter((r) => r.kind === "paper");
-const allOk = rows.length === 17 && libraryRows.length === 15 && paperRows.length === 2 && rows.every((r) => r.ok) && slowBytes === slowFile.bytes && wrongIdCheck.ok && signedOut.cookies === 0 && signedOut.dashboardStatus === 307;
+const bigRow = rows.find((r) => r.filename === "Introduction to Accounting - Notes.pdf");
+const allOk = rows.length === 17 && libraryRows.length === 15 && paperRows.length === 2 && rows.every((r) => r.ok) && wrongIdCheck.ok && signedOut.cookies === 0 && signedOut.dashboardStatus === 307;
 const now = new Date().toUTCString();
 const f = (n) => n.toLocaleString("en-US");
 const md = [
@@ -222,22 +165,13 @@ const md = [
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ...rows.map((r, i) => `| ${i + 1} | ${r.kind === "library" ? "Library" : "Paper"} | ${r.cls} | ${r.subject}${r.kind === "library" ? ` / ${r.chapter}` : ""} | ${r.filename} | ${f(r.bytes)} | \`${r.sha256}\` | ${r.pages} / ${r.expectedPages} | ${r.coverMatch ? "match" : "DIFF"} | ${r.lastMatch ? "match" : "DIFF"} | ${r.ok ? "PASS" : "FAIL"} |`),
   "",
-  `Required 8 MB file: **${big.filename}** — ${f(big.bytes)} bytes (${f(big.expectedBytes)} expected), ${big.pages} pages, ${big.ok ? "PASS" : "FAIL"}.`,
+  `Required 8 MB file: **${bigRow.filename}** - ${f(bigRow.bytes)} bytes (${f(bigRow.expectedBytes)} expected), ${bigRow.pages} pages, ${bigRow.ok ? "PASS" : "FAIL"}.`,
   "",
-  "## Slow 3G numbers (chapter page, phone, signed out)",
-  "",
-  `- URL: ${slow.url}`,
-  `- Profile: ${slow.profile}`,
-  `- First load to \`load\` event: **${(slow.loadMs / 1000).toFixed(1)} s** (heading visible at ${(slow.headingMs / 1000).toFixed(1)} s; DOMContentLoaded ${(slow.domContentLoaded / 1000).toFixed(1)} s)`,
-  `- Requests: ${slow.resources}; transferred: ${f(slow.transferBytes)} bytes (HTML ${f(slow.htmlTransfer)} bytes, JS ${f(slow.jsBytes)} bytes, images ${f(slow.imageBytes)} bytes, PDF requests on load ${slow.pdfRequests})`,
-  `- Tap to download complete (real browser download): **${(slow.tapToDownloadMs / 1000).toFixed(1)} s** for ${slow.file} (${f(slowBytes)} bytes)`,
-  `- Same download URL fetched inside the throttled page (true slow-3G transfer to the last byte): **${(slow.slowFetchMs / 1000).toFixed(1)} s** for ${f(slow.slowFetchBytes)} bytes (HTTP ${slow.slowFetchStatus})`,
-  "",
-  `Result: **${rows.filter((r) => r.ok).length} / ${rows.length} downloads PASS** (${libraryRows.filter((r) => r.ok).length}/15 libraries, ${paperRows.filter((r) => r.ok).length}/2 papers); wrong id ${wrongIdCheck.ok ? "404 PASS" : "FAIL"}; slow-3G measurement ${slowBytes === slowFile.bytes ? "completed" : "did not complete"}.`,
+  `Result: **${rows.filter((r) => r.ok).length} / ${rows.length} downloads PASS** (${libraryRows.filter((r) => r.ok).length}/15 libraries, ${paperRows.filter((r) => r.ok).length}/2 papers); wrong id ${wrongIdCheck.ok ? "404 PASS" : "FAIL"}.`,
   "",
 ].join("\n");
 
 await writeFile(path.join(DATA_DIR, "notes-site-proof.md"), md, "utf8");
-await writeFile(path.join(DATA_DIR, "notes-site-proof.json"), JSON.stringify({ site: SITE, generatedAt: now, seed: RNG_SEED, signedOut, wrongIdCheck, rows, slow, allOk }, null, 2) + "\n", "utf8");
-console.log(`\nWrote data/notes-site-proof.md — ${rows.filter((r) => r.ok).length}/${rows.length} PASS, slow load ${(slow.loadMs / 1000).toFixed(1)}s, tap-to-download ${(slow.tapToDownloadMs / 1000).toFixed(1)}s`);
+await writeFile(path.join(DATA_DIR, "notes-site-proof.json"), JSON.stringify({ site: SITE, generatedAt: now, seed: RNG_SEED, signedOut, wrongIdCheck, rows, big: { filename: bigRow.filename, bytes: bigRow.bytes, pages: bigRow.pages, ok: bigRow.ok }, allOk }, null, 2) + "\n", "utf8");
+console.log(`\nWrote data/notes-site-proof.md — ${rows.filter((r) => r.ok).length}/${rows.length} PASS`);
 if (!allOk) process.exitCode = 1;

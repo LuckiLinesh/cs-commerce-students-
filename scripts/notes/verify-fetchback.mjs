@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createCanvas, DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
+import { DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
 import { collectManifestFiles } from "./manifest-files.mjs";
 import { DATA_DIR, MANIFEST_PATH, NOTES_SOURCE } from "./lib.mjs";
 

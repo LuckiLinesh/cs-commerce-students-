@@ -1,40 +1,36 @@
 # Deployed site proof
 
-Generated Sun, 20 Dec 2026 09:05:43 GMT against https://cs-commerce-students.vercel.app from a fresh, signed-out Pixel 7 phone context (Chromium).
+Generated Tue, 22 Dec 2026 09:34:25 GMT against https://cs-commerce-students.vercel.app from a fresh, signed-out Pixel 7 phone context (Chromium).
 
 ## Signed-out check
 
 - Cookies in the fresh phone context before any download: **0**
-- `GET /dashboard` without signing in: HTTP **307** → `/login?next=%2Fdashboard`
-- No login was performed; every download below was a tap on the public Download button.
+- `GET /dashboard` without signing in: HTTP **307** -> `/login?next=%2Fdashboard`
+- No login was performed; every download below was a tap on the public Download button on the chapter / PYQs page.
+- Wrong file id (`GET /api/notes/not-a-real-file-id`): HTTP **404**, body: `The file could not be found.`
 
-## One real download per class–subject library (12)
+## Files downloaded (17: one random file per subject library x 15, plus 2 papers)
 
-| # | Class | Subject | File downloaded (saved name) | Bytes | SHA-256 (downloaded = source = manifest) | Pages | Cover | Last page | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 11 | Accountancy | Introduction to Accounting - Notes.pdf | 8,161,277 | `fb363398d4d7551c8d8b4883311e7065a78dff2e588e106f458ed817a7ec8cf4` | 27 / 27 | match | match | PASS |
-| 2 | 11 | Business Studies | Business, Trade and Commerce - Notes.pdf | 924,647 | `c696b1d77c84b28c0d45d30fd67787bd8512b33d0210a4f8df2d4d5baf3dfacf` | 21 / 21 | match | match | PASS |
-| 3 | 11 | Economics | Introduction - Notes.pdf | 2,315,335 | `b8afa3326fde2197da115674f7e68981767e214f77fa436eefac27d7c4b0607a` | 26 / 26 | match | match | PASS |
-| 4 | 11 | English Core | The Portrait of a Lady - Notes.pdf | 1,941,083 | `5e2e4b94fafdfa046ced9c8698dcc5f6f118e11ad537660d58f7503373e36ae4` | 22 / 22 | match | match | PASS |
-| 5 | 11 | Entrepreneurship | Entrepreneurship_ Concept and Functions - Notes.pdf | 1,408,484 | `3fd20db7e2435ca2c553ddc38e36d4cd20b7659707c25e70df53c5dfd2cbe99f` | 16 / 16 | match | match | PASS |
-| 6 | 11 | Informatics Practices | Computer Systems and Their Components - Notes.pdf | 1,746,702 | `cf26dd5452d44ee6a4bcf4b64fc1e3eedd4bd81b06fd46307947f1d0677da123` | 13 / 13 | match | match | PASS |
-| 7 | 11 | Information Technology | Computer Organization and Operating System - Notes.pdf | 303,739 | `289884d1ba95ba79078e49a238f0caed7af6283be1bcc0e349cb68e77c5e2564` | 36 / 36 | match | match | PASS |
-| 8 | 12 | Accountancy | Partnership Basic Concepts - Notes.pdf | 1,067,570 | `8ca87e49ae04bc8691f77bd65fef96a21ee1e24f545e665293efcf200ca4ace1` | 26 / 26 | match | match | PASS |
-| 9 | 12 | Business Studies | Nature and Significance of Management - Notes.pdf | 643,887 | `17a835ce734c69c6c875c780b6fd7adc8f2634d7e276fb05ed30c41814cb2450` | 15 / 15 | match | match | PASS |
-| 10 | 12 | Economics | Introduction to Macroeconomics - Notes.pdf | 759,761 | `6ccafb7ab46ee7dd4587531a080227624236474bf798f29c712d632ef26c68d6` | 18 / 18 | match | match | PASS |
-| 11 | 12 | English Core | The Last Lesson - Notes.pdf | 683,898 | `9eaad1a6bb17184da54d340139465dd38af559eadb3541909d21d88797ce06dc` | 16 / 16 | match | match | PASS |
-| 12 | 12 | Information Technology | Database Management and SQL - Notes.pdf | 835,460 | `afd521bbb40b120b478055c5c008a68df162a75839738986ec5515753b11555e` | 20 / 20 | match | match | PASS |
+| # | Kind | Class | Subject / chapter | File downloaded (saved name) | Bytes | SHA-256 (downloaded = source = manifest) | Pages | Page 1 vs source | Last page vs source | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Library | 11 | Accountancy / Introduction to Accounting | Introduction to Accounting - Notes.pdf | 8,161,277 | `fb363398d4d7551c8d8b4883311e7065a78dff2e588e106f458ed817a7ec8cf4` | 27 / 27 | match | match | PASS |
+| 2 | Library | 11 | Business Studies / Sources of Business Finance | Sources of Business Finance - Definitions.pdf | 442,907 | `7c4c7c0b2f631126e9d3ab5ed546f41d2e49c10b6cfc147e0bebf7eb7a670768` | 12 / 12 | match | match | PASS |
+| 3 | Library | 11 | Economics / Production and Costs | Production and Costs - Notes.pdf | 1,790,492 | `d1c310f604282424f5f19815e49a22404ad19ee1a153c85149dd71bdb3f2f70d` | 20 / 20 | match | match | PASS |
+| 4 | Library | 11 | English Core / The Voice of the Rain | The Voice of the Rain - Long Answers.pdf | 747,715 | `9054a0830fe994077afe14677c44be4bc5d169bd6ea9c53fbb6c1fd117e95b96` | 8 / 8 | match | match | PASS |
+| 5 | Library | 11 | Entrepreneurship / Business Finance and Arithmetic | Business Finance and Arithmetic - Long Answers.pdf | 893,368 | `d2e2f70c756018847bd0089db3a342e76306aa9c1cdabfe21750cd61dedf10a8` | 10 / 10 | match | match | PASS |
+| 6 | Library | 11 | Informatics Practices / Dictionaries in Python | Dictionaries in Python - Practice Test.pdf | 1,573,294 | `39814335d713ff9caaddc063a5cbaf2aa154c9eb720067154f4309030b3cae2f` | 9 / 9 | match | match | PASS |
+| 7 | Library | 11 | Information Technology / Networking and Internet | Networking and Internet - Short Answers.pdf | 154,139 | `4001b4a02b823551bd6bdf416d36e22e4e828682e91559b114b4dca5e2825a01` | 20 / 20 | match | match | PASS |
+| 8 | Library | 12 | Accountancy / Accounting for Share Capital | Accounting for Share Capital - Definitions.pdf | 324,642 | `2b69d2d2d19752570f32f64fa3652f815bad85bf4ccfd39fc40ed112944fcb48` | 7 / 7 | match | match | PASS |
+| 9 | Library | 12 | Business Studies / Financial Markets | Financial Markets - Practice Test.pdf | 735,210 | `c6bf2fc1108c4a7e4136d4f8d262ea5cf52e64e8acab95a0cadd3941e7e83ab6` | 18 / 18 | match | match | PASS |
+| 10 | Library | 12 | Introductory Macroeconomics / Introduction to Macroeconomics | Introduction to Macroeconomics - Short Answers.pdf | 765,609 | `b50a10df0472c8682dfd659d11795490ef6bcc8c9f8739ee280f946ce1c5a396` | 19 / 19 | match | match | PASS |
+| 11 | Library | 12 | Indian Economic Development / Liberalisation, Privatisation and Globalisation: An Appraisal | Liberalisation, Privatisation and Globalisation_ An Appraisal - Short Answers.pdf | 807,531 | `cf87fa2c4005c34c15c4c79e8518fdcd2e1e116475dc901005fd21fa21740645` | 20 / 20 | match | match | PASS |
+| 12 | Library | 12 | English Core / Deep Water | Deep Water - MCQs.pdf | 913,345 | `3c8e4e9417fa20c069e826e556e7aa03acb11fd64f6317590cd9facb8fd3b266` | 23 / 23 | match | match | PASS |
+| 13 | Library | 12 | Entrepreneurship / Entrepreneurial Opportunities | Entrepreneurial Opportunities - Quick Revision.pdf | 388,019 | `602b5862fdf5c50d222b625e017268d34c0dfe1e83a3630bf0cd6aa330f323b3` | 4 / 4 | match | match | PASS |
+| 14 | Library | 12 | Informatics Practices / Joining Two Tables | Joining Two Tables - Definitions.pdf | 985,671 | `cdae63cba70bb4bdce5e993850984607bfe298074082bece4fd981404741784b` | 7 / 7 | match | match | PASS |
+| 15 | Library | 12 | Information Technology / Web Based Applications | Web Based Applications - Short Answers.pdf | 547,317 | `e4ffde8b5ff8087bba40f3d3afa767574a8d3e6d6dd3e3deed85d091ad140a78` | 13 / 13 | match | match | PASS |
+| 16 | Paper | 12 | Business Studies | Business Studies 2024 - Question Paper.pdf | 1,229,382 | `caafd9033c094f36cd033bbc70c0e45cb74fdbf607c7735c083180a8ce11d2d8` | 17 / 17 | match | match | PASS |
+| 17 | Paper | 12 | English Core | English Core 2026 - Question Paper.pdf | 90,385 | `bcdc9997b86614e4a6740bf0960b4baad480cbae8bef0599cac50730f159adb0` | 21 / 21 | match | match | PASS |
 
-Notes: SHA-256 is of the file the browser saved (real filename kept). `sourceSha256` and the cover/last-page render hashes are compared against the untouched source PDF on disk; the per-row render hashes are in `data/notes-site-proof.json`.
+Required 8 MB file: **Introduction to Accounting - Notes.pdf** - 8,161,277 bytes (8,161,277 expected), 27 pages, PASS.
 
-## Slow 3G numbers (chapter page, phone, signed out)
-
-- URL: https://cs-commerce-students.vercel.app/classes/11/subjects/information-technology/chapters/computer-organization-and-operating-system
-- Profile: 400 kbps down / 400 kbps up / 2000 ms RTT
-- First load to `load` event: **13.0 s** (heading visible at 13.1 s; DOMContentLoaded 4.5 s)
-- Requests: 20; transferred: 211,225 bytes (HTML document 10,362 bytes)
-- Tap to download complete (real browser download, unthrottled by Chrome's download manager): **0.2 s** for Computer Organization and Operating System - Notes.pdf (303,739 bytes)
-- Same download URL fetched inside the throttled page (true slow-3G transfer to the last byte): **8.0 s** for 303,739 bytes (HTTP 200)
-- Tap-to-download copy byte size: 303,739 bytes (expected 303,739)
-
-Result: **12 / 12 downloads PASS**; slow-3G measurement completed.
+Result: **17 / 17 downloads PASS** (15/15 libraries, 2/2 papers); wrong id 404 PASS.

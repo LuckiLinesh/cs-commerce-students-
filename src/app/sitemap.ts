@@ -9,8 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/search`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${BASE}/login`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
-    { url: `${BASE}/signup`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
   for (const cls of CLASS_LEVELS) {
     entries.push({ url: `${BASE}/classes/${cls}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });

@@ -1,6 +1,6 @@
 {
   "site": "https://cs-commerce-students.vercel.app",
-  "generatedAt": "Sun, 20 Dec 2026 09:09:02 GMT",
+  "generatedAt": "Tue, 22 Dec 2026 09:29:46 GMT",
   "axe": [
     {
       "path": "/",
@@ -38,12 +38,42 @@
       "violations": []
     },
     {
+      "path": "/classes/11/subjects/information-technology",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/accountancy",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/entrepreneurship",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/informatics-practices",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/indian-economic-development",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
       "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
       "viewport": "desktop 1440x900",
       "violations": []
     },
     {
-      "path": "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
       "viewport": "desktop 1440x900",
       "violations": []
     },
@@ -59,6 +89,26 @@
     },
     {
       "path": "/search",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/signup",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/forgot-password",
+      "viewport": "desktop 1440x900",
+      "violations": []
+    },
+    {
+      "path": "/reset-password",
       "viewport": "desktop 1440x900",
       "violations": []
     },
@@ -98,12 +148,42 @@
       "violations": []
     },
     {
+      "path": "/classes/11/subjects/information-technology",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/accountancy",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/entrepreneurship",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/informatics-practices",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/classes/12/subjects/indian-economic-development",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
       "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
       "viewport": "phone Pixel 7",
       "violations": []
     },
     {
-      "path": "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
       "viewport": "phone Pixel 7",
       "violations": []
     },
@@ -119,6 +199,26 @@
     },
     {
       "path": "/search",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/signup",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/forgot-password",
+      "viewport": "phone Pixel 7",
+      "violations": []
+    },
+    {
+      "path": "/reset-password",
       "viewport": "phone Pixel 7",
       "violations": []
     }
@@ -156,7 +256,47 @@
     },
     {
       "width": 360,
+      "path": "/classes/11/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/information-technology",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/12/subjects/indian-economic-development",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
       "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
       "overflowPx": 0
     },
     {
@@ -172,6 +312,26 @@
     {
       "width": 360,
       "path": "/search",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/login",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/signup",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/forgot-password",
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "path": "/reset-password",
       "overflowPx": 0
     },
     {
@@ -206,7 +366,47 @@
     },
     {
       "width": 390,
+      "path": "/classes/11/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/information-technology",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/12/subjects/indian-economic-development",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
       "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
       "overflowPx": 0
     },
     {
@@ -222,6 +422,26 @@
     {
       "width": 390,
       "path": "/search",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/login",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/signup",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/forgot-password",
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "path": "/reset-password",
       "overflowPx": 0
     },
     {
@@ -256,7 +476,47 @@
     },
     {
       "width": 414,
+      "path": "/classes/11/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/information-technology",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/accountancy",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/entrepreneurship",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/informatics-practices",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/12/subjects/indian-economic-development",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
       "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
       "overflowPx": 0
     },
     {
@@ -272,14 +532,258 @@
     {
       "width": 414,
       "path": "/search",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/login",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/signup",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/forgot-password",
+      "overflowPx": 0
+    },
+    {
+      "width": 414,
+      "path": "/reset-password",
       "overflowPx": 0
     }
   ],
   "menu": {
+    "expandedBefore": "false",
+    "expandedOpen": "true",
+    "expandedClosed": "false",
     "opened": true,
     "closed": true,
-    "downloadHeight": 52,
-    "downloadWidth": 294
+    "links": [
+      {
+        "name": "Class 11",
+        "href": "/classes/11",
+        "actual": "/classes/11"
+      },
+      {
+        "name": "Class 12",
+        "href": "/classes/12",
+        "actual": "/classes/12"
+      },
+      {
+        "name": "PYQs",
+        "href": "/classes/12/papers",
+        "actual": "/classes/12/papers"
+      },
+      {
+        "name": "Search",
+        "href": "/search",
+        "actual": "/search"
+      },
+      {
+        "name": "Dashboard",
+        "href": "/dashboard",
+        "actual": "/dashboard"
+      }
+    ],
+    "row": {
+      "height": 105.796875,
+      "radius": "0px",
+      "nameFont": 18,
+      "nameLeft": 33,
+      "nameRight": 203.796875
+    },
+    "download": {
+      "height": 48,
+      "width": 109.609375,
+      "rightEdge": 327,
+      "rowRightEdge": 343,
+      "sameRow": true
+    }
+  },
+  "chapterPage": {
+    "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+    "pdfRequestsAtLoad": [],
+    "iframeCount": 0,
+    "htmlBytes": 95678,
+    "rows": 7,
+    "expectedRows": 7,
+    "tabs": 0,
+    "countRowText": 0,
+    "missingNote": 0,
+    "h1": "Bank Reconciliation Statement",
+    "paragraphs": 1,
+    "eyebrowInHeader": 0,
+    "rowShape": [
+      {
+        "name": "Bank Reconciliation Statement - Notes.pdf",
+        "nameHref": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1",
+        "nameTarget": "_blank",
+        "nameRel": "noopener noreferrer",
+        "downloadText": "Download",
+        "downloadHref": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes",
+        "extraLabelCount": 0
+      },
+      {
+        "name": "Bank Reconciliation Statement - Quick Revision.pdf",
+        "nameHref": "/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision?inline=1",
+        "nameTarget": "_blank",
+        "nameRel": "noopener noreferrer",
+        "downloadText": "Download",
+        "downloadHref": "/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision",
+        "extraLabelCount": 0
+      }
+    ],
+    "firstRowHeight": 73.59375,
+    "firstBtn": {
+      "height": 48,
+      "width": 109.609375,
+      "rightEdge": 1123,
+      "rowRightEdge": 1143
+    },
+    "htmlHasInlineStyle": true,
+    "htmlCssLinks": 0
+  },
+  "redirects": {
+    "economics": [
+      {
+        "path": "/classes/12/subjects/economics",
+        "status": 301,
+        "location": "/classes/12"
+      }
+    ],
+    "chapters": [
+      {
+        "path": "/classes/12/subjects/economics/chapters/introduction-to-macroeconomics",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/introduction-to-macroeconomics",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/introduction-to-macroeconomics"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/national-income-accounting",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/national-income-accounting",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/national-income-accounting"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/money-and-banking",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/money-and-banking",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/money-and-banking"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/determination-of-income-and-employment",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/determination-of-income-and-employment",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/determination-of-income-and-employment"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/government-budget-and-the-economy",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/government-budget-and-the-economy",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/government-budget-and-the-economy"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/open-economy-macroeconomics",
+        "status": 301,
+        "location": "/classes/12/subjects/introductory-macroeconomics/chapters/open-economy-macroeconomics",
+        "expected": "/classes/12/subjects/introductory-macroeconomics/chapters/open-economy-macroeconomics"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/indian-economy-on-the-eve-of-independence",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/indian-economy-on-the-eve-of-independence",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/indian-economy-on-the-eve-of-independence"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/indian-economy-1950-to-1990",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/indian-economy-1950-to-1990",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/indian-economy-1950-to-1990"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/liberalisation-privatisation-and-globalisation-an-appraisal",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/liberalisation-privatisation-and-globalisation-an-appraisal",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/liberalisation-privatisation-and-globalisation-an-appraisal"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/poverty-as-a-challenge",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/poverty-as-a-challenge",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/poverty-as-a-challenge"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/human-capital-formation-in-india",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/human-capital-formation-in-india",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/human-capital-formation-in-india"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/rural-development",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/rural-development",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/rural-development"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/employment-growth-informalisation-and-other-issues",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/employment-growth-informalisation-and-other-issues",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/employment-growth-informalisation-and-other-issues"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/environment-and-sustainable-development",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/environment-and-sustainable-development",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/environment-and-sustainable-development"
+      },
+      {
+        "path": "/classes/12/subjects/economics/chapters/comparative-development-experiences-of-india-and-its-neighbours",
+        "status": 301,
+        "location": "/classes/12/subjects/indian-economic-development/chapters/comparative-development-experiences-of-india-and-its-neighbours",
+        "expected": "/classes/12/subjects/indian-economic-development/chapters/comparative-development-experiences-of-india-and-its-neighbours"
+      }
+    ],
+    "legacy": [
+      {
+        "path": "/settings",
+        "status": 307,
+        "location": "/dashboard/settings",
+        "expected": "/dashboard/settings"
+      },
+      {
+        "path": "/profile",
+        "status": 307,
+        "location": "/dashboard/settings",
+        "expected": "/dashboard/settings"
+      },
+      {
+        "path": "/planner",
+        "status": 307,
+        "location": "/dashboard/planner",
+        "expected": "/dashboard/planner"
+      },
+      {
+        "path": "/notes",
+        "status": 307,
+        "location": "/dashboard/notes",
+        "expected": "/dashboard/notes"
+      },
+      {
+        "path": "/bookmarks",
+        "status": 307,
+        "location": "/dashboard/bookmarks",
+        "expected": "/dashboard/bookmarks"
+      },
+      {
+        "path": "/notifications",
+        "status": 307,
+        "location": "/dashboard/notifications",
+        "expected": "/dashboard/notifications"
+      }
+    ]
   },
   "notFound": [
     {
@@ -299,10 +803,6 @@
       "status": 404
     },
     {
-      "path": "/api/notes/no-such-file",
-      "status": 404
-    },
-    {
       "path": "/classes/11/papers",
       "status": 404
     },
@@ -313,41 +813,1281 @@
     {
       "path": "/classes/12/subjects/not-a-subject/papers",
       "status": 404
+    },
+    {
+      "path": "/classes/12/subjects/informatics-practices/chapters/e-waste-and-health-concerns",
+      "status": 404
+    },
+    {
+      "path": "/admin",
+      "status": 404
+    },
+    {
+      "path": "/admin/login",
+      "status": 404
+    },
+    {
+      "path": "/admin/users",
+      "status": 404
+    },
+    {
+      "path": "/admin/notes",
+      "status": 404
+    },
+    {
+      "path": "/admin/upload",
+      "status": 404
+    },
+    {
+      "path": "/admin/dashboard",
+      "status": 404
+    }
+  ],
+  "robots": {
+    "body": [
+      "User-Agent: *",
+      "Allow: /",
+      "Disallow: /dashboard",
+      "Disallow: /auth/",
+      "Disallow: /login",
+      "Disallow: /signup",
+      "Disallow: /forgot-password",
+      "Disallow: /reset-password",
+      "",
+      "Host: https://cs-commerce-students.vercel.app",
+      "Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml"
+    ],
+    "adminMentioned": false,
+    "disallow": [
+      "Disallow: /dashboard",
+      "Disallow: /auth/",
+      "Disallow: /login",
+      "Disallow: /signup",
+      "Disallow: /forgot-password",
+      "Disallow: /reset-password"
+    ],
+    "sitemapLine": "Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml"
+  },
+  "sitemap": {
+    "entries": 207,
+    "hasOldEconomics": false,
+    "hasEconomicsPapers": true,
+    "hasAdmin": [],
+    "hasNewLibraries": [
+      {
+        "slug": "entrepreneurship",
+        "count": 15
+      },
+      {
+        "slug": "informatics-practices",
+        "count": 31
+      },
+      {
+        "slug": "introductory-macroeconomics",
+        "count": 7
+      },
+      {
+        "slug": "indian-economic-development",
+        "count": 10
+      }
+    ],
+    "hasNewChapters": [
+      {
+        "needle": "/classes/11/subjects/informatics-practices/chapters/",
+        "count": 15
+      },
+      {
+        "needle": "/classes/12/subjects/entrepreneurship/chapters/",
+        "count": 6
+      },
+      {
+        "needle": "/classes/12/subjects/introductory-macroeconomics/chapters/",
+        "count": 6
+      },
+      {
+        "needle": "/classes/12/subjects/indian-economic-development/chapters/",
+        "count": 9
+      }
+    ],
+    "hasUnpublishedIp12": false,
+    "hasAuthPages": [
+      "https://cs-commerce-students.vercel.app/login",
+      "https://cs-commerce-students.vercel.app/signup"
+    ]
+  },
+  "copy": {
+    "home": {
+      "h1": "Notes for Class 11 and 12 commerce",
+      "paragraph": "Accountancy, Business Studies, Economics, English Core, Information Technology, Entrepreneurship and Informatics Practices, chapter by chapter. Each chapter has notes, a quick revision sheet, MCQs, short and long answers and a practice test.",
+      "paragraphMatches": true,
+      "heroChildCount": 4,
+      "heroLinkInfo": [
+        {
+          "name": "Browse Class 11 notes",
+          "href": "/classes/11"
+        },
+        {
+          "name": "Browse Class 12 notes",
+          "href": "/classes/12"
+        }
+      ],
+      "primaryButtonsInMain": 1,
+      "cards": [
+        {
+          "href": "/classes/11",
+          "text": "Class 11 Open →"
+        },
+        {
+          "href": "/classes/12",
+          "text": "Class 12 Open →"
+        }
+      ],
+      "mainLinks": 4,
+      "removedPhrases": [],
+      "hasEmDash": false,
+      "hasExclamation": false,
+      "badgeCount": 0,
+      "startHereCount": 0,
+      "headerCtrlK": 0
+    },
+    "footer": {
+      "images": 0,
+      "text": "CS Commerce Students Library Class 11 Class 12 PYQs Account Sign up Log in Dashboard © 2026 CS, Commerce Students. Not affiliated with CBSE.",
+      "linkCount": 6,
+      "libraryLinks": [
+        "Class 11",
+        "Class 12",
+        "PYQs"
+      ],
+      "libraryHrefs": [
+        "/classes/11",
+        "/classes/12",
+        "/classes/12/papers"
+      ],
+      "accountLinks": [
+        "Sign up",
+        "Log in",
+        "Dashboard"
+      ],
+      "accountHrefs": [
+        "/signup",
+        "/login",
+        "/dashboard"
+      ],
+      "hasCopyright": true,
+      "removedLinks": []
+    },
+    "classPages": [
+      {
+        "cls": "11",
+        "h1": "Class 11",
+        "paragraphs": 0,
+        "subjectCards": 7,
+        "expectedSubjects": 7,
+        "names": [
+          {
+            "text": "Accountancy →",
+            "href": "/classes/11/subjects/accountancy"
+          },
+          {
+            "text": "Business Studies →",
+            "href": "/classes/11/subjects/business-studies"
+          },
+          {
+            "text": "Economics →",
+            "href": "/classes/11/subjects/economics"
+          },
+          {
+            "text": "English Core →",
+            "href": "/classes/11/subjects/english-core"
+          },
+          {
+            "text": "Entrepreneurship →",
+            "href": "/classes/11/subjects/entrepreneurship"
+          },
+          {
+            "text": "Informatics Practices →",
+            "href": "/classes/11/subjects/informatics-practices"
+          },
+          {
+            "text": "Information Technology →",
+            "href": "/classes/11/subjects/information-technology"
+          }
+        ],
+        "removedPhrases": [],
+        "eyebrowCount": 0,
+        "primaryButtons": 0
+      },
+      {
+        "cls": "12",
+        "h1": "Class 12",
+        "paragraphs": 0,
+        "subjectCards": 8,
+        "expectedSubjects": 8,
+        "names": [
+          {
+            "text": "Accountancy →",
+            "href": "/classes/12/subjects/accountancy"
+          },
+          {
+            "text": "Business Studies →",
+            "href": "/classes/12/subjects/business-studies"
+          },
+          {
+            "text": "Introductory Macroeconomics →",
+            "href": "/classes/12/subjects/introductory-macroeconomics"
+          },
+          {
+            "text": "Indian Economic Development →",
+            "href": "/classes/12/subjects/indian-economic-development"
+          },
+          {
+            "text": "English Core →",
+            "href": "/classes/12/subjects/english-core"
+          },
+          {
+            "text": "Entrepreneurship →",
+            "href": "/classes/12/subjects/entrepreneurship"
+          },
+          {
+            "text": "Informatics Practices →",
+            "href": "/classes/12/subjects/informatics-practices"
+          },
+          {
+            "text": "Information Technology →",
+            "href": "/classes/12/subjects/information-technology"
+          }
+        ],
+        "removedPhrases": [],
+        "eyebrowCount": 0,
+        "primaryButtons": 0
+      }
+    ],
+    "pyqs": {
+      "h1": "PYQs",
+      "title": "PYQs | Class 12 question papers with worked answers | CS",
+      "cards": [
+        {
+          "href": "/classes/12/subjects/accountancy/papers",
+          "text": "Accountancy →",
+          "svgCount": 0
+        },
+        {
+          "href": "/classes/12/subjects/business-studies/papers",
+          "text": "Business Studies →",
+          "svgCount": 0
+        },
+        {
+          "href": "/classes/12/subjects/economics/papers",
+          "text": "Economics →",
+          "svgCount": 0
+        },
+        {
+          "href": "/classes/12/subjects/english-core/papers",
+          "text": "English Core →",
+          "svgCount": 0
+        },
+        {
+          "href": "/classes/12/subjects/information-technology/papers",
+          "text": "Information Technology →",
+          "svgCount": 0
+        }
+      ],
+      "paragraphs": 0,
+      "hasIndexCard": 0,
+      "strayText": [],
+      "fileRows": 0,
+      "class11Links": 0,
+      "eyebrowCount": 0,
+      "primaryButtons": 0
+    },
+    "paperSubject": {
+      "h1": "Accountancy PYQs",
+      "yearHeadings": [
+        "2026",
+        "2025",
+        "2024",
+        "2023"
+      ],
+      "hasIndexText": false,
+      "indexCards": 0,
+      "years": [
+        {
+          "year": "2026",
+          "rows": [
+            {
+              "name": "Accountancy 2026 - Question Paper.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 73.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            },
+            {
+              "name": "Accountancy 2026 - Worked Answers.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 74.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            }
+          ]
+        },
+        {
+          "year": "2025",
+          "rows": [
+            {
+              "name": "Accountancy 2025 - Question Paper.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 73.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            },
+            {
+              "name": "Accountancy 2025 Compartment - Question Paper.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 74.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            },
+            {
+              "name": "Accountancy 2025 - Answers.pdf",
+              "labelCount": 1,
+              "label": "Worked Answers",
+              "rowHeight": 83.390625,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            }
+          ]
+        },
+        {
+          "year": "2024",
+          "rows": [
+            {
+              "name": "Accountancy 2024 - Question Paper.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 73.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            },
+            {
+              "name": "Accountancy 2024 - Worked Answers.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 74.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            }
+          ]
+        },
+        {
+          "year": "2023",
+          "rows": [
+            {
+              "name": "Accountancy 2023 - Question Paper.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 73.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            },
+            {
+              "name": "Accountancy 2023 - Worked Answers.pdf",
+              "labelCount": 0,
+              "label": "",
+              "rowHeight": 74.59375,
+              "btnHeight": 48,
+              "downloadRightGap": 20
+            }
+          ]
+        }
+      ],
+      "expectedYears": [
+        "2026",
+        "2025",
+        "2024",
+        "2023"
+      ]
+    },
+    "scan": [],
+    "eyebrow": [
+      {
+        "path": "/",
+        "count": 0
+      },
+      {
+        "path": "/classes/11",
+        "count": 0
+      },
+      {
+        "path": "/classes/12",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/accountancy",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/economics",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/entrepreneurship",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/informatics-practices",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/information-technology",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/accountancy",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/entrepreneurship",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/informatics-practices",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/introductory-macroeconomics",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/indian-economic-development",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/papers",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/accountancy/papers",
+        "count": 0
+      },
+      {
+        "path": "/search",
+        "count": 0
+      },
+      {
+        "path": "/login",
+        "count": 0
+      },
+      {
+        "path": "/signup",
+        "count": 0
+      },
+      {
+        "path": "/forgot-password",
+        "count": 0
+      },
+      {
+        "path": "/reset-password",
+        "count": 0
+      }
+    ],
+    "primaryButtons": [
+      {
+        "path": "/",
+        "count": 1
+      },
+      {
+        "path": "/classes/11",
+        "count": 0
+      },
+      {
+        "path": "/classes/12",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/accountancy",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/economics",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/entrepreneurship",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/informatics-practices",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/information-technology",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/accountancy",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/entrepreneurship",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/informatics-practices",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/introductory-macroeconomics",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/indian-economic-development",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+        "count": 0
+      },
+      {
+        "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/papers",
+        "count": 0
+      },
+      {
+        "path": "/classes/12/subjects/accountancy/papers",
+        "count": 0
+      },
+      {
+        "path": "/search",
+        "count": 0
+      },
+      {
+        "path": "/login",
+        "count": 1
+      },
+      {
+        "path": "/signup",
+        "count": 1
+      },
+      {
+        "path": "/forgot-password",
+        "count": 1
+      },
+      {
+        "path": "/reset-password",
+        "count": 1
+      }
+    ]
+  },
+  "libraries": [
+    {
+      "cls": "11",
+      "slug": "accountancy",
+      "path": "/classes/11/subjects/accountancy",
+      "chapters": 15,
+      "manifestChapters": 15,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/accountancy/chapters/introduction-to-accounting"
+    },
+    {
+      "cls": "11",
+      "slug": "business-studies",
+      "path": "/classes/11/subjects/business-studies",
+      "chapters": 11,
+      "manifestChapters": 11,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/business-studies/chapters/business-trade-and-commerce"
+    },
+    {
+      "cls": "11",
+      "slug": "economics",
+      "path": "/classes/11/subjects/economics",
+      "chapters": 13,
+      "manifestChapters": 13,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": true,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/economics/chapters/statistics-for-economics-introduction"
+    },
+    {
+      "cls": "11",
+      "slug": "english-core",
+      "path": "/classes/11/subjects/english-core",
+      "chapters": 16,
+      "manifestChapters": 16,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/english-core/chapters/the-portrait-of-a-lady"
+    },
+    {
+      "cls": "11",
+      "slug": "entrepreneurship",
+      "path": "/classes/11/subjects/entrepreneurship",
+      "chapters": 7,
+      "manifestChapters": 7,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions"
+    },
+    {
+      "cls": "11",
+      "slug": "informatics-practices",
+      "path": "/classes/11/subjects/informatics-practices",
+      "chapters": 15,
+      "manifestChapters": 15,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/informatics-practices/chapters/computer-systems-and-their-components"
+    },
+    {
+      "cls": "11",
+      "slug": "information-technology",
+      "path": "/classes/11/subjects/information-technology",
+      "chapters": 12,
+      "manifestChapters": 12,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/11/subjects/information-technology/chapters/computer-organization-and-operating-system"
+    },
+    {
+      "cls": "12",
+      "slug": "accountancy",
+      "path": "/classes/12/subjects/accountancy",
+      "chapters": 14,
+      "manifestChapters": 14,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/accountancy/chapters/partnership-basic-concepts"
+    },
+    {
+      "cls": "12",
+      "slug": "business-studies",
+      "path": "/classes/12/subjects/business-studies",
+      "chapters": 12,
+      "manifestChapters": 12,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/business-studies/chapters/nature-and-significance-of-management"
+    },
+    {
+      "cls": "12",
+      "slug": "introductory-macroeconomics",
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "chapters": 6,
+      "manifestChapters": 6,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/introductory-macroeconomics/chapters/introduction-to-macroeconomics"
+    },
+    {
+      "cls": "12",
+      "slug": "indian-economic-development",
+      "path": "/classes/12/subjects/indian-economic-development",
+      "chapters": 9,
+      "manifestChapters": 9,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/indian-economic-development/chapters/indian-economy-on-the-eve-of-independence"
+    },
+    {
+      "cls": "12",
+      "slug": "english-core",
+      "path": "/classes/12/subjects/english-core",
+      "chapters": 22,
+      "manifestChapters": 22,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/english-core/chapters/the-last-lesson"
+    },
+    {
+      "cls": "12",
+      "slug": "entrepreneurship",
+      "path": "/classes/12/subjects/entrepreneurship",
+      "chapters": 6,
+      "manifestChapters": 6,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/entrepreneurship/chapters/entrepreneurial-opportunities"
+    },
+    {
+      "cls": "12",
+      "slug": "informatics-practices",
+      "path": "/classes/12/subjects/informatics-practices",
+      "chapters": 14,
+      "manifestChapters": 14,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/informatics-practices/chapters/python-libraries-and-series"
+    },
+    {
+      "cls": "12",
+      "slug": "information-technology",
+      "path": "/classes/12/subjects/information-technology",
+      "chapters": 8,
+      "manifestChapters": 8,
+      "namesMatch": true,
+      "linksAreChapterRowsOnly": true,
+      "paragraphs": 0,
+      "hasIndexMention": false,
+      "hasIndexHref": false,
+      "hasShortfallNote": false,
+      "firstHref": "/classes/12/subjects/information-technology/chapters/database-management-and-sql"
     }
   ],
   "search": {
-    "brsNoResults": true,
-    "bothClassLinks": true,
-    "foundHeading": true,
-    "paletteOpened": true,
-    "paletteFound": true
+    "idle": {
+      "class11Chip": true,
+      "class12Chip": true,
+      "heading": true,
+      "browse11": "/classes/11",
+      "browse12": "/classes/12"
+    },
+    "brs": {
+      "noResultsHeading": true,
+      "emptyCopy": true,
+      "brsChapterLinks": 0
+    },
+    "bank": {
+      "class11": true,
+      "class12": true,
+      "accountancy": 2,
+      "mcqs": true,
+      "chapterChip": true,
+      "headlineCount": true,
+      "resultRow": "Class 11 | Accountancy Bank Reconciliation Statement Bank Reconciliation Statement - Notes.pdf Download Bank Reconciliation Statement - Quick Revision.pdf Download Bank Reconciliation Statement - Definitions.pdf Download Bank Reconciliation Statement - MCQs.pdf Download Bank Reconciliation Statement - Short Answers.pdf Download Bank Reconciliation Statement - Long Answers.pdf Download Bank Reconciliation Statement - Practice Test.pdf Download",
+      "downloadNotes": true
+    },
+    "filtered": {
+      "class11Pressed": "true",
+      "mcqsPressed": "true",
+      "mcqDownloadVisible": true,
+      "notesDownloadGone": true,
+      "chapterChipAfterFilter": true
+    },
+    "cleared": {
+      "queryKept": "bank reconciliation",
+      "class11Unpressed": "false"
+    },
+    "qr": {
+      "heading": true,
+      "quickRevisionDownload": true
+    },
+    "mb": {
+      "heading": true,
+      "chapterChip": false
+    },
+    "empty": {
+      "heading": true,
+      "copy": true
+    }
   },
-  "preview": {
-    "pdfRequestsBeforePreview": 0,
-    "pdfRequestsAfterPreview": 1,
-    "chapterHtmlBytes": 70826,
-    "inlineXFO": "SAMEORIGIN",
-    "inlineCSPFrame": true,
-    "downloadXFO": "DENY",
-    "downloadDisposition": "attachment; filename=\"Bank Reconciliation Statement - Notes.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20Notes.pdf"
+  "palette": {
+    "opened": true,
+    "foundChapter": true,
+    "foundSubject": true,
+    "closedWithEscape": true
   },
   "keyboard": {
-    "focusedVia": "keyboard focus() then Enter (no pointer click)",
-    "suggested": "Bank Reconciliation Statement - Notes.pdf",
-    "bytes": 494694,
-    "expectedBytes": 494694,
-    "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2",
-    "expectedSha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+    "focusReachedByTab": {
+      "href": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes",
+      "download": "",
+      "text": "Download",
+      "outlineStyle": "solid",
+      "outlineWidth": 3
+    },
+    "saved": {
+      "suggested": "Bank Reconciliation Statement - Notes.pdf",
+      "bytes": 494694,
+      "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+    },
+    "expected": {
+      "filename": "Bank Reconciliation Statement - Notes.pdf",
+      "bytes": 494694,
+      "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+    }
   },
+  "newTabs": [
+    {
+      "label": "phone chapter: Notes",
+      "device": "desktop",
+      "startPath": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "search": null,
+      "linkInfo": {
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "href": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Bank Reconciliation Statement - Notes.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20Notes.pdf",
+        "ct": "application/pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Bank Reconciliation Statement - Notes.pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+      },
+      "expected": {
+        "filename": "Bank Reconciliation Statement - Notes.pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+      }
+    },
+    {
+      "label": "phone search: MCQs",
+      "device": "desktop",
+      "startPath": "/search",
+      "search": "bank reconciliation",
+      "linkInfo": {
+        "text": "Bank Reconciliation Statement - MCQs.pdf",
+        "href": "/api/notes/c11-accountancy-bank-reconciliation-statement-mcqs?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c11-accountancy-bank-reconciliation-statement-mcqs?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Bank Reconciliation Statement - MCQs.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20MCQs.pdf",
+        "ct": "application/pdf",
+        "bytes": 1106881,
+        "sha256": "8987818cb1609de6b99f77720795e4092b740119ad90dd2b6662e1988ce2ff63",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Bank Reconciliation Statement - MCQs.pdf",
+        "bytes": 1106881,
+        "sha256": "8987818cb1609de6b99f77720795e4092b740119ad90dd2b6662e1988ce2ff63"
+      },
+      "expected": {
+        "filename": "Bank Reconciliation Statement - MCQs.pdf",
+        "bytes": 1106881,
+        "sha256": "8987818cb1609de6b99f77720795e4092b740119ad90dd2b6662e1988ce2ff63"
+      }
+    },
+    {
+      "label": "phone PYQs: Accountancy 2026 Question Paper",
+      "device": "desktop",
+      "startPath": "/classes/12/subjects/accountancy/papers",
+      "search": null,
+      "linkInfo": {
+        "text": "Accountancy 2026 - Question Paper.pdf",
+        "href": "/api/notes/c12-papers-accountancy-2026-question-paper?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c12-papers-accountancy-2026-question-paper?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Accountancy 2026 - Question Paper.pdf\"; filename*=UTF-8''Accountancy%202026%20-%20Question%20Paper.pdf",
+        "ct": "application/pdf",
+        "bytes": 99684,
+        "sha256": "d133f4756cf5dc1c5d09da88ed3b8ec2eb8898c7d41ec6fa40e0ce04a85b00c1",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Accountancy 2026 - Question Paper.pdf",
+        "bytes": 99684,
+        "sha256": "d133f4756cf5dc1c5d09da88ed3b8ec2eb8898c7d41ec6fa40e0ce04a85b00c1"
+      },
+      "expected": {
+        "filename": "Accountancy 2026 - Question Paper.pdf",
+        "bytes": 99684,
+        "sha256": "d133f4756cf5dc1c5d09da88ed3b8ec2eb8898c7d41ec6fa40e0ce04a85b00c1"
+      }
+    },
+    {
+      "label": "desktop chapter: Notes",
+      "device": "desktop",
+      "startPath": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "search": null,
+      "linkInfo": {
+        "text": "Bank Reconciliation Statement - Notes.pdf",
+        "href": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c11-accountancy-bank-reconciliation-statement-notes?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Bank Reconciliation Statement - Notes.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20Notes.pdf",
+        "ct": "application/pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Bank Reconciliation Statement - Notes.pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+      },
+      "expected": {
+        "filename": "Bank Reconciliation Statement - Notes.pdf",
+        "bytes": 494694,
+        "sha256": "967d875bb717210c04944d97d584ea208ae716e4066695b6ee2fbb2db71e5fd2"
+      }
+    },
+    {
+      "label": "desktop search: Quick Revision",
+      "device": "desktop",
+      "startPath": "/search",
+      "search": "quick revision",
+      "linkInfo": {
+        "text": "Bank Reconciliation Statement - Quick Revision.pdf",
+        "href": "/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c11-accountancy-bank-reconciliation-statement-quick-revision?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Bank Reconciliation Statement - Quick Revision.pdf\"; filename*=UTF-8''Bank%20Reconciliation%20Statement%20-%20Quick%20Revision.pdf",
+        "ct": "application/pdf",
+        "bytes": 307017,
+        "sha256": "415ed1444bb23f3ec535e0909c6d6ba7352ea64fd39ec83e22d97f650252bebd",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Bank Reconciliation Statement - Quick Revision.pdf",
+        "bytes": 307017,
+        "sha256": "415ed1444bb23f3ec535e0909c6d6ba7352ea64fd39ec83e22d97f650252bebd"
+      },
+      "expected": {
+        "filename": "Bank Reconciliation Statement - Quick Revision.pdf",
+        "bytes": 307017,
+        "sha256": "415ed1444bb23f3ec535e0909c6d6ba7352ea64fd39ec83e22d97f650252bebd"
+      }
+    },
+    {
+      "label": "desktop PYQs: Accountancy 2026 Worked Answers",
+      "device": "desktop",
+      "startPath": "/classes/12/subjects/accountancy/papers",
+      "search": null,
+      "linkInfo": {
+        "text": "Accountancy 2026 - Worked Answers.pdf",
+        "href": "/api/notes/c12-papers-accountancy-2026-worked-answers?inline=1",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "popupUrl": "https://cs-commerce-students.vercel.app/api/notes/c12-papers-accountancy-2026-worked-answers?inline=1",
+      "popupUrlOk": true,
+      "autoDownloads": [],
+      "inlineResp": {
+        "status": 200
+      },
+      "direct": {
+        "status": 200,
+        "cd": "inline; filename=\"Accountancy 2026 - Worked Answers.pdf\"; filename*=UTF-8''Accountancy%202026%20-%20Worked%20Answers.pdf",
+        "ct": "application/pdf",
+        "bytes": 145914,
+        "sha256": "a2775123a6a8f3c55040965e8ae95c60571d91418b1e26eb3540021a85123812",
+        "params": "SAMEORIGIN"
+      },
+      "viewerFound": true,
+      "saveClicked": {
+        "clicked": true,
+        "tag": "cr-icon-button",
+        "id": "save",
+        "label": "Download"
+      },
+      "viewerDownload": {
+        "suggested": "Accountancy 2026 - Worked Answers.pdf",
+        "bytes": 145914,
+        "sha256": "a2775123a6a8f3c55040965e8ae95c60571d91418b1e26eb3540021a85123812"
+      },
+      "expected": {
+        "filename": "Accountancy 2026 - Worked Answers.pdf",
+        "bytes": 145914,
+        "sha256": "a2775123a6a8f3c55040965e8ae95c60571d91418b1e26eb3540021a85123812"
+      }
+    }
+  ],
+  "missingFile": {
+    "status": 404,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "The file could not be found.",
+    "startsWithPdf": false
+  },
+  "signedOutAccess": [
+    {
+      "path": "/",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/accountancy",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/economics",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/entrepreneurship",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/informatics-practices",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/information-technology",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/accountancy",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/entrepreneurship",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/informatics-practices",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/introductory-macroeconomics",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/indian-economic-development",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/11/subjects/entrepreneurship/chapters/entrepreneurship-concept-and-functions",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/papers",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/classes/12/subjects/accountancy/papers",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/search",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/signup",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/forgot-password",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/reset-password",
+      "status": 200,
+      "redirect": null
+    },
+    {
+      "path": "/api/notes/c11-accountancy-bank-reconciliation-statement-notes",
+      "status": 200,
+      "bytes": 494694
+    }
+  ],
   "summary": {
-    "allOk": true,
-    "axePagesScanned": 24,
+    "allOk": false,
+    "axePagesScanned": 44,
     "axePagesWithViolations": 0,
     "maxOverflowPx": 0,
+    "menuOk": false,
+    "chapterOk": true,
+    "econOk": true,
+    "chRedirOk": true,
+    "legacyOk": true,
     "notFoundAll404": true,
-    "keyboardOk": true,
+    "robotsOk": true,
+    "sitemapOk": false,
+    "homeOk": true,
+    "footerOk": true,
+    "classOk": true,
+    "pyqsOk": true,
+    "paperOk": true,
+    "scanOk": true,
+    "eyebrowOk": true,
+    "primaryOk": true,
+    "libsOk": false,
     "searchOk": true,
-    "previewOk": true,
-    "menuOk": true
+    "paletteOk": true,
+    "kbOk": true,
+    "newTabsOk": true,
+    "missingOk": true,
+    "signedOutOk": true
   }
 }

@@ -45,7 +45,6 @@ function subject(cls: string, slug: string) {
 
 const sha256 = (buf: Uint8Array) => createHash("sha256").update(buf).digest("hex");
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
-const decodeHtml = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
 const BRS = subject("11", "accountancy").chapters.find((c) => c.slug === "bank-reconciliation-statement")!;
 const BRS_PATH = "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement";
