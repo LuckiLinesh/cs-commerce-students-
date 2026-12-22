@@ -1,6 +1,6 @@
 {
   "site": "https://cs-commerce-students.vercel.app",
-  "generatedAt": "Tue, 22 Dec 2026 09:29:46 GMT",
+  "generatedAt": "Tue, 22 Dec 2026 09:45:02 GMT",
   "axe": [
     {
       "path": "/",
@@ -869,7 +869,7 @@
     "sitemapLine": "Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml"
   },
   "sitemap": {
-    "entries": 207,
+    "entries": 205,
     "hasOldEconomics": false,
     "hasEconomicsPapers": true,
     "hasAdmin": [],
@@ -910,10 +910,7 @@
       }
     ],
     "hasUnpublishedIp12": false,
-    "hasAuthPages": [
-      "https://cs-commerce-students.vercel.app/login",
-      "https://cs-commerce-students.vercel.app/signup"
-    ]
+    "hasAuthPages": []
   },
   "copy": {
     "home": {
@@ -1432,7 +1429,7 @@
       "namesMatch": true,
       "linksAreChapterRowsOnly": true,
       "paragraphs": 0,
-      "hasIndexMention": true,
+      "hasIndexMention": false,
       "hasIndexHref": false,
       "hasShortfallNote": false,
       "firstHref": "/classes/11/subjects/economics/chapters/statistics-for-economics-introduction"
@@ -2062,18 +2059,18 @@
     }
   ],
   "summary": {
-    "allOk": false,
+    "allOk": true,
     "axePagesScanned": 44,
     "axePagesWithViolations": 0,
     "maxOverflowPx": 0,
-    "menuOk": false,
+    "menuOk": true,
     "chapterOk": true,
     "econOk": true,
     "chRedirOk": true,
     "legacyOk": true,
     "notFoundAll404": true,
     "robotsOk": true,
-    "sitemapOk": false,
+    "sitemapOk": true,
     "homeOk": true,
     "footerOk": true,
     "classOk": true,
@@ -2082,7 +2079,7 @@
     "scanOk": true,
     "eyebrowOk": true,
     "primaryOk": true,
-    "libsOk": false,
+    "libsOk": true,
     "searchOk": true,
     "paletteOk": true,
     "kbOk": true,

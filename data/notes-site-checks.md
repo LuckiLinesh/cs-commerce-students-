@@ -1,8 +1,8 @@
 # Deployed site checks (non-download)
 
-Generated Tue, 22 Dec 2026 09:29:46 GMT against https://cs-commerce-students.vercel.app. Output of `scripts/notes/verify-live.mjs`; do not edit by hand.
+Generated Tue, 22 Dec 2026 09:45:02 GMT against https://cs-commerce-students.vercel.app. Output of `scripts/notes/verify-live.mjs`; do not edit by hand.
 
-Overall: **FAIL**
+Overall: **PASS**
 
 ## Accessibility (axe, WCAG 2.0/2.1/2.2 A+AA)
 
@@ -15,7 +15,7 @@ Overall: **FAIL**
 
 - Measurements: 66; largest sideways scroll: **0 px** (PASS)
 - Mobile menu at 360 px: expanded before=false, open=true (visible true), closed=false (removed true); links: Class 11=ok, Class 12=ok, PYQs=ok, Search=ok, Dashboard=ok
-- Chapter row at 360 px: height **106 px**, name font **18 px**; Download button **110 x 48 px**, same row as name: true, right edge 327 vs row right edge 343 -> FAIL
+- Chapter row at 360 px: height **106 px**, name font **18 px**; Download button **110 x 48 px**, same row as name: true, right edge 327 vs row right edge 343 -> PASS
 
 ## Chapter page (BRS, desktop)
 
@@ -89,7 +89,7 @@ Host: https://cs-commerce-students.vercel.app
 Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml
 ```
 - robots mentions admin: false; Disallow lines: Disallow: /dashboard, Disallow: /auth/, Disallow: /login, Disallow: /signup, Disallow: /forgot-password, Disallow: /reset-password
-- sitemap entries: **207**; old `/classes/12/subjects/economics`: absent; `/classes/12/subjects/economics/papers`: present; admin entries: []; unpublished IP-12 chapter: absent; auth/dashboard pages: ["https://cs-commerce-students.vercel.app/login","https://cs-commerce-students.vercel.app/signup"]
+- sitemap entries: **205**; old `/classes/12/subjects/economics`: absent; `/classes/12/subjects/economics/papers`: present; admin entries: []; unpublished IP-12 chapter: absent; auth/dashboard pages: []
 - New library sitemap URLs: entrepreneurship=15, informatics-practices=31, introductory-macroeconomics=7, indian-economic-development=10
 - New chapter URLs in sitemap: informatics-practices/chapters=15, entrepreneurship/chapters=6, introductory-macroeconomics/chapters=6, indian-economic-development/chapters=9
 
@@ -110,7 +110,7 @@ Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 11 | accountancy | 15 | 15 | true | true | 0 | false | false | false |
 | 11 | business-studies | 11 | 11 | true | true | 0 | false | false | false |
-| 11 | economics | 13 | 13 | true | true | 0 | true | false | false |
+| 11 | economics | 13 | 13 | true | true | 0 | false | false | false |
 | 11 | english-core | 16 | 16 | true | true | 0 | false | false | false |
 | 11 | entrepreneurship | 7 | 7 | true | true | 0 | false | false | false |
 | 11 | informatics-practices | 15 | 15 | true | true | 0 | false | false | false |
@@ -124,7 +124,7 @@ Sitemap: https://cs-commerce-students.vercel.app/sitemap.xml
 | 12 | informatics-practices | 14 | 14 | true | true | 0 | false | false | false |
 | 12 | information-technology | 8 | 8 | true | true | 0 | false | false | false |
 
-All libraries ok: **FAIL**
+All libraries ok: **PASS**
 
 ## Search and Ctrl+K palette
 
@@ -164,14 +164,14 @@ All libraries ok: **FAIL**
 - axePagesScanned=44
 - axePagesWithViolations=0
 - maxOverflowPx=0
-- FAIL menuOk
+- PASS menuOk
 - PASS chapterOk
 - PASS econOk
 - PASS chRedirOk
 - PASS legacyOk
 - PASS notFoundAll404
 - PASS robotsOk
-- FAIL sitemapOk
+- PASS sitemapOk
 - PASS homeOk
 - PASS footerOk
 - PASS classOk
@@ -180,7 +180,7 @@ All libraries ok: **FAIL**
 - PASS scanOk
 - PASS eyebrowOk
 - PASS primaryOk
-- FAIL libsOk
+- PASS libsOk
 - PASS searchOk
 - PASS paletteOk
 - PASS kbOk
