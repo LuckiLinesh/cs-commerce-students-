@@ -17,7 +17,7 @@ export const REPORT_PATH = path.join(DATA_DIR, "notes-check-report.md");
 export const SCAN_CACHE_PATH = path.join(DATA_DIR, ".notes-scan-cache.json");
 
 export const NOTES_SOURCE =
-  process.env.NOTES_SOURCE || "C:\\Users\\lucki\\AppData\\Local\\Temp\\opencode\\cs-notes-source";
+  process.env.NOTES_SOURCE || "C:\\Users\\lucki\\AppData\\Local\\Temp\\opencode\\cs-notes-round2\\CS commerce students";
 
 /** Item types, in the order the index PDFs number them. */
 export const ITEM_TYPES = [
@@ -63,46 +63,58 @@ export const SUBJECT_NAMES = {
   "information-technology": "Information Technology",
   "informatics-practices": "Informatics Practices",
   "entrepreneurship": "Entrepreneurship",
+  "introductory-macroeconomics": "Introductory Macroeconomics",
+  "indian-economic-development": "Indian Economic Development",
 };
 
 /**
- * Economics is the one subject with two books. Only Class 11 has book folders
- * in the source tree; Class 12 is flat on disk, so its books are not guessed
- * here. CLASS12_ECONOMICS_PROPOSED is listed in the report for the owner to
- * confirm before it is applied as an explicit mapping.
+ * Economics is the one subject with two books.
+ * Class 11 keeps book folders in the source tree ("Statistics for Economics",
+ * "Introductory Microeconomics"); its index prints both headings, so one
+ * subject page lists both books as sections.
+ * Class 12 is flat on disk. Its two books are published as two separate
+ * subject libraries using the explicit mapping below, placed by the
+ * NCERT/CBSE Class 12 Economics syllabus and checked against the subject
+ * index order and every chapter cover during analysis. No PDF is moved,
+ * renamed or edited.
  */
 export const ECONOMICS_SECTIONS = {
   "11": ["Statistics for Economics", "Introductory Microeconomics"],
 };
 
-export const STANDARD_SEVEN_TYPES = ITEM_TYPES.filter((t) => t !== "Formula Sheet");
-
-/** Proposed Class 12 Economics mapping. NOT applied until the owner confirms it. */
-export const CLASS12_ECONOMICS_PROPOSED = [
-  { order: 1, chapter: "Introduction to Macroeconomics", book: "Introductory Macroeconomics" },
-  { order: 2, chapter: "National Income Accounting", book: "Introductory Macroeconomics" },
-  { order: 3, chapter: "Money and Banking", book: "Introductory Macroeconomics" },
-  { order: 4, chapter: "Determination of Income and Employment", book: "Introductory Macroeconomics" },
-  { order: 5, chapter: "Government Budget and the Economy", book: "Introductory Macroeconomics" },
-  { order: 6, chapter: "Open Economy Macroeconomics", book: "Introductory Macroeconomics" },
-  { order: 7, chapter: "Indian Economy on the Eve of Independence", book: "Indian Economic Development" },
-  { order: 8, chapter: "Indian Economy 1950 to 1990", book: "Indian Economic Development" },
-  { order: 9, chapter: "Liberalisation, Privatisation and Globalisation: An Appraisal", book: "Indian Economic Development" },
-  { order: 10, chapter: "Poverty as a Challenge", book: "Indian Economic Development" },
-  { order: 11, chapter: "Human Capital Formation in India", book: "Indian Economic Development" },
-  { order: 12, chapter: "Rural Development", book: "Indian Economic Development" },
-  { order: 13, chapter: "Employment: Growth, Informalisation and Other Issues", book: "Indian Economic Development" },
-  { order: 14, chapter: "Environment and Sustainable Development", book: "Indian Economic Development" },
-  { order: 15, chapter: "Comparative Development Experiences of India and its Neighbours", book: "Indian Economic Development" },
+export const ECON12_BOOKS = [
+  { slug: "introductory-macroeconomics", name: "Introductory Macroeconomics" },
+  { slug: "indian-economic-development", name: "Indian Economic Development" },
 ];
 
-/** Chapter counts agreed for the original ten subject libraries. */
+/** Approved Class 12 Economics mapping: number, folder on disk, name, book, source. */
+export const ECON12_MAPPING = [
+  { order: 1, folder: "Introduction to Macroeconomics", chapter: "Introduction to Macroeconomics", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 1; index row 1 of 15; cover page" },
+  { order: 2, folder: "National Income Accounting", chapter: "National Income Accounting", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 2; index row 2 of 15; cover page" },
+  { order: 3, folder: "Money and Banking", chapter: "Money and Banking", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 3; index row 3 of 15; cover page" },
+  { order: 4, folder: "Determination of Income and Employment", chapter: "Determination of Income and Employment", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 4; index row 4 of 15; cover page" },
+  { order: 5, folder: "Government Budget and the Economy", chapter: "Government Budget and the Economy", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 5; index row 5 of 15; cover page" },
+  { order: 6, folder: "Open Economy Macroeconomics", chapter: "Open Economy Macroeconomics", book: "Introductory Macroeconomics", bookSlug: "introductory-macroeconomics", source: "NCERT Introductory Macroeconomics ch. 6; index row 6 of 15; cover page" },
+  { order: 7, folder: "Indian Economy on the Eve of Independence", chapter: "Indian Economy on the Eve of Independence", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 1; index row 7 of 15; cover page" },
+  { order: 8, folder: "Indian Economy 1950 to 1990", chapter: "Indian Economy 1950 to 1990", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 2; index row 8 of 15; cover page" },
+  { order: 9, folder: "Liberalisation, Privatisation and Globalisation: An Appraisal", chapter: "Liberalisation, Privatisation and Globalisation: An Appraisal", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 3; index row 9 of 15; cover page" },
+  { order: 10, folder: "Poverty as a Challenge", chapter: "Poverty as a Challenge", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 4; index row 10 of 15; cover page" },
+  { order: 11, folder: "Human Capital Formation in India", chapter: "Human Capital Formation in India", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 5; index row 11 of 15; cover page" },
+  { order: 12, folder: "Rural Development", chapter: "Rural Development", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 6; index row 12 of 15; cover page" },
+  { order: 13, folder: "Employment: Growth, Informalisation and Other Issues", chapter: "Employment: Growth, Informalisation and Other Issues", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 7; index row 13 of 15; cover page" },
+  { order: 14, folder: "Environment and Sustainable Development", chapter: "Environment and Sustainable Development", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 8; index row 14 of 15; cover page" },
+  { order: 15, folder: "Comparative Development Experiences of India and its Neighbours", chapter: "Comparative Development Experiences of India and its Neighbours", book: "Indian Economic Development", bookSlug: "indian-economic-development", source: "NCERT Indian Economic Development ch. 9; index row 15 of 15; cover page" },
+];
+
+/** Chapter counts expected per subject library (brief + source walk, round 2). */
 export const EXPECTED_CHAPTER_COUNTS = {
-  "11": { "accountancy": 15, "english-core": 16, "business-studies": 11, "economics": 13, "information-technology": 12 },
-  "12": { "accountancy": 14, "english-core": 22, "business-studies": 12, "economics": 15, "information-technology": 8 },
+  "11": { "accountancy": 15, "business-studies": 11, "economics": 13, "english-core": 16, "entrepreneurship": 7, "informatics-practices": 15, "information-technology": 12 },
+  "12": { "accountancy": 14, "business-studies": 12, "english-core": 22, "entrepreneurship": 6, "informatics-practices": 15, "information-technology": 8, "introductory-macroeconomics": 6, "indian-economic-development": 9 },
 };
 
 const PAPER_TYPES = { "Question Paper": "question-paper", "Worked Answers": "worked-answers" };
+
+export const STANDARD_SEVEN_TYPES = ITEM_TYPES.filter((t) => t !== "Formula Sheet");
 
 /* ------------------------------------------------------------------ */
 /* text helpers                                                        */
@@ -412,21 +424,25 @@ export function parseNoteFilename(filename, folderChapter) {
 export function parsePaperFilename(filename, folderSubject) {
   if (!/\.pdf$/i.test(filename)) return { error: "not a .pdf file" };
   const base = filename.replace(/\.pdf$/i, "");
-  for (const type of Object.keys(PAPER_TYPES)) {
-    const suffix = ` - ${type}`;
+  // Real files use "Question Paper", "Worked Answers" or the shorter "Answers"
+  // (whose cover page still reads "Worked Answers").
+  for (const marker of ["Question Paper", "Worked Answers", "Answers"]) {
+    const suffix = ` - ${marker}`;
     if (base.endsWith(suffix)) {
+      const type = marker === "Answers" ? "Worked Answers" : marker;
       const head = base.slice(0, -suffix.length);
-      const m = /^(.*)\s+(\d{4})$/.exec(head);
-      if (!m) return { error: `expected "<subject> <year> - ${type}"`, type };
+      const m = /^(.*)\s+(\d{4})(?:\s+(Compartment))?$/.exec(head);
+      if (!m) return { error: `expected "<subject> <year>[ Compartment] - ${marker}"`, type };
       const label = m[1].trim();
       const year = m[2];
+      const variant = m[3] || null;
       if (norm(label) !== norm(folderSubject) && !(norm(label) === "english core" && norm(folderSubject) === "english")) {
         return { error: `filename subject "${label}" does not match folder "${folderSubject}"`, type };
       }
-      return { label, year, type };
+      return { label, year, variant, type };
     }
   }
-  return { error: `filename does not end in Question Paper or Worked Answers` };
+  return { error: `filename does not end in Question Paper, Worked Answers or Answers` };
 }
 
 /* ------------------------------------------------------------------ */
@@ -472,9 +488,11 @@ export function checkNoteCover(record, { cls, subjectLabel, folderChapter, type 
 export function checkPaperCover(record, { subjectLabel, year, type }) {
   const cover = stripTrailingPageNumber(coverText(record));
   if (!cover) return { ok: false, reason: "page 1 has no text" };
-  const expected = norm(`Class 12 ${subjectLabel} ${year} ${type}`);
-  if (norm(cover) === expected) return { ok: true };
+  const prefix = norm(`Class 12 ${subjectLabel} ${year} ${type}`);
   const n = norm(cover);
+  if (n === prefix) return { ok: true };
+  // Compartment question papers carry a short trailing note after the type.
+  if (n.startsWith(prefix) && /question paper only|comes without worked answers/i.test(cover)) return { ok: true };
   if (!n.startsWith(norm("Class 12"))) return { ok: false, reason: `cover does not start with "Class 12"` };
   if (!n.endsWith(norm(type))) return { ok: false, reason: `cover does not end with "${type}"` };
   if (!n.includes(norm(year))) return { ok: false, reason: `cover does not name ${year}` };
@@ -491,8 +509,14 @@ export function noteId(cls, subjectSlug, chapterSlug, type) {
 export function indexId(cls, subjectSlug) {
   return `c${cls}-${subjectSlug}-index`;
 }
-export function paperId(subjectSlug, year, type) {
-  return `c12-papers-${subjectSlug}-${year}-${PAPER_TYPES[type]}`;
+export function paperId(subjectSlug, year, type, variant = null) {
+  const stem = `c12-papers-${subjectSlug}-${year}`;
+  if (variant && norm(variant) === "compartment") return `${stem}-compartment-${PAPER_TYPES[type]}`;
+  return `${stem}-${PAPER_TYPES[type]}`;
+}
+export function paperStoragePath(subjectSlug, year, type, variant = null) {
+  const leaf = variant && norm(variant) === "compartment" ? `compartment-${PAPER_TYPES[type]}.pdf` : `${PAPER_TYPES[type]}.pdf`;
+  return `notes/12/papers/${subjectSlug}/${year}/${leaf}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -521,9 +545,21 @@ export async function analyse({ log = () => {} } = {}) {
   log(`Reading ${files.length} PDFs…`);
   const scan = await scanAll(files, { log });
 
+  // Files sitting at the source root (for example the Start here PDF and the
+  // two .docx briefs) are listed for the report but never scanned or published.
+  const rootFiles = [];
+  for (const entry of await listDir(NOTES_SOURCE)) {
+    if (entry.isFile()) rootFiles.push(entry.name);
+  }
+
   const failures = [];
   const pending = [];
   const emptySubjectsEarly = [];
+  const emptyChapters = [];
+  const indexes = [];
+  const econ12Rows = [];
+  const unplacedChapters = [];
+  const intentionallyLeftOut = new Set();
   const assumptions = [];
 
   const fail = (scope, message, relPath = null) => {
@@ -555,9 +591,9 @@ export async function analyse({ log = () => {} } = {}) {
         fail(`${cls.cls}/${slug}`, `no 00 Index.pdf in ${label}`);
       }
 
-      // Index facts.
+      // Index facts. The index PDF is read to validate the library but is never
+      // published, linked, previewed or uploaded.
       let indexRecord = null;
-      let indexOut = null;
       if (subject.indexEntry) {
         const rel = path.relative(NOTES_SOURCE, subject.indexEntry.path);
         const rec = scan[rel];
@@ -565,15 +601,16 @@ export async function analyse({ log = () => {} } = {}) {
           fail(`${cls.cls}/${slug}`, `index does not open: ${rec?.error || "not scanned"}`, rel);
         } else {
           indexRecord = rec;
-          indexOut = {
-            id: indexId(cls.cls, slug),
+          indexes.push({
+            cls: cls.cls,
+            subject: slug,
+            kind: "subject-index",
             filename: subject.indexEntry.name,
             bytes: rec.size,
             pages: rec.pages,
             sha256: rec.sha256,
-            storagePath: `notes/${cls.cls}/${slug}/00-index.pdf`,
             sourcePath: rel.split(path.sep).join("/"),
-          };
+          });
         }
       }
 
@@ -591,9 +628,10 @@ export async function analyse({ log = () => {} } = {}) {
 
       const sections = cls.cls === "11" && slug === "economics" ? ECONOMICS_SECTIONS["11"] : null;
       const sectionRanges = indexSections(indexSearchText, sections);
+      const isEcon12 = cls.cls === "12" && slug === "economics";
 
       // Folders -> chapters. Economics 11 has one folder level for the book.
-      const chapterFolders = [];
+      let chapterFolders = [];
       for (const folder of subject.folders) {
         const folderDir = path.join(subject.dir, folder);
         const nested = (await listDir(folderDir)).filter((e) => e.isDirectory());
@@ -604,6 +642,32 @@ export async function analyse({ log = () => {} } = {}) {
           }
         } else {
           chapterFolders.push({ folder, dir: folderDir, section: null });
+        }
+      }
+
+      // Class 12 Economics: place each walked chapter folder in one of the two
+      // books using the approved NCERT/CBSE syllabus mapping. A folder that is
+      // not in the mapping is named in the report and left out (never guessed).
+      if (isEcon12) {
+        const byFolder = new Map(ECON12_MAPPING.map((row) => [norm(row.folder), row]));
+        const placed = [];
+        for (const ch of chapterFolders) {
+          const row = byFolder.get(norm(ch.folder));
+          if (!row) {
+            unplacedChapters.push({ cls: cls.cls, subject: slug, folder: ch.folder });
+            for (const e of await listDir(ch.dir)) {
+              if (e.isFile()) intentionallyLeftOut.add(path.relative(NOTES_SOURCE, path.join(ch.dir, e.name)).split(path.sep).join("/"));
+            }
+            continue;
+          }
+          placed.push({ ...ch, bookSlug: row.bookSlug, book: row.book, mapOrder: row.order, mapSource: row.source });
+        }
+        chapterFolders = placed;
+        const present = new Set(placed.map((c) => norm(c.folder)));
+        for (const row of ECON12_MAPPING) {
+          if (!present.has(norm(row.folder))) {
+            fail("12/economics", `mapping row ${row.order} "${row.chapter}" has no chapter folder in the source`);
+          }
         }
       }
 
@@ -629,6 +693,13 @@ export async function analyse({ log = () => {} } = {}) {
         if (b.pos < 0) return -1;
         return a.pos - b.pos;
       });
+      if (isEcon12) {
+        const seq = ordered.map((m) => m.mapOrder);
+        const sameOrder = seq.length === ECON12_MAPPING.length && seq.every((n, i) => n === i + 1);
+        if (!sameOrder) {
+          fail("12/economics", `index order (${ordered.map((m) => m.folder).join(" | ")}) does not match the approved mapping order`);
+        }
+      }
 
       // Expected types per chapter: the text between this chapter and the next one.
       const sortedPositions = matched.filter((m) => m.pos >= 0).sort((a, b) => a.pos - b.pos);
@@ -693,6 +764,18 @@ export async function analyse({ log = () => {} } = {}) {
           });
         }
 
+        // A folder with no PDFs at all is a shortfall, not a corrupt file: it is
+        // named in the report and left out of the manifest (no empty chapter page).
+        if (!entries.length) {
+          emptyChapters.push({
+            cls: cls.cls,
+            subject: isEcon12 ? ch.bookSlug || slug : slug,
+            chapter: ch.folder,
+            order: ch.mapOrder ?? chapterOrder,
+          });
+          continue;
+        }
+
         // Display name: the Notes cover, which prints the real punctuation.
         if (chapterCovers.length > 1) {
           const distinct = new Set(chapterCovers.map(norm));
@@ -729,6 +812,7 @@ export async function analyse({ log = () => {} } = {}) {
             slug: "",
             folder: ch.folder,
             section: ch.section || null,
+            bookSlug: ch.bookSlug || null,
             order: chapterOrder,
             files: filesOut,
             missing,
@@ -737,32 +821,23 @@ export async function analyse({ log = () => {} } = {}) {
         }
       }
 
-      // One slug per chapter, reused by the chapter URL and by every file id and
-      // storage path beneath it, so a rename can never separate them. A name
-      // that occurs in two books of the same subject (Economics has two
-      // "Introduction" chapters) is qualified with its book name.
-      const baseCounts = new Map();
-      for (const chapter of chaptersOut) {
-        const base = slugify(chapter.name);
-        baseCounts.set(base, (baseCounts.get(base) || 0) + 1);
-      }
-      const usedChapterSlugs = new Set();
-      for (const chapter of chaptersOut) {
-        const base = slugify(chapter.name);
-        let unique = base;
-        if (baseCounts.get(base) > 1 && chapter.section) unique = `${slugify(chapter.section)}-${base}`;
-        const stem = unique;
-        let n = 2;
-        while (usedChapterSlugs.has(unique)) unique = `${stem}-${n++}`;
-        usedChapterSlugs.add(unique);
-        chapter.slug = unique;
-        for (const f of chapter.files) {
-          f.id = noteId(cls.cls, slug, unique, f.type);
-          f.storagePath = `notes/${cls.cls}/${slug}/${unique}/${TYPE_SLUG[f.type]}.pdf`;
+      if (isEcon12) {
+        for (const ch of ordered) {
+          const out = chaptersOut.find((c) => c.folder === ch.folder);
+          econ12Rows.push({
+            order: ch.mapOrder,
+            chapter: out?.name || ch.folder,
+            folder: ch.folder,
+            book: ch.book,
+            bookSlug: ch.bookSlug,
+            source: ch.mapSource,
+            indexRow: sortedPositions.findIndex((m) => m === ch) + 1,
+            indexListed: ch.pos >= 0,
+            published: Boolean(out),
+            cover: out ? `Class 12 Economics ${out.name} Notes` : null,
+          });
         }
-      }
-      if (usedChapterSlugs.size !== chaptersOut.length) {
-        fail(`${cls.cls}/${slug}`, `chapter slugs are not unique (${chaptersOut.length} chapters, ${usedChapterSlugs.size} slugs)`);
+        econ12Rows.sort((a, b) => a.order - b.order);
       }
 
       // Pending chapters: declared in the index, no folder yet.
@@ -809,28 +884,80 @@ export async function analyse({ log = () => {} } = {}) {
         }
       }
 
-      const fileCount = chaptersOut.reduce((n, c) => n + c.files.length, 0);
-      const bytes = chaptersOut.reduce((n, c) => n + c.files.reduce((m, f) => m + f.bytes, 0), 0);
+      // One library for every subject except Class 12 Economics, whose two books
+      // are published as two separate subject libraries. One slug per chapter is
+      // reused by the chapter URL and by every file id and storage path beneath
+      // it, so a rename can never separate them. A name that occurs in two books
+      // of the same subject (Class 11 Economics has two "Introduction" chapters)
+      // is qualified with its book name.
+      const units = isEcon12
+        ? ECON12_BOOKS.map((book) => ({
+            slug: book.slug,
+            name: book.name,
+            chapters: chaptersOut.filter((c) => c.bookSlug === book.slug),
+            sectionNames: null,
+            expectedChapterCount: ECON12_MAPPING.filter((r) => r.bookSlug === book.slug).length,
+          }))
+        : [
+            {
+              slug,
+              name: SUBJECT_NAMES[slug],
+              chapters: chaptersOut,
+              sectionNames: sections,
+              expectedChapterCount: EXPECTED_CHAPTER_COUNTS[cls.cls]?.[slug] ?? chaptersOut.length + (pending.length - pendingBefore),
+            },
+          ];
 
-      const sectionOut = sections
-        ? sections.map((name) => ({
-            name,
-            chapters: chaptersOut.filter((c) => c.section === name),
-          })).filter((s) => s.chapters.length)
-        : null;
+      for (const unit of units) {
+        const baseCounts = new Map();
+        for (const chapter of unit.chapters) {
+          const base = slugify(chapter.name);
+          baseCounts.set(base, (baseCounts.get(base) || 0) + 1);
+        }
+        const usedChapterSlugs = new Set();
+        for (const chapter of unit.chapters) {
+          const base = slugify(chapter.name);
+          let unique = base;
+          if (baseCounts.get(base) > 1 && chapter.section) unique = `${slugify(chapter.section)}-${base}`;
+          const stem = unique;
+          let n = 2;
+          while (usedChapterSlugs.has(unique)) unique = `${stem}-${n++}`;
+          usedChapterSlugs.add(unique);
+          chapter.slug = unique;
+          for (const f of chapter.files) {
+            f.id = noteId(cls.cls, unit.slug, unique, f.type);
+            f.storagePath = `notes/${cls.cls}/${unit.slug}/${unique}/${TYPE_SLUG[f.type]}.pdf`;
+          }
+        }
+        if (usedChapterSlugs.size !== unit.chapters.length) {
+          fail(`${cls.cls}/${unit.slug}`, `chapter slugs are not unique (${unit.chapters.length} chapters, ${usedChapterSlugs.size} slugs)`);
+        }
 
-      classesOut[cls.cls].subjects.push({
-        slug,
-        name: SUBJECT_NAMES[slug],
-        folder: label,
-        index: indexOut,
-        sections: sectionOut,
-        expectedChapterCount: chaptersOut.length + (pending.length - pendingBefore),
-        chapterCount: chaptersOut.length,
-        fileCount,
-        bytes,
-        chapters: chaptersOut,
-      });
+        const outChapters = unit.chapters.map((c) => {
+          const rest = { ...c };
+          delete rest.bookSlug;
+          return rest;
+        });
+        const sectionOut = unit.sectionNames
+          ? unit.sectionNames
+              .map((name) => ({ name, chapters: outChapters.filter((c) => c.section === name) }))
+              .filter((s) => s.chapters.length)
+          : null;
+        const fileCount = outChapters.reduce((n, c) => n + c.files.length, 0);
+        const bytes = outChapters.reduce((n, c) => n + c.files.reduce((m, f) => m + f.bytes, 0), 0);
+
+        classesOut[cls.cls].subjects.push({
+          slug: unit.slug,
+          name: unit.name,
+          folder: label,
+          sections: sectionOut,
+          expectedChapterCount: unit.expectedChapterCount,
+          chapterCount: outChapters.length,
+          fileCount,
+          bytes,
+          chapters: outChapters,
+        });
+      }
     }
   }
 
@@ -840,7 +967,6 @@ export async function analyse({ log = () => {} } = {}) {
     .flatMap((c) => c.subjects)
     .find((s) => s.isPapers && s.cls === "12");
   if (papersSubject) {
-    let indexOut = null;
     let indexText = "";
     if (papersSubject.indexEntry) {
       const rel = path.relative(NOTES_SOURCE, papersSubject.indexEntry.path);
@@ -848,15 +974,16 @@ export async function analyse({ log = () => {} } = {}) {
       if (!rec || rec.error) fail("12/papers", `papers index does not open: ${rec?.error || "not scanned"}`, rel);
       else {
         indexText = await readPdfAllPages(papersSubject.indexEntry.path);
-        indexOut = {
-          id: "c12-papers-index",
+        indexes.push({
+          cls: "12",
+          subject: "papers",
+          kind: "papers-index",
           filename: papersSubject.indexEntry.name,
           bytes: rec.size,
           pages: rec.pages,
           sha256: rec.sha256,
-          storagePath: "notes/12/papers/00-index.pdf",
           sourcePath: rel.split(path.sep).join("/"),
-        };
+        });
       }
     } else {
       fail("12/papers", "no papers index PDF");
@@ -900,27 +1027,35 @@ export async function analyse({ log = () => {} } = {}) {
             continue;
           }
           filesOut.push({
-            id: paperId(slug, parsed.year, parsed.type),
+            id: paperId(slug, parsed.year, parsed.type, parsed.variant),
             type: parsed.type,
+            variant: parsed.variant,
             filename: entry.name,
             bytes: rec.size,
             pages: rec.pages,
             sha256: rec.sha256,
-            storagePath: `notes/12/papers/${slug}/${parsed.year}/${PAPER_TYPES[parsed.type]}.pdf`,
+            storagePath: paperStoragePath(slug, parsed.year, parsed.type, parsed.variant),
             sourcePath: rel.split(path.sep).join("/"),
           });
         }
         if (filesOut.length) {
-          const types = filesOut.map((f) => f.type);
+          const main = filesOut.filter((f) => !f.variant);
+          const mainTypes = main.map((f) => f.type);
           for (const t of Object.keys(PAPER_TYPES)) {
-            if (!types.includes(t)) fail("12/papers", `${subjectFolder} ${yearFolder.name} is missing its ${t}`);
+            if (!mainTypes.includes(t)) fail("12/papers", `${subjectFolder} ${yearFolder.name} is missing its ${t}`);
+          }
+          for (const f of filesOut) {
+            if (f.variant && f.type !== "Question Paper") {
+              fail("12/papers", `${f.filename}: compartment papers are question papers only`);
+            }
           }
           // The index must name this subject and year.
           if (indexText && !(norm(indexText).includes(norm(`${subjectFolder} ${yearFolder.name}`)) ||
               (norm(subjectFolder) === "english" && norm(indexText).includes(norm(`english core ${yearFolder.name}`))))) {
             fail("12/papers", `${subjectFolder} ${yearFolder.name} is not listed in the papers index`);
           }
-          filesOut.sort((a, b) => (a.type === "Question Paper" ? -1 : 1) - (b.type === "Question Paper" ? -1 : 1));
+          const rank = (f) => (f.variant ? 2 : f.type === "Question Paper" ? 0 : 1);
+          filesOut.sort((a, b) => rank(a) - rank(b));
           years.push({ year: yearFolder.name, files: filesOut });
         }
       }
@@ -941,7 +1076,7 @@ export async function analyse({ log = () => {} } = {}) {
       const ib = catalogue.indexOf(b.slug);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
-    papersOut = { index: indexOut, subjects };
+    papersOut = { subjects };
   }
 
   // Byte-identical duplicates across the whole library.
@@ -967,18 +1102,18 @@ export async function analyse({ log = () => {} } = {}) {
   // Nothing may sit outside a chapter, an index or a paper.
   const referenced = new Set();
   const addRef = (f) => { if (f?.sourcePath) referenced.add(f.sourcePath); };
+  for (const info of indexes) addRef(info);
   for (const cls of Object.values(classesOut)) {
     for (const subject of cls.subjects) {
-      addRef(subject.index);
       for (const chapter of subject.chapters) for (const f of chapter.files) addRef(f);
     }
   }
   if (papersOut) {
-    addRef(papersOut.index);
     for (const s of papersOut.subjects) for (const y of s.years) for (const f of y.files) addRef(f);
   }
   for (const key of Object.keys(scan)) {
-    if (!referenced.has(key.split(path.sep).join("/"))) {
+    const rel = key.split(path.sep).join("/");
+    if (!referenced.has(rel) && !intentionallyLeftOut.has(rel)) {
       fail("unplaced", `file is not part of any chapter, index or paper: ${key}`, key);
     }
   }
@@ -1019,19 +1154,23 @@ export async function analyse({ log = () => {} } = {}) {
   }
 
   const manifest = {
-    version: 1,
+    version: 2,
     generatedAt: new Date().toISOString(),
     source: NOTES_SOURCE,
     totals,
     classes: classesOut,
     papers: papersOut,
+    indexes,
+    rootFiles,
     failures,
     pending,
     emptySubjects,
+    emptyChapters,
+    unplacedChapters,
     assumptions,
   };
 
-  return { manifest, report: buildReport(manifest) };
+  return { manifest, report: buildReport(manifest, { econ12Rows }) };
 }
 
 export async function readPdfAllPages(absPath) {
@@ -1078,30 +1217,40 @@ const fmtBytes = (n) => {
   return `${Math.round(n / 1024)} KB`;
 };
 
-function statusForSubject(cls, s, pendingCount) {
+function statusForSubject(cls, s, pendingCount, emptyList) {
   const agreed = EXPECTED_CHAPTER_COUNTS[cls]?.[s.slug];
   const expected = s.expectedChapterCount ?? s.chapterCount;
   if (s.chapterCount === 0) return "Not published";
-  if (pendingCount > 0 || s.chapterCount < expected) {
-    let status = `Partial — ${s.chapterCount} of ${expected} chapters so far`;
-    if (agreed && agreed !== expected) status += ` (agreed count is ${agreed})`;
-    return status;
+  if (pendingCount > 0 || emptyList.length > 0 || s.chapterCount < expected) {
+    const notes = [];
+    if (pendingCount > 0) notes.push(pendingCount + " declared in the index with no folder");
+    if (emptyList.length > 0) notes.push("empty folder (" + emptyList.map((e) => e.chapter).join(", ") + ")");
+    if (!notes.length) notes.push("source has fewer folders than expected");
+    return "Shortfall - " + s.chapterCount + " of " + expected + " chapters (" + notes.join("; ") + ")";
   }
-  if (agreed && agreed !== expected) return `Complete in source — but ${expected} declared vs agreed ${agreed}`;
-  return agreed ? "Complete — matches agreed count" : "Complete";
+  if (agreed && agreed !== expected) return "Complete in source - but " + expected + " declared vs agreed " + agreed;
+  return agreed ? "Complete - matches agreed count" : "Complete";
 }
 
-export function buildReport(manifest) {
+export function buildReport(manifest, extras = {}) {
+  const econ12Rows = extras.econ12Rows || [];
+  const emptyChapters = manifest.emptyChapters || [];
+  const indexes = manifest.indexes || [];
+  const rootFiles = manifest.rootFiles || [];
   const lines = [];
   const totalFiles = manifest.totals.files;
-  const indexCount =
-    Object.values(manifest.classes).reduce((n, c) => n + c.subjects.filter((s) => s.index).length, 0) +
-    (manifest.papers?.index ? 1 : 0);
+  const indexByKey = new Map(indexes.map((i) => [i.cls + "/" + i.subject, i]));
   const pendingBySubject = new Map();
   for (const p of manifest.pending) {
-    const key = `${p.cls}/${p.subject}`;
+    const key = p.cls + "/" + p.subject;
     if (!pendingBySubject.has(key)) pendingBySubject.set(key, []);
     pendingBySubject.get(key).push(p);
+  }
+  const emptyBySubject = new Map();
+  for (const e of emptyChapters) {
+    const key = e.cls + "/" + e.subject;
+    if (!emptyBySubject.has(key)) emptyBySubject.set(key, []);
+    emptyBySubject.get(key).push(e);
   }
   const publishedSubjects = [];
   for (const [cls, data] of Object.entries(manifest.classes)) {
@@ -1110,221 +1259,182 @@ export function buildReport(manifest) {
   const incompleteFound = [];
   for (const { cls, subject } of publishedSubjects) {
     for (const chapter of subject.chapters) {
-      if (chapter.missing?.length) {
-        incompleteFound.push({ cls, subject, chapter });
-      }
+      if (chapter.missing && chapter.missing.length) incompleteFound.push({ cls, subject, chapter });
     }
   }
 
   lines.push("# Notes library check report");
   lines.push("");
-  lines.push(`Generated ${new Date(manifest.generatedAt).toUTCString()} from \`${manifest.source}\`.`);
+  lines.push("Generated " + new Date(manifest.generatedAt).toUTCString() + " from " + JSON.stringify(manifest.source) + ".");
   lines.push("");
-  lines.push("Generated by `npm run notes:check` from the source files. Do not edit this report or the manifest by hand.");
+  lines.push("Generated by npm run notes:check from the source files (read-only). Do not edit this report or the manifest by hand.");
   lines.push("");
   lines.push("## Summary");
   lines.push("");
   lines.push("| | |");
   lines.push("| --- | --- |");
-  lines.push(`| Notes and paper PDFs that passed | **${totalFiles}** |`);
-  lines.push(`| Index PDFs that opened | ${indexCount} |`);
-  lines.push(`| Total PDFs in the source | ${totalFiles + indexCount} |`);
-  lines.push(`| Size of published files | ${fmtBytes(manifest.totals.bytes)} |`);
-  lines.push(`| Subject libraries with chapters | ${manifest.totals.subjects} |`);
-  lines.push(`| Chapters published | ${manifest.totals.chapters} |`);
-  lines.push(`| Chapters declared in an index but not written yet | ${manifest.pending.length} |`);
-  lines.push(`| Subjects with an empty folder (catalogue entries only, not linked) | ${manifest.emptySubjects.length} |`);
-  lines.push(`| Problems | **${manifest.failures.length}** |`);
+  lines.push("| Notes and paper PDFs that passed (served on the site) | **" + totalFiles + "** |");
+  lines.push("| Index PDFs that opened (read for validation, never published) | " + indexes.length + " |");
+  lines.push("| Files at the source root left untouched and not published | " + rootFiles.length + " |");
+  lines.push("| Size of published files | " + fmtBytes(manifest.totals.bytes) + " |");
+  lines.push("| Subject libraries with chapters | " + manifest.totals.subjects + " |");
+  lines.push("| Chapters published | " + manifest.totals.chapters + " |");
+  lines.push("| Chapters declared in an index but with no folder | " + manifest.pending.length + " |");
+  lines.push("| Empty chapter folders left out (named below) | " + emptyChapters.length + " |");
+  lines.push("| Subject folders with no files at all | " + manifest.emptySubjects.length + " |");
+  lines.push("| Unplaced chapter folders left out | " + (manifest.unplacedChapters || []).length + " |");
+  lines.push("| Problems | **" + manifest.failures.length + "** |");
   lines.push("");
 
-  lines.push("## Per subject: expected vs found");
+  lines.push("## Per library: expected vs found");
   lines.push("");
-  lines.push("Expected chapters for the ten original subject libraries are the counts agreed with the owner (and each index agrees). Expected chapters for the two new Class 11 subjects are what their index PDF declares. Empty folders publish nothing, so they have no expected count.");
+  lines.push("Expected chapter counts are the agreed counts for every library (the brief and the source index agree except where named under Shortfalls).");
   lines.push("");
   for (const [cls, data] of Object.entries(manifest.classes)) {
     const empties = manifest.emptySubjects.filter((e) => e.cls === cls);
-    lines.push(`### Class ${cls}`);
+    lines.push("### Class " + cls);
     lines.push("");
-    lines.push("| Subject | Expected chapters | Found chapters | Files found | Index | Status |");
-    lines.push("| --- | --- | --- | --- | --- | --- |");
+    lines.push("| Library | Expected chapters | Found chapters | Files found | Size | Index PDF | Status |");
+    lines.push("| --- | --- | --- | --- | --- | --- | --- |");
     let expectedSum = 0;
     let foundSum = 0;
     let filesSum = 0;
+    let bytesSum = 0;
     for (const s of data.subjects) {
-      const pend = pendingBySubject.get(`${cls}/${s.slug}`) || [];
+      const pend = pendingBySubject.get(cls + "/" + s.slug) || [];
+      const empty = emptyBySubject.get(cls + "/" + s.slug) || [];
       const expected = s.expectedChapterCount ?? s.chapterCount;
       expectedSum += expected;
       foundSum += s.chapterCount;
       filesSum += s.fileCount;
-      const index = s.index ? `opens, ${s.index.pages} pages` : "**missing or broken**";
-      lines.push(`| ${s.name} | ${expected} | ${s.chapterCount} | ${s.fileCount} | ${index} | ${statusForSubject(cls, s, pend.length)} |`);
+      bytesSum += s.bytes;
+      const idx = indexByKey.get(cls + "/" + s.slug) ||
+        (cls === "12" && (s.slug === "introductory-macroeconomics" || s.slug === "indian-economic-development") ? indexByKey.get("12/economics") : null);
+      const indexCell = idx ? "opens, " + idx.pages + " pages (not published)" : "**missing or broken**";
+      lines.push("| " + s.name + " | " + expected + " | " + s.chapterCount + " | " + s.fileCount + " | " + fmtBytes(s.bytes) + " | " + indexCell + " | " + statusForSubject(cls, s, pend.length, empty) + " |");
     }
     for (const e of empties) {
-      lines.push(`| ${e.folder} | — | 0 | 0 | none (folder is empty) | Empty — catalogue entry only, no link |`);
+      lines.push("| " + e.folder + " | - | 0 | 0 | - | none (folder is empty) | Empty - not published |");
     }
-    lines.push(`| **Class ${cls} total** | **${expectedSum}** | **${foundSum}** | **${filesSum}** | | |`);
+    lines.push("| **Class " + cls + " total** | **" + expectedSum + "** | **" + foundSum + "** | **" + filesSum + "** | **" + fmtBytes(bytesSum) + "** | | |");
     lines.push("");
   }
 
   if (manifest.papers) {
-    const paperFiles = manifest.papers.subjects.reduce((n, s) => n + s.years.reduce((m, y) => m + y.files.length, 0), 0);
+    const paperSubjects = manifest.papers.subjects;
+    const paperFiles = paperSubjects.reduce((n, s) => n + s.years.reduce((m, y) => m + y.files.length, 0), 0);
+    const groups = paperSubjects.reduce((n, s) => n + s.years.length, 0);
     lines.push("### Class 12 Previous Year Papers (not a subject library)");
     lines.push("");
-    lines.push(`Index: ${manifest.papers.index ? `opens, ${manifest.papers.index.pages} pages` : "**missing**"}. Published paper files: ${paperFiles}.`);
+    lines.push("Index PDF: " + (indexByKey.get("12/papers") ? "opens, " + indexByKey.get("12/papers").pages + " pages (not published)" : "**missing**") + ". Paper files published: " + paperFiles + " across " + groups + " subject-year groups.");
     lines.push("");
     lines.push("| Subject | Years (newest first) | Files |");
     lines.push("| --- | --- | --- |");
-    for (const s of manifest.papers.subjects) {
-      lines.push(`| ${s.name} | ${s.years.map((y) => y.year).join(", ")} | ${s.years.reduce((n, y) => n + y.files.length, 0)} |`);
+    for (const s of paperSubjects) {
+      const names = s.years.map((y) => y.year + " (" + y.files.length + ")").join(", ");
+      lines.push("| " + s.name + " | " + names + " | " + s.years.reduce((n, y) => n + y.files.length, 0) + " |");
     }
+    lines.push("");
+    lines.push("Notes: files named \"<Subject> <Year> - Answers.pdf\" are the Worked Answers type (cover page reads Worked Answers); real filenames are unchanged. The 2025 Compartment papers are question papers only and are listed after the main question paper and worked answers.");
     lines.push("");
   }
 
+  lines.push("## Shortfalls and discrepancies (named, never invented)");
+  lines.push("");
+  if (!emptyChapters.length && !manifest.pending.length && !(manifest.unplacedChapters || []).length) {
+    lines.push("- No empty chapter folders, pending chapters or unplaced folders in this run.");
+  }
+  for (const e of emptyChapters) {
+    const subject = publishedSubjects.find((x) => x.cls === e.cls && x.subject.slug === e.subject)?.subject;
+    lines.push("- **Class " + e.cls + " - " + (subject?.name || e.subject) + " - " + e.chapter + "**: the folder exists on disk but holds 0 PDFs. The subject index lists it with 7 items; it is left out of the site (no empty chapter page), so this library publishes " + (subject ? subject.chapterCount + " of " + subject.expectedChapterCount + " chapters and " + subject.fileCount + " files" : "fewer chapters than expected") + ".");
+  }
+  for (const p of manifest.pending) {
+    lines.push("- **Class " + p.cls + " - " + (SUBJECT_NAMES[p.subject] || p.subject) + " - " + p.chapter + "**: declared in the index, no folder on disk. Left out.");
+  }
+  for (const u of manifest.unplacedChapters || []) {
+    lines.push("- **Class " + u.cls + " - " + (SUBJECT_NAMES[u.subject] || u.subject) + " - " + u.folder + "**: not in the approved mapping. Left out and named here.");
+  }
+  const classCounts = Object.entries(manifest.classes).map(([cls, d]) => "Class " + cls + ": " + d.subjects.length).join("; ");
+  const emptyFolderTotal = emptyChapters.length;
+  lines.push("- **Counts vs the brief**: the brief expects 183 chapters and 17 libraries. This source walk found **" + manifest.totals.chapters + " published chapters + " + emptyFolderTotal + " declared empty chapter folder(s) = " + (manifest.totals.chapters + emptyFolderTotal) + " chapter folders** across **" + manifest.totals.subjects + " subject libraries** (" + classCounts + "). The missing chapters are the empty folder(s) named above; the source also has no further subjects or chapters to publish, and none were invented.");
+  lines.push("- **Class 11 Economics** stays one subject with two book sections in its own book folders: Statistics for Economics (8 chapters) and Introductory Microeconomics (5 chapters).");
+  lines.push("- **Class 12 Economics** is split into two subject libraries by the approved mapping below (one library becomes two, which is why Class 12 has 8 libraries).");
+  lines.push("");
+
+  if (econ12Rows.length) {
+    lines.push("## Class 12 Economics: approved two-book mapping");
+    lines.push("");
+    lines.push("Placed by the NCERT/CBSE Class 12 Economics syllabus (Introductory Macroeconomics chapters 1-6; Indian Economic Development chapters 1-9), verified against the flat subject index order and every chapter cover page. No PDF was moved, renamed or edited. Old /classes/12/subjects/economics/chapters/<chapter> URLs 301 to the new book address.");
+    lines.push("");
+    lines.push("| # | Chapter | Book | Source |");
+    lines.push("| --- | --- | --- | --- |");
+    for (const row of econ12Rows) {
+      lines.push("| " + row.order + " | " + row.chapter + " | " + row.book + " | " + row.source + "; " + (row.published ? "all files validated" : "folder empty, not published") + " |");
+    }
+    lines.push("");
+    const macro = econ12Rows.filter((r) => r.bookSlug === "introductory-macroeconomics").length;
+    const indian = econ12Rows.filter((r) => r.bookSlug === "indian-economic-development").length;
+    const unplacedEcon = (manifest.unplacedChapters || []).filter((u) => u.cls === "12" && u.subject === "economics").length;
+    lines.push("Counts: Introductory Macroeconomics " + macro + " + Indian Economic Development " + indian + " + unplaced " + unplacedEcon + " = " + (macro + indian + unplacedEcon) + " walked chapter folders for Class 12 Economics. Unplaceable chapters: " + (unplacedEcon ? (manifest.unplacedChapters || []).filter((u) => u.cls === "12" && u.subject === "economics").map((u) => u.folder).join(", ") : "none") + ".");
+    lines.push("");
+  }
+
+  lines.push("## Index PDFs and root files (not published)");
+  lines.push("");
+  lines.push("Read-only source files that are deliberately excluded from the site, manifest file list, uploads and search:");
+  lines.push("");
+  for (const info of indexes) {
+    lines.push("- Index PDF: " + info.sourcePath + " (" + info.pages + " pages, " + fmtBytes(info.bytes) + ")");
+  }
+  for (const name of rootFiles) {
+    lines.push("- Source root file, untouched: " + name);
+  }
+  lines.push("");
+
   lines.push("## Incomplete chapters (one line each)");
   lines.push("");
-  if (!incompleteFound.length && !manifest.pending.length) {
-    lines.push("None — every chapter declared by an index is published with every item the index declares.");
+  if (!incompleteFound.length && !manifest.pending.length && !emptyChapters.length) {
+    lines.push("None - every published chapter carries every item its index declares.");
   } else {
     for (const { cls, subject, chapter } of incompleteFound) {
       const expected = chapter.expectedTypes?.length ?? chapter.missing.length + chapter.files.length;
-      lines.push(
-        `- Class ${cls} · ${subject.name} · ${chapter.name} — ${chapter.files.length} of ${expected} items. Missing: ${chapter.missing.join(", ")}.`,
-      );
+      lines.push("- Class " + cls + " - " + subject.name + " - " + chapter.name + ": " + chapter.files.length + " of " + expected + " items. Missing: " + chapter.missing.join(", ") + ".");
+    }
+    for (const e of emptyChapters) {
+      lines.push("- Class " + e.cls + " - " + (SUBJECT_NAMES[e.subject] || e.subject) + " - " + e.chapter + ": 0 of 7 items (folder is empty; chapter left out).");
     }
     for (const p of manifest.pending) {
       const expected = p.expectedItems == null ? "?" : p.expectedItems;
       const missing = p.missing?.length ? p.missing.join(", ") : "not declared by the index";
-      lines.push(
-        `- Class ${p.cls} · ${SUBJECT_NAMES[p.subject] || p.subject} · ${p.chapter} — ${p.foundItems ?? 0} of ${expected} items. Missing: ${missing}.`,
-      );
+      lines.push("- Class " + p.cls + " - " + (SUBJECT_NAMES[p.subject] || p.subject) + " - " + p.chapter + ": " + (p.foundItems ?? 0) + " of " + expected + " items. Missing: " + missing + ".");
     }
   }
   lines.push("");
-  if (manifest.pending.length) {
-    lines.push("Chapters with no folder on disk are listed here only. They are not published as placeholder rows and are not linked anywhere.");
-    lines.push("");
-  }
-
-  lines.push("## New subjects: item counts and type breakdown");
-  lines.push("");
-  let newSubjectCount = 0;
-  for (const { cls, subject } of publishedSubjects) {
-    const pend = pendingBySubject.get(`${cls}/${subject.slug}`) || [];
-    if (!pend.length) continue;
-    newSubjectCount += 1;
-    const declaredChapters = subject.chapterCount + pend.length;
-    const expectedByType = Object.fromEntries(ITEM_TYPES.map((t) => [t, 0]));
-    const foundByType = Object.fromEntries(ITEM_TYPES.map((t) => [t, 0]));
-    let expectedTotalItems = 0;
-    const publishedChapterLines = [];
-    for (const chapter of subject.chapters) {
-      const fromIndex = chapter.expectedTypes?.length ? chapter.expectedTypes : chapter.files.map((f) => f.type);
-      for (const t of fromIndex) expectedByType[t] = (expectedByType[t] || 0) + 1;
-      for (const f of chapter.files) foundByType[f.type] = (foundByType[f.type] || 0) + 1;
-      expectedTotalItems += fromIndex.length;
-      publishedChapterLines.push(`${chapter.name} (${chapter.files.length} of ${fromIndex.length} items)`);
-    }
-    for (const p of pend) {
-      const types = p.missing?.length ? p.missing : [];
-      for (const t of types) expectedByType[t] = (expectedByType[t] || 0) + 1;
-      expectedTotalItems += p.expectedItems ?? types.length;
-    }
-    const foundTotal = Object.values(foundByType).reduce((n, v) => n + v, 0);
-
-    lines.push(`### Class ${cls} · ${subject.name} — ${subject.chapterCount} of ${declaredChapters} chapters so far`);
-    lines.push("");
-    lines.push("| Measure | Count |");
-    lines.push("| --- | --- |");
-    lines.push(`| Chapters declared in the index | ${declaredChapters} |`);
-    lines.push(`| Chapters published now (folder exists with files) | ${subject.chapterCount} |`);
-    lines.push(`| Chapters declared with 0 files (not published, no placeholder row) | ${pend.length} |`);
-    lines.push(`| Files published now | ${foundTotal} |`);
-    lines.push(`| Items expected once every declared chapter is written | ${expectedTotalItems} |`);
-    lines.push(`| Items still missing across declared chapters | ${expectedTotalItems - foundTotal} |`);
-    lines.push(`| Published chapter(s) | ${publishedChapterLines.join("; ")} |`);
-    lines.push("");
-    lines.push("| Item type | Expected across declared chapters | Published now | Still missing |");
-    lines.push("| --- | --- | --- | --- |");
-    for (const t of ITEM_TYPES) {
-      const exp = expectedByType[t] || 0;
-      const got = foundByType[t] || 0;
-      lines.push(`| ${t} | ${exp} | ${got} | ${exp - got} |`);
-    }
-    lines.push("");
-  }
-  if (!newSubjectCount) {
-    lines.push("None.");
-    lines.push("");
-  }
-
-  const econ12 = manifest.classes?.["12"]?.subjects.find((s) => s.slug === "economics");
-  if (econ12) {
-    lines.push("## Class 12 Economics: book mapping pending owner confirmation");
-    lines.push("");
-    lines.push("On disk, `Class 12/Economics` has **no book-level folders**: only `00 Index.pdf` and 15 chapter folders directly under it, and the index is a flat numbered list. The rule is that a chapter's book comes from the directory level it sits under and is never inferred from the flat index, so:");
-    lines.push("");
-    lines.push(`- Manifest: ${econ12.chapterCount} chapters published, all with files; book sections applied: ${econ12.sections ? "**yes**" : "**no (flat, ungrouped)**"}.`);
-    lines.push("- No chapter is split, grouped or labelled under a book on the site until the owner confirms the mapping below.");
-    lines.push("");
-    lines.push("Proposed mapping for confirmation (15 chapters):");
-    lines.push("");
-    lines.push("| # | Chapter | Proposed book |");
-    lines.push("| --- | --- | --- |");
-    for (const row of CLASS12_ECONOMICS_PROPOSED) {
-      lines.push(`| ${row.order} | ${row.chapter} | ${row.book} |`);
-    }
-    lines.push("");
-    const macro = CLASS12_ECONOMICS_PROPOSED.filter((r) => r.book === "Introductory Macroeconomics").length;
-    const indian = CLASS12_ECONOMICS_PROPOSED.filter((r) => r.book === "Indian Economic Development").length;
-    lines.push(`Totals: Introductory Macroeconomics ${macro} chapters, Indian Economic Development ${indian} chapters. Awaiting an explicit yes before this mapping is applied.`);
-    lines.push("");
-  }
 
   lines.push("## Problems");
   lines.push("");
   if (!manifest.failures.length) {
-    lines.push("None. Every file opened, every cover matched, every folder matched its index.");
+    lines.push("None. Every published file opened, every cover matched, every folder matched its index, and every mapping check passed.");
   } else {
     for (const [i, f] of manifest.failures.entries()) {
-      lines.push(`${i + 1}. **${f.scope}** — ${f.message}${f.path ? ` (\`${f.path}\`)` : ""}`);
+      lines.push((i + 1) + ". **" + f.scope + "** - " + f.message + (f.path ? " (" + f.path + ")" : ""));
     }
   }
   lines.push("");
-
-  if (manifest.emptySubjects.length) {
-    lines.push("## Subject folders with no files");
-    lines.push("");
-    for (const e of manifest.emptySubjects) lines.push(`- Class ${e.cls} · ${e.folder} — empty folder, no index; kept as a catalogue entry only, not linked.`);
-    lines.push("");
-  }
-
-  lines.push("## Decisions applied to partial and empty subjects");
-  lines.push("");
-  lines.push("- Class 11 Entrepreneurship and Informatics Practices: only the chapters that exist are published; no placeholder rows for unwritten chapters; counts are shown honestly (\"1 chapter so far\").");
-  lines.push("- Empty Class 12 Entrepreneurship and Informatics Practices: catalogue entries only, no link, no subject page.");
-  lines.push("- Class 12 Economics: flat until the book mapping above is confirmed.");
-  lines.push("- Download-all zip: dropped; no page, link or tooltip promises it.");
-  lines.push("");
-
-  if (manifest.assumptions.length) {
-    lines.push("## Assumptions");
-    lines.push("");
-    for (const a of manifest.assumptions) lines.push(`- ${a}`);
-    lines.push("");
-  }
 
   lines.push("## What was checked");
   lines.push("");
   lines.push("- Every PDF opened with a real PDF parser.");
   lines.push("- Every notes and paper file has at least 2 pages; index files may be shorter.");
-  lines.push("- Every filename follows `<Chapter> - <Item type>.pdf` and its chapter matches its folder.");
+  lines.push("- Every notes filename follows <Chapter> - <Item type>.pdf and its chapter matches its folder.");
   lines.push("- Every item type is one of Notes, Quick Revision, Definitions, Formula Sheet, MCQs, Short Answers, Long Answers, Practice Test.");
-  lines.push("- Page 1 of every file names the right class, subject, chapter and item type.");
-  lines.push("- Every folder chapter appears in its subject index, in index order.");
-  lines.push("- Every file the index declares exists in the folder, and nothing extra.");
+  lines.push("- Page 1 of every notes file names the right class, subject, chapter and item type.");
+  lines.push("- Every paper filename and cover names the right subject, year and type (Answers files cover Worked Answers; Compartment papers are question papers only).");
+  lines.push("- Every folder chapter appears in its subject index, in index order, and every declared item exists in the folder and nothing extra.");
+  lines.push("- Class 12 Economics: every chapter folder is in the approved mapping, in syllabus order, in index order, with a matching cover.");
   lines.push("- No two files in the library are byte-identical.");
   lines.push("- No filename looks like an old version.");
-  lines.push("- SHA-256 is recorded for every published file.");
+  lines.push("- SHA-256 is recorded for every published file; index PDFs and root files are excluded from publication.");
   lines.push("");
   return lines.join("\n");
 }

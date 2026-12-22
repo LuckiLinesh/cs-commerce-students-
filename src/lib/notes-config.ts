@@ -1,8 +1,8 @@
-// The ONE place the notes file host is configured. Every download, preview,
-// thumbnail and search download link is built from this base, so moving the files
-// to another host changes only this value (or NEXT_PUBLIC_NOTES_STORAGE_BASE_URL
-// in the environment). The server route reads the same value, so a plain HTTP
-// host that serves files at <base>/<storagePath> works without Supabase.
+// The ONE place the notes file host is configured. Every download, preview and
+// search download link is built from this base, so moving the files to another
+// host changes only this value (or NEXT_PUBLIC_NOTES_STORAGE_BASE_URL in the
+// environment). The server route reads the same value, so a plain HTTP host that
+// serves files at <base>/<storagePath> works without Supabase.
 //
 // Object URL = base + "/" + manifest storagePath (storagePath starts with "notes/").
 export const DEFAULT_NOTES_STORAGE_BASE_URL =
@@ -26,9 +26,4 @@ export function notesObjectUrl(storagePath: string): string {
   const clean = String(storagePath || "").replace(/^\/+/, "");
   if (!clean) throw new Error("storagePath is required");
   return `${NOTES_STORAGE_BASE_URL}/${encodeStoragePath(clean)}`;
-}
-
-/** Small page-1 thumbnails live next to the PDFs as derived files: notes/thumbs/<id>.jpg. */
-export function notesThumbnailUrl(fileId: string): string {
-  return notesObjectUrl(`notes/thumbs/${fileId}.jpg`);
 }

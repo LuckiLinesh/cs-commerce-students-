@@ -103,7 +103,7 @@ const countByGroup = (group) => {
   const all = records.filter((r) => r.group === group);
   return { checked: all.length, matched: all.filter((r) => r.match).length, expected: expectedSummary[group]?.files ?? 0 };
 };
-const summary = { library: countByGroup("library"), index: countByGroup("index") };
+const summary = { library: countByGroup("library") };
 const totals = {
   checked: records.length,
   matched: records.filter((r) => r.match).length,
@@ -133,14 +133,15 @@ lines.push(`Verified ${new Date(proof.verifiedAt).toUTCString()} by fetching eve
 lines.push("");
 lines.push("| Group | Matched | Expected |");
 lines.push("| --- | --- | --- |");
-lines.push(`| Notes and paper PDFs | **${summary.library.matched} / ${summary.library.expected}** | ${summary.library.expected} |`);
-lines.push(`| Index PDFs | ${summary.index.matched} / ${summary.index.expected} | ${summary.index.expected} |`);
-lines.push(`| **All objects** | **${totals.matched} / ${totals.expected}** | ${totals.expected} |`);
+lines.push(`| Notes and PYQ paper PDFs | **${summary.library.matched} / ${summary.library.expected}** | ${summary.library.expected} |`);
+lines.push(`| **All served objects** | **${totals.matched} / ${totals.expected}** | ${totals.expected} |`);
 lines.push("");
 lines.push(`Bytes fetched back: ${totals.bytesFetched.toLocaleString("en-US")} (${(totals.bytesFetched / 1024 / 1024).toFixed(1)} MB).`);
 lines.push("");
+lines.push("Index PDFs are excluded from the manifest on purpose: they are never uploaded, linked or served.");
+lines.push("");
 if (ok) {
-  lines.push("Result: **980 / 980 notes and paper PDFs match their manifest SHA-256 exactly** (13 / 13 index PDFs also match). Nothing was re-uploaded or changed.");
+  lines.push(`Result: **${totals.matched} of ${totals.expected} served PDFs match the source SHA-256 and byte size exactly, 0 mismatches.** Nothing was re-saved, compressed or renamed.`);
 } else {
   lines.push(`Result: **FAILED** — ${totals.matched} of ${totals.expected} matched.`);
   if (aborted) lines.push("", aborted);

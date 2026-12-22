@@ -1,4 +1,35 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+type ManifestChapter = { slug: string };
+type ManifestSubject = { slug: string; chapters: ManifestChapter[] };
+type ManifestShape = { classes: Record<"11" | "12", { subjects: ManifestSubject[] }> };
+
+function economicsRedirects() {
+  const manifest = JSON.parse(
+    readFileSync(path.join(process.cwd(), "data", "notes-manifest.json"), "utf8"),
+  ) as ManifestShape;
+  const redirects: { source: string; destination: string; statusCode: 301 }[] = [];
+  for (const bookSlug of ["introductory-macroeconomics", "indian-economic-development"]) {
+    const book = manifest.classes["12"].subjects.find((subject) => subject.slug === bookSlug);
+    if (!book) continue;
+    for (const chapter of book.chapters) {
+      redirects.push({
+        source: `/classes/12/subjects/economics/chapters/${chapter.slug}`,
+        destination: `/classes/12/subjects/${bookSlug}/chapters/${chapter.slug}`,
+        statusCode: 301,
+      });
+    }
+  }
+  redirects.push({
+    source: "/classes/12/subjects/economics",
+    destination: "/classes/12",
+    statusCode: 301,
+  });
+  return redirects;
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -25,6 +56,7 @@ const nextConfig: NextConfig = {
       { source: "/notes", destination: "/dashboard/notes", permanent: false },
       { source: "/bookmarks", destination: "/dashboard/bookmarks", permanent: false },
       { source: "/notifications", destination: "/dashboard/notifications", permanent: false },
+      ...economicsRedirects(),
     ];
   },
 };

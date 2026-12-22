@@ -9,8 +9,8 @@ const index = JSON.parse(
 
 describe("static notes search index", () => {
   it("covers every published chapter and subject library", () => {
-    expect(index.chapters).toHaveLength(140);
-    expect(index.subjects).toHaveLength(12);
+    expect(index.chapters).toHaveLength(180);
+    expect(index.subjects).toHaveLength(15);
     expect(index.fileTypes).toContain("Formula Sheet");
     expect(index.fileTypes).toContain("Practice Test");
   });
@@ -42,12 +42,28 @@ describe("static notes search index", () => {
     }
   });
 
-  it("matches subject names and returns chapters of that subject", () => {
+  it("matches subject names across both classes and returns chapters of that subject", () => {
     const out = searchNotes(index, "Entrepreneurship");
     const names = out.results.map((r) => r.chapter.name);
     expect(names).toContain("Entrepreneurship: Concept and Functions");
-    expect(names).toContain("MSME and Business Entrepreneurship");
-    for (const r of out.results) expect(r.chapter.cls).toBe("11");
+    expect(names).toContain("Entrepreneurial Opportunities");
+    expect(names).toContain("Resource Mobilization");
+    const own = out.results.filter((r) => r.chapter.subject === "entrepreneurship");
+    expect(own.length).toBeGreaterThanOrEqual(13);
+    expect(own.map((r) => r.chapter.name)).toContain("Entrepreneurship: Concept and Functions");
+    expect(own.map((r) => r.chapter.name)).toContain("Entrepreneurial Opportunities");
+    expect(own.map((r) => r.chapter.name)).toContain("Resource Mobilization");
+    expect(new Set(own.map((r) => r.chapter.cls))).toEqual(new Set(["11", "12"]));
+  });
+
+  it("finds both books of the split Class 12 Economics without an economics library in Class 12", () => {
+    const macro = searchNotes(index, "National Income Accounting");
+    expect(macro.results[0].chapter.cls).toBe("12");
+    expect(macro.results[0].chapter.subject).toBe("introductory-macroeconomics");
+    const ied = searchNotes(index, "Indian Economy on the Eve of Independence");
+    expect(ied.results[0].chapter.cls).toBe("12");
+    expect(ied.results[0].chapter.subject).toBe("indian-economic-development");
+    expect(index.subjects.some((s) => s.slug === "economics" && s.cls === "12")).toBe(false);
   });
 
   it("combines class, subject, file type and chapter filters with real counts", () => {

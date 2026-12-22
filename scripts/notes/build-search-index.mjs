@@ -30,7 +30,9 @@ for (const cls of ["11", "12"]) {
   for (const subject of manifest.classes[cls].subjects) {
     if (!subject.chapters.length) continue;
     let fileCount = 0;
-    for (const chapter of subject.chapters) {
+    const ordered = subject.chapters.slice().sort((a, b) => a.order - b.order);
+    for (const chapter of ordered) {
+      if (!chapter.files.length) continue;
       const key = `${cls}/${subject.slug}/${chapter.slug}`;
       const files = chapter.files.map((f) => {
         presentTypes.add(f.type);
@@ -51,12 +53,12 @@ for (const cls of ["11", "12"]) {
         expected: chapter.expectedTypes?.length || 0,
       });
     }
-    subjects.push({ slug: subject.slug, name: subject.name, cls, chapters: subject.chapters.length, files: fileCount });
+    subjects.push({ slug: subject.slug, name: subject.name, cls, chapters: ordered.filter((c) => c.files.length > 0).length, files: fileCount });
   }
 }
 
 const index = {
-  version: 1,
+  version: 2,
   generatedAt: manifest.generatedAt,
   subjects,
   fileTypes: STANDARD_TYPES.filter((t) => presentTypes.has(t)),
@@ -65,4 +67,4 @@ const index = {
 
 await writeFile(OUT_PATH, JSON.stringify(index) + "\n", "utf8");
 const bytes = Buffer.byteLength(JSON.stringify(index));
-console.log(`Search index: ${chapters.length} chapters, ${subjects.length} subject libraries, ${bytes} bytes → ${OUT_PATH}`);
+console.log(`Search index: ${chapters.length} chapters, ${subjects.length} subject libraries, ${bytes} bytes in ${OUT_PATH}`);

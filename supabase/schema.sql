@@ -1,17 +1,21 @@
--- CS (Commerce Students) — Postgres schema v2: STRUCTURE + SUBJECT CATALOGUE ONLY.
--- No notes / questions / answers exist yet. Run once in Supabase SQL Editor (see docs/GO_LIVE.md).
--- Modular monolith: one Postgres DB, RLS-enforced roles.
+-- CS (Commerce Students) - current Postgres schema (students only, no admin role).
+-- The notes library itself is static files in public storage described by
+-- data/notes-manifest.json; this schema only backs student accounts and their
+-- dashboard data. Applied changes live in supabase/migrations.
 
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null default '',
-  role text not null default 'student' check (role in ('student','admin')),
+  role text not null default 'student' check (role = 'student'),
   class_level int check (class_level in (11,12)),
   academic_session text default '2026-27',
   goal text default '',
   subject_slugs text[] not null default '{}',
+  subject_slugs_11 text[] not null default '{}',
+  subject_slugs_12 text[] not null default '{}',
+  compact_cards boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -37,6 +41,7 @@ insert into public.academic_sessions (label, is_current) values
   ('2026-27', true), ('2025-26', false), ('2024-25', false)
 on conflict (label) do nothing;
 
+-- Account-side subject list, kept in step with the notes manifest libraries.
 create table if not exists public.subjects (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
@@ -45,29 +50,20 @@ create table if not exists public.subjects (
   category text not null check (category in ('academic','skill','language')),
   classes int[] not null default '{}',
   description text default '',
-  status text not null default 'draft' check (status in ('draft','published')),
+  status text not null default 'published' check (status in ('draft','published')),
   sort_order int not null default 0
 );
 
--- Subject catalogue (structure/metadata only — no educational content).
-insert into public.subjects (slug, name, code, category, classes, description, status, sort_order) values
-  ('accountancy','Accountancy',null,'academic','{11,12}','Theory, formats and numerical practice — structure ready for class-specific chapters.','published',1),
-  ('business-studies','Business Studies',null,'academic','{11,12}','Class-specific chapters with case-study learning built into the chapter template.','published',2),
-  ('economics','Economics',null,'academic','{11,12}','Statistics, micro and macro foundations, kept in separate class sections.','published',3),
-  ('english-core','English Core',null,'language','{11,12}','Core English textbooks and chapters, organised by class.','published',4),
-  ('english-elective','English Elective',null,'language','{11,12}','Elective English kept distinct from English Core.','published',5),
-  ('mathematics','Mathematics',null,'academic','{11,12}','Formulas, worked practice and interactive tools ready in the chapter architecture.','published',6),
-  ('applied-mathematics','Applied Mathematics',null,'academic','{11,12}','A separate subject from Mathematics, with its own chapters and practice slots.','published',7),
-  ('informatics-practices','Informatics Practices',null,'academic','{11,12}','Kept separate from Information Technology (802).','published',8),
-  ('information-technology','Information Technology','802','skill','{11,12}','Skill subject (802) with practical-oriented chapter structure.','published',9),
-  ('entrepreneurship','Entrepreneurship',null,'academic','{11,12}','A standalone academic subject structure.','published',10),
-  ('marketing','Marketing','812','skill','{11,12}','Skill subject (812) with its own chapter and activity slots.','published',11),
-  ('legal-studies','Legal Studies',null,'academic','{11,12}','Configurable subject — enable per class and session in Admin.','draft',20),
-  ('computer-science','Computer Science',null,'academic','{11,12}','Configurable subject — kept distinct from Informatics Practices and IT.','draft',21),
-  ('physical-education','Physical Education',null,'academic','{11,12}','Configurable subject — enable per class and session in Admin.','draft',22),
-  ('psychology','Psychology',null,'academic','{11,12}','Configurable subject — enable per class and session in Admin.','draft',23),
-  ('artificial-intelligence','Artificial Intelligence',null,'skill','{11,12}','Configurable skill subject slot for future content.','draft',24),
-  ('data-science','Data Science',null,'skill','{11,12}','Configurable skill subject slot for future content.','draft',25)
+insert into public.subjects (slug, name, code, category, classes, sort_order) values
+  ('accountancy', 'Accountancy', null, 'academic', '{11,12}', 1),
+  ('business-studies', 'Business Studies', null, 'academic', '{11,12}', 2),
+  ('economics', 'Economics', null, 'academic', '{11}', 3),
+  ('introductory-macroeconomics', 'Introductory Macroeconomics', null, 'academic', '{12}', 4),
+  ('indian-economic-development', 'Indian Economic Development', null, 'academic', '{12}', 5),
+  ('english-core', 'English Core', null, 'language', '{11,12}', 6),
+  ('entrepreneurship', 'Entrepreneurship', null, 'academic', '{11,12}', 7),
+  ('informatics-practices', 'Informatics Practices', null, 'academic', '{11,12}', 8),
+  ('information-technology', 'Information Technology', '802', 'skill', '{11,12}', 9)
 on conflict (slug) do nothing;
 
 create table if not exists public.subject_sections (
@@ -78,18 +74,6 @@ create table if not exists public.subject_sections (
   sort_order int not null default 0,
   unique (subject_id, class_level, name)
 );
-insert into public.subject_sections (subject_id, class_level, name, sort_order)
-  select id, 11, 'Statistics for Economics', 1 from public.subjects where slug = 'economics'
-on conflict do nothing;
-insert into public.subject_sections (subject_id, class_level, name, sort_order)
-  select id, 11, 'Introductory Microeconomics', 2 from public.subjects where slug = 'economics'
-on conflict do nothing;
-insert into public.subject_sections (subject_id, class_level, name, sort_order)
-  select id, 12, 'Introductory Macroeconomics', 1 from public.subjects where slug = 'economics'
-on conflict do nothing;
-insert into public.subject_sections (subject_id, class_level, name, sort_order)
-  select id, 12, 'Indian Economic Development', 2 from public.subjects where slug = 'economics'
-on conflict do nothing;
 
 create table if not exists public.student_subjects (
   user_id uuid not null references public.profiles(id) on delete cascade,
@@ -170,7 +154,50 @@ create table if not exists public.notifications (
   created_at timestamptz not null default now()
 );
 
--- ── Row Level Security ──────────────────────────────────────────────────────
+-- Auth rate limiting (service role only).
+create table if not exists public.auth_rate_limits (
+  action text not null,
+  key text not null,
+  window_start timestamptz not null default now(),
+  count int not null default 0,
+  primary key (action, key)
+);
+
+create or replace function public.consume_auth_attempt(
+  p_action text, p_key text, p_limit int, p_window_seconds int
+)
+returns table (allowed boolean, retry_after int)
+language plpgsql security definer set search_path = public as $$
+declare
+  v_now timestamptz := now();
+  v_key text := left(p_key, 320);
+  v_window interval := make_interval(secs => p_window_seconds);
+  v_row public.auth_rate_limits%rowtype;
+begin
+  if p_limit is null or p_limit < 1 or p_window_seconds is null or p_window_seconds < 1 then
+    raise exception 'invalid rate limit parameters';
+  end if;
+  insert into public.auth_rate_limits as l (action, key, window_start, count)
+  values (p_action, v_key, v_now, 1)
+  on conflict (action, key) do update
+    set window_start = case when l.window_start + v_window <= v_now then v_now else l.window_start end,
+        count = case when l.window_start + v_window <= v_now then 1 else l.count + 1 end
+  returning l.* into v_row;
+  allowed := v_row.count <= p_limit;
+  retry_after := greatest(1, ceil(extract(epoch from (v_row.window_start + v_window - v_now)))::int);
+  return next;
+end; $$;
+
+-- Recovery codes for password reset without email (service role only, hash only).
+create table if not exists public.recovery_codes (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text not null unique,
+  code_hash text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Row Level Security: students read published rows and manage only their own data.
 alter table public.profiles enable row level security;
 alter table public.academic_sessions enable row level security;
 alter table public.subjects enable row level security;
@@ -184,31 +211,20 @@ alter table public.student_progress enable row level security;
 alter table public.personal_notes enable row level security;
 alter table public.study_plans enable row level security;
 alter table public.notifications enable row level security;
-
-create or replace function public.is_admin() returns boolean language sql stable as
-  $$ select exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin') $$;
+alter table public.auth_rate_limits enable row level security;
+alter table public.recovery_codes enable row level security;
 
 create policy "own profile" on public.profiles for all
-  using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
+  using (id = auth.uid()) with check (id = auth.uid());
 create policy "subjects read published" on public.subjects for select
-  using (status = 'published' or public.is_admin());
-create policy "subjects admin write" on public.subjects for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (status = 'published');
 create policy "sections read" on public.subject_sections for select
-  using (exists (select 1 from public.subjects s where s.id = subject_id and (s.status='published' or public.is_admin())));
-create policy "sections admin write" on public.subject_sections for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (exists (select 1 from public.subjects s where s.id = subject_id and s.status = 'published'));
 create policy "chapters read published" on public.chapters for select
-  using (status = 'published' or public.is_admin());
-create policy "chapters admin write" on public.chapters for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (status = 'published');
 create policy "content read published" on public.content_items for select
-  using (status = 'published' or public.is_admin());
-create policy "content admin write" on public.content_items for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (status = 'published');
 create policy "sessions read" on public.academic_sessions for select using (true);
-create policy "sessions admin write" on public.academic_sessions for all
-  using (public.is_admin()) with check (public.is_admin());
 create policy "own enrolments" on public.student_subjects for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own bookmarks" on public.bookmarks for all
@@ -220,10 +236,25 @@ create policy "own notes" on public.personal_notes for all
 create policy "own plans" on public.study_plans for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own notifications" on public.notifications for select
-  using (user_id = auth.uid() or user_id is null or public.is_admin());
-create policy "notifications admin write" on public.notifications for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (user_id = auth.uid() or user_id is null);
 create policy "topics read via chapter" on public.topics for select
-  using (exists (select 1 from public.chapters c where c.id = chapter_id and (c.status='published' or public.is_admin())));
-create policy "topics admin write" on public.topics for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (exists (select 1 from public.chapters c where c.id = chapter_id and c.status = 'published'));
+
+-- Students may edit only safe profile columns, never role, id, or delete/re-insert.
+revoke insert, delete, update on public.profiles from anon, authenticated;
+grant update (
+  full_name,
+  class_level,
+  academic_session,
+  goal,
+  subject_slugs,
+  subject_slugs_11,
+  subject_slugs_12,
+  compact_cards
+) on public.profiles to authenticated;
+
+-- Service-role-only objects.
+revoke all on table public.auth_rate_limits from anon, authenticated;
+revoke all on function public.consume_auth_attempt(text, text, int, int) from public, anon, authenticated;
+grant execute on function public.consume_auth_attempt(text, text, int, int) to service_role;
+revoke all on table public.recovery_codes from anon, authenticated;

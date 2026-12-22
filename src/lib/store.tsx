@@ -2,8 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import type { User, Profile, Bookmark, Note, PlanItem, AppNotification, Role } from "./types";
 import { supabase, isSupabaseConfigured } from "./supabase";
-import { applyTheme, normaliseTheme, THEME_KEY } from "./theme";
-type SignUpResult = { error: string | null; needsVerification: boolean };
+type SignUpResult = { error: string | null; recoveryCode: string | null };
 interface Ctx {
   configured: boolean; user: User | null; profile: Profile; bookmarks: Bookmark[]; notes: Note[]; plan: PlanItem[]; notifications: AppNotification[];
   signIn: (email: string, password: string, captchaToken?: string) => Promise<string | null>;
@@ -18,16 +17,16 @@ interface Ctx {
   ready: boolean;
 }
 const C = createContext<Ctx | null>(null);
-const NOT_CONFIGURED = "Accounts are temporarily unavailable. Please try again shortly.";
-const EMPTY_PROFILE: Profile = { classLevel: "", session: "2026–27", subjects: [], goal: "", subjectsByClass: { "11": [], "12": [] }, compact: false, theme: "system" };
+const NOT_CONFIGURED = "Accounts are temporarily unavailable. Try again shortly.";
+const EMPTY_PROFILE: Profile = { classLevel: "", session: "2026-27", subjects: [], goal: "", subjectsByClass: { "11": [], "12": [] }, compact: false };
+// The server routes already return plain messages. Only translate raw upstream
+// wording that could still arrive from the Supabase SDK (for example on Google sign-in).
 function mapErr(msg: string): string {
   const m = msg.toLowerCase();
-  if (m.includes("invalid login credentials")) return "Email or password is incorrect";
-  if (m.includes("already registered") || m.includes("already exists")) return "An account with this email already exists. Try logging in";
-  if (m.includes("email not confirmed")) return "Please verify your email first — check your inbox for the confirmation link";
-  if (m.includes("password should be") || m.includes("weak password")) return "Password is too weak — use at least 8 characters";
-  if (m.includes("rate limit") || m.includes("too many")) return "Too many attempts. Wait a minute and try again";
-  if (m.includes("fetch") || m.includes("network")) return "Could not reach the server. Check your connection and try again";
+  if (m.includes("invalid login credentials")) return "Email or password is incorrect.";
+  if (m.includes("already registered") || m.includes("already exists") || m.includes("email_exists")) return "An account with this email already exists. Log in instead.";
+  if (m.includes("password should be") || m.includes("weak password")) return "Password is too weak. Use at least 8 characters.";
+  if (m.includes("fetch") || m.includes("network")) return "Could not reach the server. Check your connection and try again.";
   return msg;
 }
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -44,10 +43,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const loadUserData = useCallback(async (u: { id: string; email: string; name: string }) => {
     if (!supabase) return;
     const { data: prof } = await supabase.from("profiles").select("*").eq("id", u.id).single();
-    let role: Role = "student";
+    const role: Role = "student";
     let slugs: string[] = [];
     if (prof) {
-      role = (prof.role as Role) || "student";
       slugs = (prof.subject_slugs as string[]) || [];
       const profCls = prof.class_level ? String(prof.class_level) as Profile["classLevel"] : "";
       const byClass: Partial<Record<"11" | "12", string[]>> = {
@@ -57,12 +55,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (profCls && slugs.length) byClass[profCls] = slugs;
       setProfileS({
         classLevel: profCls,
-        session: prof.academic_session || "2026–27",
+        session: prof.academic_session || "2026-27",
         subjects: slugs,
         goal: prof.goal || "",
         subjectsByClass: byClass,
         compact: Boolean(prof.compact_cards),
-        theme: normaliseTheme(prof.theme),
       });
     } else {
       await supabase.from("profiles").insert({ id: u.id, full_name: u.name, role: "student", subject_slugs: [] });
@@ -72,12 +69,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const fromEnrol = ((enrol || []) as unknown as { subjects: { slug: string } | null }[]).map(r => r.subjects?.slug).filter(Boolean) as string[];
       if (fromEnrol.length) { slugs = fromEnrol; setProfileS(p => ({ ...p, subjects: fromEnrol })); }
     }
-    const mode = normaliseTheme(prof?.theme);
-
-    applyTheme(mode);
-
-    try { window.localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
-
     setUser({ id: u.id, name: u.name || prof?.full_name || u.email.split("@")[0], email: u.email, role });
     const [bm, nt, pl, nf] = await Promise.all([
       supabase.from("bookmarks").select("*").eq("user_id", u.id).order("created_at", { ascending: false }),
@@ -121,19 +112,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   };
   const signIn = async (email: string, password: string, captchaToken?: string): Promise<string | null> => {
     const { ok, data } = await post("/api/auth/login", { email: email.trim(), password, captchaToken });
-    return ok ? null : mapErr(String(data.error || "Could not sign you in"));
+    return ok ? null : mapErr(String(data.error || "Could not log you in"));
   };
   const signUp = async (name: string, email: string, password: string, captchaToken?: string): Promise<SignUpResult> => {
     const { ok, data } = await post("/api/auth/signup", { name: name.trim(), email: email.trim(), password, captchaToken });
-    if (!ok) return { error: mapErr(String(data.error || "Could not create your account")), needsVerification: false };
-    return { error: null, needsVerification: Boolean(data.needsVerification) };
+    if (!ok) return { error: mapErr(String(data.error || "Could not create your account")), recoveryCode: null };
+    return { error: null, recoveryCode: typeof data.recoveryCode === "string" ? data.recoveryCode : null };
   };
   const signInWithGoogle = async (): Promise<string | null> => {
     if (!supabase) return NOT_CONFIGURED;
     const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=/dashboard` } });
     if (error) {
       console.error("Google sign-in could not start:", error.message);
-      return "Google sign-in failed. Please try email instead.";
+      return "Google sign-in failed. Use email instead.";
     }
     return null;
   };
@@ -157,7 +148,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const prevByClass = p.subjectsByClass || profile.subjectsByClass || { "11": [], "12": [] };
     const activeCls: "11" | "12" = p.classLevel || "11";
     const byClass = { ...prevByClass, [activeCls]: p.subjects };
-    const merged: Profile = { ...profile, ...p, subjectsByClass: byClass, compact: p.compact ?? profile.compact ?? false, theme: p.theme ?? profile.theme ?? "system" };
+    const merged: Profile = { ...profile, ...p, subjectsByClass: byClass, compact: p.compact ?? profile.compact ?? false };
     setProfileS(merged);
     if (!supabase || !uid) return;
     void (async () => {
@@ -169,7 +160,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         subject_slugs_11: byClass["11"] || [],
         subject_slugs_12: byClass["12"] || [],
         compact_cards: Boolean(merged.compact),
-        theme: merged.theme || "system",
       }).eq("id", uid);
       if (subjectIds.current.size === 0) {
         const { data } = await supabase.from("subjects").select("id,slug");
@@ -184,7 +174,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const existing = bookmarks.find(x => x.href === b.href);
     if (existing) {
       setBookmarks(prev => prev.filter(x => x.id !== existing.id));
-      // NOTE: supabase builders only execute when awaited/then'd — always await deletes.
+      // NOTE: supabase builders only execute when awaited/then'd - always await deletes.
       if (supabase && uid) void (async () => { const { error } = await supabase.from("bookmarks").delete().eq("id", existing.id); if (error) { console.error("Bookmark delete failed", error.message); setBookmarks(prev => [existing, ...prev]); } })();
     } else if (supabase && uid) {
       void supabase.from("bookmarks").insert({ user_id: uid, title: b.title, href: b.href, kind: b.kind }).select("*").single()

@@ -3,15 +3,15 @@ import { expect, type Page, type APIRequestContext } from "@playwright/test";
 export const PASSWORD = process.env.CS_TEST_PASSWORD || "";
 export const EMAIL_A = process.env.E2E_STUDENT_A_EMAIL || "";
 export const EMAIL_B = process.env.E2E_STUDENT_B_EMAIL || "";
-export const EMAIL_ADMIN = process.env.E2E_ADMIN_EMAIL || "";
-export const hasAccounts = Boolean(PASSWORD && EMAIL_A && EMAIL_B && EMAIL_ADMIN);
+export const hasAccounts = Boolean(PASSWORD && EMAIL_A && EMAIL_B);
 
 export async function signIn(page: Page, email: string, password: string = PASSWORD) {
   await page.goto("/login");
   await page.locator("#email").fill(email);
   await page.locator("#pw").fill(password);
-  await page.getByRole("button", { name: "Continue with email" }).click();
-  await page.waitForURL("**/dashboard", { timeout: 20_000 });
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  await page.waitForURL((url) => new URL(url).pathname === "/dashboard", { timeout: 20_000 });
+  await expect(page.getByRole("heading", { name: "My subjects" })).toBeVisible();
 }
 
 /** Deletes a throwaway auth user through the Supabase admin API (service key never reaches the browser). */

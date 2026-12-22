@@ -1,7 +1,8 @@
-// Flatten the notes manifest into the exact set of objects the site publishes.
-// "library" = the 980 notes and paper PDFs; "index" = the 13 subject/paper index PDFs.
-// storagePath is unique, so chapters that appear twice (inside sections for Class 11
-// Economics) are only counted once.
+// Flatten the notes manifest into the exact set of objects the site publishes:
+// every notes chapter PDF and every previous year paper PDF. Index PDFs are
+// read for validation only and are never uploaded or served (round 2).
+// storagePath is unique, so chapters that appear inside sections for Class 11
+// Economics are only counted once.
 
 export function collectManifestFiles(manifest) {
   const byPath = new Map();
@@ -11,9 +12,8 @@ export function collectManifestFiles(manifest) {
     byPath.set(file.storagePath, { ...file, group, ...extra });
   };
 
-  for (const [cls, data] of Object.entries(manifest.classes)) {
-    for (const subject of data.subjects) {
-      add(subject.index, "index", { cls, subject: subject.slug, kind: "subject-index" });
+  for (const cls of Object.keys(manifest.classes)) {
+    for (const subject of manifest.classes[cls].subjects) {
       for (const chapter of subject.chapters) {
         for (const file of chapter.files) {
           add(file, "library", {
@@ -30,7 +30,6 @@ export function collectManifestFiles(manifest) {
   }
 
   if (manifest.papers) {
-    add(manifest.papers.index, "index", { cls: "12", subject: "papers", kind: "papers-index" });
     for (const subject of manifest.papers.subjects) {
       for (const year of subject.years) {
         for (const file of year.files) {
@@ -39,6 +38,7 @@ export function collectManifestFiles(manifest) {
             subject: subject.slug,
             year: year.year,
             type: file.type,
+            variant: file.variant || null,
             kind: "paper",
           });
         }

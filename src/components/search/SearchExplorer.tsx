@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Download, FileText, Search, X } from "lucide-react";
 import { useNotesIndex } from "@/lib/use-notes-index";
 import {
   EMPTY_FILTERS,
@@ -14,17 +13,12 @@ import {
   chapterHref,
   downloadHref,
   downloadLabel,
-  formatBytes,
-  formatPages,
+  previewHref,
   subjectHref,
 } from "@/lib/notes-format";
 
 function toggle(current: string | null, value: string): string | null {
   return current === value ? null : value;
-}
-
-function countLabel(count: number): string {
-  return `${count}`;
 }
 
 export default function SearchExplorer() {
@@ -46,6 +40,8 @@ export default function SearchExplorer() {
   }, [index, output, started, filters.subject]);
 
   const typeOptions = index ? index.fileTypes : [];
+  const resultCount = output ? output.results.length : 0;
+  const fileCount = output ? output.results.reduce((n, r) => n + r.files.length, 0) : 0;
 
   return (
     <div>
@@ -53,45 +49,39 @@ export default function SearchExplorer() {
         <label htmlFor="notes-search-input" className="label">
           Search chapters, subjects and files
         </label>
-        <div className="flex items-center gap-3 rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)] px-4 focus-within:border-[var(--accent)]">
-          <Search size={19} className="shrink-0 text-[var(--muted)]" aria-hidden />
+        <div className="flex flex-wrap items-center gap-2">
           <input
             id="notes-search-input"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Try a chapter name, subject or file name"
+            placeholder="Type a chapter, subject or file name"
             autoComplete="off"
-            className="min-h-12 w-full min-w-0 bg-transparent text-base text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none"
+            className="input min-w-0 flex-1"
           />
           {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search text"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--muted)] hover:bg-[var(--fill)] hover:text-[var(--fg)]"
-            >
-              <X size={17} aria-hidden />
+            <button type="button" onClick={() => setQuery("")} className="btn-ghost">
+              Clear
             </button>
           ) : null}
         </div>
 
         {error ? (
-          <p role="alert" className="mt-4 text-sm text-[var(--danger)]">
+          <p role="alert" className="mt-4 text-base text-[var(--fg)]">
             {error} Please refresh the page to try again.
           </p>
         ) : null}
 
         {!index && !error ? (
-          <p className="mt-4 text-sm text-[var(--muted)]" role="status">
-            Loading the search index…
+          <p className="mt-4 text-base text-[var(--muted)]" role="status">
+            Loading search.
           </p>
         ) : null}
 
         {index && output ? (
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-5">
             <fieldset>
-              <legend className="text-sm font-semibold text-[var(--fg-2)]">Class</legend>
+              <legend className="text-base font-semibold text-[var(--fg)]">Class</legend>
               <div className="mt-2 flex flex-wrap gap-2">
                 {(["11", "12"] as const).map((cls) => {
                   const pressed = filters.cls === cls;
@@ -103,7 +93,7 @@ export default function SearchExplorer() {
                       aria-pressed={pressed}
                       onClick={() => setFilters((f) => ({ ...f, cls: toggle(f.cls, cls), subject: null, chapter: null }))}
                     >
-                      Class {cls} <span className="chip-count">({countLabel(output.facets.class[cls] || 0)})</span>
+                      Class {cls} ({output.facets.class[cls] || 0})
                     </button>
                   );
                 })}
@@ -111,8 +101,8 @@ export default function SearchExplorer() {
             </fieldset>
 
             <fieldset>
-              <legend className="text-sm font-semibold text-[var(--fg-2)]">Subject</legend>
-              <p className="mt-1 text-xs text-[var(--muted)]">Counts are the number of matching chapters in each subject.</p>
+              <legend className="text-base font-semibold text-[var(--fg)]">Subject</legend>
+              <p className="mt-1 text-[15px] text-[var(--muted)]">Counts show matching chapters in each subject.</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {subjectOptions.map((s) => (
                   <button
@@ -122,19 +112,18 @@ export default function SearchExplorer() {
                     aria-pressed={filters.subject === s.slug}
                     onClick={() => setFilters((f) => ({ ...f, subject: toggle(f.subject, s.slug), chapter: null }))}
                   >
-                    {s.name} <span className="text-[var(--muted)]">· Class {s.cls}</span>{" "}
-                    <span className="chip-count">({s.count})</span>
+                    {s.name} ({s.count})
                   </button>
                 ))}
                 {started && subjectOptions.length === 0 ? (
-                  <span className="text-sm text-[var(--muted)]">No subjects match yet.</span>
+                  <span className="text-base text-[var(--muted)]">No subjects match yet.</span>
                 ) : null}
               </div>
             </fieldset>
 
             <fieldset>
-              <legend className="text-sm font-semibold text-[var(--fg-2)]">File type</legend>
-              <p className="mt-1 text-xs text-[var(--muted)]">Counts are the number of matching chapters that contain that file type.</p>
+              <legend className="text-base font-semibold text-[var(--fg)]">File type</legend>
+              <p className="mt-1 text-[15px] text-[var(--muted)]">Counts show matching chapters with each file type.</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {typeOptions.map((type) => (
                   <button
@@ -144,21 +133,23 @@ export default function SearchExplorer() {
                     aria-pressed={filters.type === type}
                     onClick={() => setFilters((f) => ({ ...f, type: toggle(f.type, type) }))}
                   >
-                    {type} <span className="chip-count">({output.facets.fileType[type] || 0})</span>
+                    {type} ({output.facets.fileType[type] || 0})
                   </button>
                 ))}
               </div>
             </fieldset>
 
             <fieldset>
-              <legend className="text-sm font-semibold text-[var(--fg-2)]">Chapter</legend>
-              <p className="mt-1 text-xs text-[var(--muted)]">
-                Counts are the number of matching files in that chapter. Only chapters matching the text and other filters are listed.
+              <legend className="text-base font-semibold text-[var(--fg)]">Chapter</legend>
+              <p className="mt-1 text-[15px] text-[var(--muted)]">
+                Counts show matching files in each chapter. Choose a subject or type to shorten the list.
               </p>
-              {output.chapterOptions.length === 0 ? (
-                <p className="mt-2 text-sm text-[var(--muted)]">No chapter matches the current text and filters.</p>
+              {!started ? (
+                <p className="mt-2 text-base text-[var(--muted)]">Search or choose a filter to see chapter options.</p>
+              ) : output.chapterOptions.length === 0 ? (
+                <p className="mt-2 text-base text-[var(--muted)]">No chapter matches the current text and filters.</p>
               ) : (
-                <div className={`mt-2 flex flex-wrap gap-2 ${output.chapterOptions.length > 8 ? "max-h-56 overflow-y-auto rounded-xl border border-[var(--line)] p-2" : ""}`}>
+                <div className="mt-2 flex max-h-64 flex-wrap gap-2 overflow-y-auto rounded-xl border border-[var(--line)] p-2">
                   {output.chapterOptions.map((c) => (
                     <button
                       key={c.id}
@@ -167,8 +158,7 @@ export default function SearchExplorer() {
                       aria-pressed={filters.chapter === c.id}
                       onClick={() => setFilters((f) => ({ ...f, chapter: toggle(f.chapter, c.id) }))}
                     >
-                      {c.label} <span className="text-[var(--muted)]">· {c.subjectName}</span>{" "}
-                      <span className="chip-count">({c.count})</span>
+                      {c.label} ({c.count})
                     </button>
                   ))}
                 </div>
@@ -176,8 +166,8 @@ export default function SearchExplorer() {
             </fieldset>
 
             {active ? (
-              <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="btn-quiet !min-h-10 -ml-2 text-sm">
-                <X size={15} aria-hidden /> Clear filters
+              <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="btn-ghost">
+                Clear filters
               </button>
             ) : null}
           </div>
@@ -187,44 +177,33 @@ export default function SearchExplorer() {
       {index && output ? (
         <div className="mt-8" aria-live="polite">
           {!started ? (
-            <div className="card p-6 sm:p-8">
-              <h2 className="font-display text-xl font-semibold text-[var(--fg)]">Start typing, or pick a filter</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-                Search looks at real chapter names, subject names, file names and file types. It does not guess abbreviations, so
-                typing <strong className="font-semibold text-[var(--fg-2)]">brs</strong> will not find Bank Reconciliation Statement —
-                type the words as they appear.
+            <div className="card p-6">
+              <h2 className="font-display text-[22px] font-semibold text-[var(--fg)]">Search by name</h2>
+              <p className="mt-2 max-w-[65ch] text-[18px] leading-[1.6] text-[var(--muted)]">
+                Search looks at real chapter names, subject names, file names and file types. Type the words as they appear, or choose a
+                class, subject or file type above.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/classes/11" className="btn-ghost !min-h-11 !text-sm">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <Link href="/classes/11" className="btn-ghost">
                   Browse Class 11
                 </Link>
-                <Link href="/classes/12" className="btn-ghost !min-h-11 !text-sm">
+                <Link href="/classes/12" className="btn-ghost">
                   Browse Class 12
                 </Link>
               </div>
             </div>
-          ) : output.results.length === 0 ? (
-            <div className="card p-6 sm:p-8">
-              <h2 className="font-display text-xl font-semibold text-[var(--fg)]">No chapter or file matches</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-                Nothing in the library matches {trimmed ? <strong className="font-semibold text-[var(--fg-2)]">“{trimmed}”</strong> : "these filters"}
-                {active ? " with the selected filters" : ""}. Check the spelling, try fewer words, or browse all notes by class:
+          ) : resultCount === 0 ? (
+            <div className="card p-6">
+              <h2 className="font-display text-[22px] font-semibold text-[var(--fg)]">No results</h2>
+              <p className="mt-2 max-w-[65ch] text-[18px] leading-[1.6] text-[var(--muted)]">
+                Nothing matches {trimmed ? `"${trimmed}"` : "these filters"}
+                {active ? " with the selected filters" : ""}. Check the spelling, try fewer words, or clear the filters.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/classes/11" className="btn-primary !min-h-11 !text-sm">
-                  Class 11 notes
-                </Link>
-                <Link href="/classes/12" className="btn-primary !min-h-11 !text-sm">
-                  Class 12 notes
-                </Link>
-              </div>
             </div>
           ) : (
             <>
-              <p className="text-sm text-[var(--muted)]">
-                {output.results.length} {output.results.length === 1 ? "chapter" : "chapters"}{" "}
-                {trimmed ? <>match “{trimmed}”</> : "match the selected filters"}
-                {output.results.length !== 1 ? "" : ""}. Showing matching files with a download for each.
+              <p className="text-base text-[var(--muted)]">
+                {resultCount} {resultCount === 1 ? "chapter" : "chapters"}, {fileCount} {fileCount === 1 ? "file" : "files"}.
               </p>
               <ol className="mt-4 grid gap-4">
                 {output.results.map((result) => (
@@ -244,58 +223,35 @@ function ChapterResult({ result }: { result: SearchResult }) {
   return (
     <li>
       <article className="card p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--muted)]">
-              Class {chapter.cls} · {chapter.subjectName}
-              {chapter.book ? ` · ${chapter.book}` : ""}
-            </p>
-            <h2 className="mt-1 font-display text-xl font-semibold leading-snug text-[var(--fg)]">
-              <Link href={chapterHref(chapter.cls, chapter.subject, chapter.slug)} className="link-quiet">
-                {chapter.name}
-              </Link>
-            </h2>
-          </div>
-          <Link
-            href={chapterHref(chapter.cls, chapter.subject, chapter.slug)}
-            className="btn-ghost !min-h-11 shrink-0 !px-4 !text-sm"
-            aria-label={`Open chapter ${chapter.name}`}
-          >
-            Open chapter
+        <p className="text-[15px] font-medium text-[var(--muted)]">
+          Class {chapter.cls} |{" "}
+          <Link href={subjectHref(chapter.cls, chapter.subject)} className="underline underline-offset-4 hover:text-[var(--fg)]">
+            {chapter.subjectName}
           </Link>
-        </div>
+          {chapter.book ? ` | ${chapter.book}` : ""}
+        </p>
+        <h2 className="mt-1 font-display text-[22px] font-semibold leading-snug text-[var(--fg)]">
+          <Link href={chapterHref(chapter.cls, chapter.subject, chapter.slug)} className="hover:underline hover:underline-offset-4">
+            {chapter.name}
+          </Link>
+        </h2>
 
-        <ul className="mt-4 grid gap-2">
+        <ul className="list-card mt-4">
           {files.map((file) => (
-            <li
-              key={file.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-3"
-            >
-              <div className="flex min-w-0 items-start gap-2.5">
-                <FileText size={16} aria-hidden className="mt-1 shrink-0 text-[var(--muted)]" />
-                <div className="min-w-0">
-                  <p className="break-words text-sm font-medium text-[var(--fg)]">{file.filename}</p>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">
-                    {file.type} · PDF · {formatPages(file.pages)} · {formatBytes(file.bytes)}
-                  </p>
+            <li key={file.id} className="list-row">
+              <div className="file-row">
+                <div className="min-w-0 flex-1">
+                  <a href={previewHref(file.id)} target="_blank" rel="noopener noreferrer" className="file-name inline-block">
+                    {file.filename}
+                  </a>
                 </div>
+                <a href={downloadHref(file.id)} download aria-label={downloadLabel(file.filename)} className="btn-download shrink-0">
+                  Download
+                </a>
               </div>
-              <a
-                href={downloadHref(file.id)}
-                download
-                aria-label={downloadLabel(file.type, chapter.name, file.bytes)}
-                className="btn-ghost !min-h-11 shrink-0 !px-4 !text-sm"
-              >
-                <Download size={15} aria-hidden /> Download
-              </a>
             </li>
           ))}
         </ul>
-
-        <p className="mt-3 text-xs text-[var(--muted)]">
-          Subject: <Link href={subjectHref(chapter.cls, chapter.subject)} className="link-quiet">{chapter.subjectName}</Link>
-          {chapter.missing.length > 0 ? ` · This chapter is not finished yet: ${chapter.files.length} of ${chapter.expected} files are here.` : ""}
-        </p>
       </article>
     </li>
   );

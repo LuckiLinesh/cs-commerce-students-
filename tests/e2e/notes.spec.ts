@@ -1,21 +1,51 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import manifestJson from "../../data/notes-manifest.json";
 import { expectNoHorizontalOverflow } from "./helpers";
 
-// The manifest is the single source of truth for every assertion here.
-const manifest = manifestJson as unknown as {
-  classes: Record<string, { subjects: Array<{ slug: string; name: string; chapters: Array<{ slug: string; name: string; files: Array<{ id: string; filename: string; bytes: number; pages: number; sha256: string; type: string; storagePath: string }>; expectedTypes: string[]; missing: string[] }>; index: { id: string; filename: string } }> }>;
-  papers: { index: { id: string; filename: string } | null; subjects: Array<{ slug: string; name: string; years: Array<{ year: number; files: Array<{ id: string; filename: string; type: string }> }> }> };
-};
+interface MFile {
+  id: string;
+  type: string;
+  variant?: string | null;
+  filename: string;
+  bytes: number;
+  pages: number;
+  sha256: string;
+  storagePath: string;
+}
+interface MChapter {
+  slug: string;
+  name: string;
+  order: number;
+  files: MFile[];
+  missing: string[];
+  expectedTypes: string[];
+}
+interface MSubject {
+  slug: string;
+  name: string;
+  chapters: MChapter[];
+  sections?: Array<{ name: string; chapters: MChapter[] }>;
+  chapterCount: number;
+  fileCount: number;
+}
+interface MManifest {
+  classes: Record<string, { subjects: MSubject[] }>;
+  papers: {
+    subjects: Array<{ slug: string; name: string; years: Array<{ year: string; files: MFile[] }> }>;
+  };
+}
+
+const manifest = manifestJson as unknown as MManifest;
 
 function subject(cls: string, slug: string) {
   return manifest.classes[cls].subjects.find((s) => s.slug === slug)!;
 }
 
 const sha256 = (buf: Uint8Array) => createHash("sha256").update(buf).digest("hex");
+const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+const decodeHtml = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
 const BRS = subject("11", "accountancy").chapters.find((c) => c.slug === "bank-reconciliation-statement")!;
 const BRS_PATH = "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement";
@@ -30,11 +60,12 @@ test.describe("Notes download API", () => {
     expect(full.headers()["content-type"]).toBe("application/pdf");
     expect(full.headers()["x-content-type-options"]).toBe("nosniff");
     expect(full.headers()["x-frame-options"]).toBe("DENY");
+    expect(full.headers()["content-security-policy"] || "").toContain("frame-ancestors 'none'");
     expect(full.headers()["etag"]).toBe(`"${NOTES_FILE.sha256}"`);
     expect(full.headers()["cache-control"]).toContain("s-maxage=86400");
     const disposition = full.headers()["content-disposition"];
     expect(disposition).toContain("attachment");
-    expect(disposition).toContain(NOTES_FILE.filename);
+    expect(disposition).toContain(`filename="${NOTES_FILE.filename}"`);
     expect(disposition).toContain("filename*=UTF-8''");
     expect(disposition).toContain(encodeURIComponent(NOTES_FILE.filename));
     const body = await full.body();
@@ -53,10 +84,12 @@ test.describe("Notes download API", () => {
     expect(range.headers()["content-range"]).toBe(`bytes 0-99/${NOTES_FILE.bytes}`);
     expect((await range.body()).byteLength).toBe(100);
 
-    // Preview is inline and may be framed only by this site.
+    // Preview (new-tab PDF viewer) is inline and may be framed only by this site.
     const inline = await request.get(`/api/notes/${NOTES_FILE.id}?inline=1`);
     expect(inline.status()).toBe(200);
+    expect(inline.headers()["content-type"]).toBe("application/pdf");
     expect(inline.headers()["content-disposition"]).toContain("inline;");
+    expect(inline.headers()["content-disposition"]).toContain(NOTES_FILE.filename);
     expect(inline.headers()["x-frame-options"]).toBe("SAMEORIGIN");
     expect(inline.headers()["content-security-policy"] || "").toContain("frame-ancestors 'self'");
     expect(sha256(await inline.body())).toBe(NOTES_FILE.sha256);
@@ -69,63 +102,55 @@ test.describe("Notes download API", () => {
 });
 
 test.describe("Chapter pages", () => {
-  test("stay small and request no PDFs or previews until the reader asks", async ({ page, request, isMobile }) => {
+  test("list name and Download only, open the PDF in a new tab, and request no PDFs on load", async ({ page, request }) => {
     const seen: string[] = [];
     page.on("request", (r) => seen.push(r.url()));
     await page.goto(BRS_PATH);
     await page.waitForLoadState("networkidle");
 
-    const trigger = isMobile ? page.getByRole("link", { name: `Open preview of Notes for ${BRS.name}` }) : page.getByRole("button", { name: `Preview Notes for ${BRS.name}` });
-    await expect(trigger).toBeVisible();
-
-    // No PDF fetch (neither via the API route nor from the storage host) before a preview opens.
+    // No PDF fetch (neither via the API route nor from the storage host) before a reader asks.
     const pdfRequests = seen.filter((u) => u.includes("/api/notes/") || /\.pdf(\?|$)/i.test(u));
     expect(pdfRequests, `unexpected file fetches on load: ${pdfRequests.join(", ")}`).toEqual([]);
-    const previewFrames = page.locator("iframe");
-    expect(await previewFrames.count()).toBe(0);
+    expect(await page.locator("iframe").count()).toBe(0);
 
     // HTML document itself is well under 300 KB.
     const html = await (await request.get(BRS_PATH)).text();
     expect(Buffer.byteLength(html), "chapter HTML size in bytes").toBeLessThan(300 * 1024);
 
-    // Heading, context line and honest file count.
+    // Title and optional short description from the chapter's own notes; no chips, tabs or count row.
     await expect(page.getByRole("heading", { level: 1, name: BRS.name })).toBeVisible();
-    await expect(page.locator("header .eyebrow")).toContainText(`Class 11 · Accountancy`);
-    await expect(page.getByText(`${BRS.files.length} files in this chapter`)).toBeVisible();
+    const headerText = norm(await page.locator("main header").innerText());
+    expect(headerText.split(" ").length).toBeGreaterThan(12);
+    await expect(page.locator("main header .eyebrow")).toHaveCount(0);
+    await expect(page.getByRole("tab")).toHaveCount(0);
+    await expect(page.getByText(/files in this chapter|\d+ files\b/i)).toHaveCount(0);
+    await expect(page.getByText(/not complete yet|Still missing/i)).toHaveCount(0);
+    await expect(page.locator("main p")).toHaveCount(1);
 
-    // Tabs exist only for types that are really in the chapter (plus Overview).
-    const expectedTypes = Array.from(new Set(BRS.files.map((f) => f.type)));
-    await expect(page.getByRole("tab")).toHaveCount(expectedTypes.length + 1);
-    await expect(page.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
-
-    // Every file is listed with a real name, page count, size and accessible download label.
-    for (const f of BRS.files) {
-      await expect(page.getByRole("heading", { level: 3, name: f.filename })).toBeVisible();
-      await expect(page.getByRole("link", { name: new RegExp(`^Download .+ — ${f.type} for ${BRS.name}, PDF$`) })).toHaveAttribute("href", `/api/notes/${f.id}`);
-    }
-
-    if (isMobile) {
-      // Mobile: preview link opens the PDF in a new tab; no inline iframe.
-      await expect(trigger).toHaveAttribute("href", `/api/notes/${NOTES_FILE.id}?inline=1`);
-      await expect(trigger).toHaveAttribute("target", "_blank");
-    } else {
-      // Desktop: preview loads inline only when clicked, then shows the PDF in a same-origin frame.
-      const previewResponse = page.waitForResponse((r) => r.url().includes(`/api/notes/${NOTES_FILE.id}?inline=1`));
-      await trigger.click();
-      const response = await previewResponse;
-      expect(response.status()).toBe(200);
-      expect(response.headers()["content-type"]).toBe("application/pdf");
-      const frame = page.locator("iframe");
-      await expect(frame).toHaveCount(1);
-      await expect(frame).toHaveAttribute("src", `/api/notes/${NOTES_FILE.id}?inline=1`);
-      await expect(page.getByRole("button", { name: `Close preview of Notes for ${BRS.name}` })).toHaveAttribute("aria-expanded", "true");
+    // Every file is one row: file name (opens in a new tab) + Download at the right end.
+    const rows = page.locator("main li.list-row");
+    await expect(rows).toHaveCount(BRS.files.length);
+    for (let i = 0; i < BRS.files.length; i += 1) {
+      const f = BRS.files[i];
+      const row = rows.nth(i);
+      const nameLink = row.locator("a.file-name");
+      await expect(nameLink).toHaveText(f.filename);
+      await expect(nameLink).toHaveAttribute("href", `/api/notes/${f.id}?inline=1`);
+      await expect(nameLink).toHaveAttribute("target", "_blank");
+      await expect(nameLink).toHaveAttribute("rel", /noopener/);
+      // BRS file names already say what the file is, so no extra type label is shown.
+      await expect(row.locator("div.min-w-0 > span")).toHaveCount(0);
+      const download = row.getByRole("link", { name: `Download ${f.filename}`, exact: true });
+      await expect(download).toHaveText("Download");
+      await expect(download).toHaveAttribute("href", `/api/notes/${f.id}`);
+      await expect(download).toHaveAttribute("download", /.*/);
     }
   });
 
   test("keyboard-only download via Enter saves the real filename and exact bytes", async ({ page, isMobile }) => {
     test.skip(isMobile, "keyboard Enter download is verified on the desktop project");
     await page.goto(BRS_PATH);
-    const link = page.getByRole("link", { name: new RegExp(`^Download .+ — Notes for ${BRS.name}, PDF$`) });
+    const link = page.getByRole("link", { name: `Download ${NOTES_FILE.filename}`, exact: true });
     await link.focus();
     await expect(link).toBeFocused();
     const [download] = await Promise.all([page.waitForEvent("download"), page.keyboard.press("Enter")]);
@@ -135,138 +160,367 @@ test.describe("Chapter pages", () => {
     expect(bytes.byteLength).toBe(NOTES_FILE.bytes);
     expect(sha256(bytes)).toBe(NOTES_FILE.sha256);
   });
+});
 
-  test("partial subject says so honestly and lists only the chapter that exists", async ({ page }) => {
-    const ent = subject("11", "entrepreneurship");
-    const ch = ent.chapters[0];
-    await page.goto("/classes/11/subjects/entrepreneurship");
-    await expect(page.getByRole("heading", { level: 1, name: "Entrepreneurship" })).toBeVisible();
-    await expect(page.getByText("1 chapter so far").first()).toBeVisible();
-    await expect(page.getByText(/Only the first chapter written so far is published here/)).toBeVisible();
-    await expect(page.getByText(/More chapters are coming for this subject/)).toBeVisible();
-    // No placeholder rows for chapters that are not written yet: only the one real chapter link.
-    await expect(page.locator('main a[href*="/chapters/"]')).toHaveCount(1);
-    await page.goto(`/classes/11/subjects/entrepreneurship/chapters/${ch.slug}`);
-    await expect(page.getByRole("heading", { level: 1, name: ch.name })).toBeVisible();
-    // The one published chapter is complete (7 of 7 files) — nothing is marked missing.
-    await expect(page.getByText(`${ch.files.length} files in this chapter`)).toBeVisible();
-    await expect(page.locator("article[data-file-id]")).toHaveCount(ch.files.length);
-    await expect(page.getByRole("link", { name: /^Download / })).toHaveCount(ch.files.length);
-    await expect(page.getByText(/not finished yet/i)).toHaveCount(0);
+test.describe("Subject pages", () => {
+  test("Class 11 Economics lists both books in order with full-row chapter links", async ({ page }) => {
+    const eco = subject("11", "economics");
+    await page.goto("/classes/11/subjects/economics");
+    await expect(page.getByRole("heading", { level: 1, name: "Economics" })).toBeVisible();
+    await expect(page.locator("main p")).toHaveCount(0);
+
+    const sections = page.locator("main section");
+    await expect(sections).toHaveCount(2);
+    const stats = eco.sections![0];
+    const micro = eco.sections![1];
+    await expect(sections.nth(0).getByRole("heading", { level: 2 })).toHaveText(stats.name);
+    await expect(sections.nth(1).getByRole("heading", { level: 2 })).toHaveText(micro.name);
+
+    await expect(sections.nth(0).locator("a.chapter-row")).toHaveCount(8);
+    await expect(sections.nth(1).locator("a.chapter-row")).toHaveCount(5);
+    const statsNames = await sections.nth(0).locator("a.chapter-row span.min-w-0").allTextContents();
+    expect(statsNames.map(norm)).toEqual(stats.chapters.map((c) => c.name));
+    const microNames = await sections.nth(1).locator("a.chapter-row span.min-w-0").allTextContents();
+    expect(microNames.map(norm)).toEqual(micro.chapters.map((c) => c.name));
+
+    // No index card or index link: every link in main is a chapter row (and no paragraph or count row).
+    await expect(page.locator("main p")).toHaveCount(0);
+    await expect(page.locator("main a")).toHaveCount(eco.chapterCount);
+    await expect(page.locator("main a:not(.chapter-row)")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText(/so far|\d+ files\b|all chapters/i);
+
+    // Row is a single tappable target at least 56px tall with an 18-20px label; focus ring is visible.
+    const first = sections.nth(0).locator("a.chapter-row").first();
+    const box = await first.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+    const info = await first.locator("span.min-w-0").evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { fontSize: parseFloat(cs.fontSize) };
+    });
+    expect(info.fontSize).toBeGreaterThanOrEqual(18);
+    expect(info.fontSize).toBeLessThanOrEqual(20.5);
+
+    let focused = false;
+    for (let i = 0; i < 30; i += 1) {
+      await page.keyboard.press("Tab");
+      const active = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || !el.matches("a.chapter-row")) return null;
+        const cs = getComputedStyle(el);
+        return { outlineStyle: cs.outlineStyle, outlineWidth: parseFloat(cs.outlineWidth) };
+      });
+      if (active) {
+        focused = true;
+        expect(active.outlineStyle).not.toBe("none");
+        expect(active.outlineWidth).toBeGreaterThanOrEqual(2);
+        break;
+      }
+    }
+    expect(focused, "a chapter row must be reachable with Tab").toBe(true);
   });
 
-  test("every notes page has working breadcrumb and back links", async ({ page }) => {
-    await page.goto(BRS_PATH);
-    const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
-    await crumbs.getByRole("link", { name: "Class 11" }).click();
-    await page.waitForURL("**/classes/11");
-    await page.goto(BRS_PATH);
-    await crumbs.getByRole("link", { name: "Accountancy" }).click();
-    await page.waitForURL("**/classes/11/subjects/accountancy");
-    await page.goto(BRS_PATH);
-    await page.getByRole("link", { name: "Back to Accountancy" }).click();
-    await page.waitForURL("**/classes/11/subjects/accountancy");
+  test("Class 12 Economics opens as two book libraries and the old address redirects permanently", async ({ page, request }) => {
+    const im = subject("12", "introductory-macroeconomics");
+    await page.goto("/classes/12/subjects/introductory-macroeconomics");
+    await expect(page.getByRole("heading", { level: 1, name: "Introductory Macroeconomics" })).toBeVisible();
+    await expect(page.locator("main h2")).toHaveCount(0);
+    await expect(page.locator("main a.chapter-row")).toHaveCount(6);
+    expect((await page.locator("main a.chapter-row span.min-w-0").allTextContents()).map(norm)).toEqual(im.chapters.map((c) => c.name));
+
+    const ied = subject("12", "indian-economic-development");
+    await page.goto("/classes/12/subjects/indian-economic-development");
+    await expect(page.getByRole("heading", { level: 1, name: "Indian Economic Development" })).toBeVisible();
+    await expect(page.locator("main a.chapter-row")).toHaveCount(9);
+    expect((await page.locator("main a.chapter-row span.min-w-0").allTextContents()).map(norm)).toEqual(ied.chapters.map((c) => c.name));
+
+    const old = await request.get("/classes/12/subjects/economics", { maxRedirects: 0 });
+    expect(old.status()).toBe(301);
+    expect(old.headers()["location"]).toBe("/classes/12");
+  });
+
+  test("new subject libraries list every chapter and only a chapter page carries a missing-files note", async ({ page, request }) => {
+    const ent11 = subject("11", "entrepreneurship");
+    await page.goto("/classes/11/subjects/entrepreneurship");
+    const rows = page.locator("main a.chapter-row");
+    await expect(rows).toHaveCount(ent11.chapters.length);
+    expect(ent11.chapters.length).toBe(7);
+    expect((await rows.locator("span.min-w-0").allTextContents()).map(norm)).toEqual(ent11.chapters.map((c) => c.name));
+    await expect(page.getByText(/so far|not complete|missing/i)).toHaveCount(0);
+
+    // First chapter page: 7 files, no missing note.
+    const ch = ent11.chapters[0];
+    await page.goto(`/classes/11/subjects/entrepreneurship/chapters/${ch.slug}`);
+    await expect(page.getByRole("heading", { level: 1, name: ch.name })).toBeVisible();
+    await expect(page.locator("main li.list-row")).toHaveCount(7);
+    await expect(page.getByText(/not complete yet|Still missing/i)).toHaveCount(0);
+
+    // Class 12 Informatics Practices publishes 14 of 15 chapters; the unpublished one is not a page.
+    const ip12 = subject("12", "informatics-practices");
+    await page.goto("/classes/12/subjects/informatics-practices");
+    await expect(page.getByRole("heading", { level: 1, name: "Informatics Practices" })).toBeVisible();
+    await expect(page.locator("main a.chapter-row")).toHaveCount(14);
+    expect(ip12.chapterCount).toBe(14);
+    await expect(page.locator("main a.chapter-row").last().locator("span.min-w-0")).toHaveText(ip12.chapters[13].name);
+    expect((await request.get("/classes/12/subjects/informatics-practices/chapters/e-waste-and-health-concerns", { failOnStatusCode: false })).status()).toBe(404);
+
+    // Complete chapters carry no missing note on any published chapter page.
+    for (const cls of ["11", "12"]) {
+      for (const s of manifest.classes[cls].subjects) {
+        for (const c of s.chapters) expect(c.missing, `${cls}/${s.slug}/${c.slug}`).toEqual([]);
+      }
+    }
   });
 });
 
 test.describe("Search", () => {
-  test("finds real names, combines chips, rejects abbreviations and offers both class links on no results", async ({ page }) => {
+  test("shows real counts, combines filters, rejects abbreviations and has a plain empty state", async ({ page }) => {
     await page.goto("/search");
     const input = page.getByLabel("Search chapters, subjects and files");
     await expect(input).toBeVisible();
 
     // Wait for the static index to load (filters appear only once it is ready).
-    await expect(page.getByRole("button", { name: /^Class 11/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Class 11 (89)", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Class 12 (91)", exact: true })).toBeVisible();
+    // Idle state.
+    await expect(page.getByRole("heading", { level: 2, name: "Search by name" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Browse Class 11" })).toHaveAttribute("href", "/classes/11");
+    await expect(page.getByRole("link", { name: "Browse Class 12" })).toHaveAttribute("href", "/classes/12");
+    await expect(page.getByText("Search or choose a filter to see chapter options.")).toBeVisible();
 
     // No invented abbreviations: "brs" must not match Bank Reconciliation Statement.
     await input.fill("brs");
-    await expect(page.getByRole("heading", { name: "No chapter or file matches" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Class 11 notes" })).toHaveAttribute("href", "/classes/11");
-    await expect(page.getByRole("link", { name: "Class 12 notes" })).toHaveAttribute("href", "/classes/12");
+    await expect(page.getByRole("heading", { level: 2, name: "No results" })).toBeVisible();
+    await expect(page.getByText('Nothing matches "brs".')).toBeVisible();
     await expect(page.getByRole("link", { name: "Bank Reconciliation Statement" })).toHaveCount(0);
 
     // Real chapter name finds it, chapter-first with class/subject context and file downloads.
     await input.fill("bank reconciliation");
-    await expect(page.getByRole("heading", { name: "Bank Reconciliation Statement" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Bank Reconciliation Statement" })).toBeVisible();
     const result = page.locator("article", { has: page.getByRole("heading", { name: "Bank Reconciliation Statement" }) });
-    await expect(result).toContainText("Class 11 · Accountancy");
-    await expect(result.getByRole("link", { name: /^Download .+ — Notes for Bank Reconciliation Statement, PDF$/ })).toBeVisible();
+    await expect(result).toContainText("Class 11 | Accountancy");
+    await expect(result.getByRole("link", { name: "Download Bank Reconciliation Statement - Notes.pdf", exact: true })).toBeVisible();
+    await expect(page.getByText("1 chapter, 7 files.")).toBeVisible();
 
-    // Chips are combinable, toggle aria-pressed, and carry real counts.
-    const class11 = page.getByRole("button", { name: /^Class 11 \(\d+\)$/ });
+    // Real facet counts for this query.
+    const class11 = page.getByRole("button", { name: "Class 11 (1)", exact: true });
+    const mcqs = page.getByRole("button", { name: "MCQs (1)", exact: true });
+    const chapterChip = page.getByRole("button", { name: "Bank Reconciliation Statement (7)", exact: true });
+    await expect(page.getByRole("button", { name: "Class 12 (0)", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Accountancy (1)", exact: true }).first()).toBeVisible();
+    await expect(chapterChip).toBeVisible();
+
+    // Chips are combinable and toggle aria-pressed.
     await class11.click();
     await expect(class11).toHaveAttribute("aria-pressed", "true");
-    const mcqs = page.getByRole("button", { name: /^MCQs \(\d+\)$/ });
     await mcqs.click();
     await expect(mcqs).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("link", { name: /^Download .+ — MCQs for Bank Reconciliation Statement, PDF$/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Download .+ — Notes for Bank Reconciliation Statement, PDF$/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Download Bank Reconciliation Statement - MCQs.pdf", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download Bank Reconciliation Statement - Notes.pdf", exact: true })).toHaveCount(0);
+    // Counts update to match the selected filters.
+    await expect(page.getByRole("button", { name: "Bank Reconciliation Statement (1)", exact: true })).toBeVisible();
 
     // File-name search works too.
     await page.getByRole("button", { name: "Clear filters" }).click();
+    // The search text stays; filters reset to zero.
+    await expect(page.getByRole("button", { name: "Class 11 (1)", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await expect(page.getByRole("button", { name: "MCQs (1)", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await input.fill("");
+    await expect(page.getByRole("button", { name: "Class 11 (89)", exact: true })).toHaveAttribute("aria-pressed", "false");
     await input.fill("quick revision");
-    await expect(page.getByRole("heading", { name: "Bank Reconciliation Statement" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Download .+ — Quick Revision for Bank Reconciliation Statement, PDF$/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Bank Reconciliation Statement" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download Bank Reconciliation Statement - Quick Revision.pdf", exact: true })).toBeVisible();
 
-    // A nonsense query has no results and both class links.
+    // A nonsense query has a plain empty state with no leftover filters copy.
     await input.fill("zzzznotarealchapter");
-    await expect(page.getByRole("heading", { name: "No chapter or file matches" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Class 11 notes" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Class 12 notes" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "No results" })).toBeVisible();
+    await expect(page.getByText('Nothing matches "zzzznotarealchapter".')).toBeVisible();
   });
 });
 
-test.describe("Papers", () => {
-  test("Class 12 papers show index on top, subjects, newest year first and question paper before worked answers", async ({ page, request }) => {
+test.describe("PYQs", () => {
+  test("hub is the heading PYQs straight into subject cards, with no index block", async ({ page, request }) => {
     await page.goto("/classes/12/papers");
-    await expect(page.getByRole("heading", { level: 1, name: "Previous year papers" })).toBeVisible();
-    await expect(page.locator("article[data-file-id]").first()).toContainText(manifest.papers.index!.filename);
-    for (const s of manifest.papers.subjects) {
-      await expect(page.getByRole("link", { name: new RegExp(s.name) })).toHaveAttribute("href", `/classes/12/subjects/${s.slug}/papers`);
+    await expect(page.getByRole("heading", { level: 1, name: "PYQs" })).toBeVisible();
+    await expect(page).toHaveTitle(/^PYQs \|/);
+    // Visible name is PYQs in the nav and footer too.
+    const primaryNav = page.getByRole("navigation", { name: "Primary" });
+    const toggle = page.getByRole("button", { name: "Toggle menu" });
+    if (await toggle.isVisible()) await toggle.click();
+    const nav = (await primaryNav.isVisible()) ? primaryNav : page.getByRole("navigation", { name: "Mobile" });
+    await expect(nav.getByRole("link", { name: "PYQs" })).toHaveAttribute("href", "/classes/12/papers");
+    await expect(page.getByRole("navigation", { name: "Library" }).getByRole("link", { name: "PYQs" })).toHaveAttribute("href", "/classes/12/papers");
+
+    const cards = page.locator("main a.card");
+    await expect(cards).toHaveCount(manifest.papers.subjects.length);
+    for (let i = 0; i < manifest.papers.subjects.length; i += 1) {
+      const s = manifest.papers.subjects[i];
+      const card = cards.nth(i);
+      await expect(card).toHaveAttribute("href", `/classes/12/subjects/${s.slug}/papers`);
+      await expect(card.locator("span").first()).toHaveText(s.name);
     }
-    // Class 12 only: no Class 11 papers link or empty page.
+    await expect(page.locator("main p")).toHaveCount(0);
+    await expect(page.locator("main article[data-file-id]")).toHaveCount(0);
+    await expect(page.getByText(/Papers index|Previous year papers|Looking for notes|question papers/i).first()).toHaveCount(0);
     expect(await page.locator('main a[href^="/classes/11"]').count()).toBe(0);
+    // Class 12 only: no Class 11 papers page.
     expect((await request.get("/classes/11/papers")).status()).toBe(404);
     expect((await request.get("/classes/11/subjects/accountancy/papers")).status()).toBe(404);
+  });
 
-    await page.goto("/classes/12/subjects/accountancy/papers");
-    await expect(page.getByRole("heading", { level: 1, name: "Accountancy previous year papers" })).toBeVisible();
-    await expect(page.locator("article[data-file-id]").first()).toContainText(manifest.papers.index!.filename);
-
+  test("paper subject page keeps question papers first, newest year first, no index card", async ({ page }) => {
     const paperSubject = manifest.papers.subjects.find((s) => s.slug === "accountancy")!;
+    await page.goto("/classes/12/subjects/accountancy/papers");
+    await expect(page.getByRole("heading", { level: 1, name: "Accountancy PYQs" })).toBeVisible();
+    await expect(page.getByText(/Papers index|Index/i)).toHaveCount(0);
+    await expect(page.locator("main article[data-file-id]")).toHaveCount(0);
+
     const years = paperSubject.years.map((y) => y.year);
-    const sorted = [...years].sort((a, b) => b - a);
+    const sorted = [...years].sort((a, b) => Number(b) - Number(a));
     expect(years).toEqual(sorted);
     const yearHeadings = await page.locator("section[aria-labelledby^='year-'] h2").allTextContents();
-    expect(yearHeadings.map((t) => t.trim())).toEqual(sorted.map(String));
+    expect(yearHeadings.map(norm)).toEqual(sorted);
 
-    // Inside the newest year, Question Paper appears before Worked Answers.
+    const typeOrder = (type: string) => (type === "Question Paper" ? 0 : type === "Worked Answers" ? 1 : 2);
+    for (const year of paperSubject.years) {
+      const section = page.locator(`section[aria-labelledby='year-${year.year}']`);
+      const expected = year.files.slice().sort((a, b) => typeOrder(a.type) - typeOrder(b.type));
+      const rows = section.locator("li.list-row");
+      await expect(rows, `year ${year.year}`).toHaveCount(expected.length);
+      const names = await section.locator("a.file-name").allTextContents();
+      expect(names.map(norm)).toEqual(expected.map((f) => f.filename));
+      for (let i = 0; i < expected.length; i += 1) {
+        const f = expected[i];
+        const row = rows.nth(i);
+        const nameLink = row.locator("a.file-name");
+        await expect(nameLink).toHaveAttribute("href", `/api/notes/${f.id}?inline=1`);
+        await expect(nameLink).toHaveAttribute("target", "_blank");
+        const download = row.getByRole("link", { name: `Download ${f.filename}`, exact: true });
+        await expect(download).toHaveAttribute("href", `/api/notes/${f.id}`);
+        await expect(download).toHaveAttribute("download", /.*/);
+        // A plain type label is shown only when the file name does not say what the file is.
+        const needsLabel = !f.filename.toLowerCase().includes(f.type.toLowerCase());
+        await expect(row.locator("div.min-w-0 > span"), `${year.year} ${f.filename}`).toHaveCount(needsLabel ? 1 : 0);
+        if (needsLabel) await expect(row.locator("div.min-w-0 > span")).toHaveText(f.type);
+        const rowBox = await row.boundingBox();
+        const btnBox = await download.boundingBox();
+        expect(rowBox!.height).toBeGreaterThanOrEqual(56);
+        expect(btnBox!.height).toBeGreaterThanOrEqual(48);
+        expect(btnBox!.x + btnBox!.width).toBeGreaterThan(rowBox!.x + rowBox!.width - 24);
+        expect(btnBox!.y).toBeLessThan(rowBox!.y + rowBox!.height);
+        expect(btnBox!.y + btnBox!.height).toBeGreaterThan(rowBox!.y);
+      }
+    }
+
+    // Newest year: Question Paper before Worked Answers.
     const newest = paperSubject.years[0];
     const newestSection = page.locator(`section[aria-labelledby='year-${newest.year}']`);
-    const order = await newestSection.locator("article[data-file-id]").evaluateAll((els) => els.map((e) => e.getAttribute("data-file-type")));
-    expect(order.indexOf("Question Paper")).toBeGreaterThanOrEqual(0);
-    expect(order.indexOf("Worked Answers")).toBeGreaterThan(order.indexOf("Question Paper"));
-    await expect(newestSection.getByRole("link", { name: /^Download .+ — Question Paper for Accountancy/ }).first()).toBeVisible();
+    const order = await newestSection.locator("a.file-name").allTextContents();
+    const qpIndex = order.findIndex((t) => /question paper/i.test(t) && !/answers/i.test(t));
+    const ansIndex = order.findIndex((t) => /answers|worked/i.test(t));
+    expect(qpIndex).toBe(0);
+    expect(ansIndex).toBeGreaterThan(0);
   });
 });
 
-test.describe("Home page", () => {
-  test("has no badge pill, shows the real counts and library links", async ({ page }) => {
+test.describe("Home page and chrome", () => {
+  test("hero shows only the fixed headline, paragraph and two Browse buttons; two class cards below", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".badge")).toHaveCount(0);
-    await expect(page.locator("main #classes")).toBeVisible();
-    await expect(page.locator("main").getByText("Every file is free. No account needed.")).toBeVisible();
-    const links = page.getByRole("navigation", { name: "Library links" });
-    await expect(links.getByRole("link", { name: "All notes" })).toHaveAttribute("href", "#classes");
-    await expect(links.getByRole("link", { name: "Previous year papers" })).toHaveAttribute("href", "/classes/12/papers");
-    await expect(links.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start-here");
-    await expect(page.locator("#start-here")).toBeVisible();
-    await expect(page.getByText("140 chapters").first()).toBeVisible();
-    await expect(page.getByText(/coming soon/i)).toHaveCount(0);
-    // Class 12 Entrepreneurship and Informatics Practices are catalogue entries, not links.
-    await expect(page.getByRole("link", { name: "Entrepreneurship" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Informatics Practices" })).toHaveCount(0);
-    await expect(page.getByText("1 chapter so far").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Notes for Class 11 and 12 commerce");
+
+    const hero = page.locator('section[aria-labelledby="home-heading"]');
+    const paragraph = norm(
+      await hero.locator("p").innerText()
+    );
+    expect(paragraph).toBe(
+      "Accountancy, Business Studies, Economics, English Core, Information Technology, Entrepreneurship and Informatics Practices, chapter by chapter. Each chapter has notes, a quick revision sheet, MCQs, short and long answers and a practice test."
+    );
+    // Hero contains nothing else: no badge, link row, stats or visual.
+    await expect(hero.locator("h1, p, a, button, svg, img, canvas")).toHaveCount(4);
+    await expect(hero.getByRole("link")).toHaveCount(2);
+    await expect(hero.getByRole("link", { name: "Browse Class 11 notes" })).toHaveAttribute("href", "/classes/11");
+    await expect(hero.getByRole("link", { name: "Browse Class 12 notes" })).toHaveAttribute("href", "/classes/12");
+    // One blue primary action on the page.
+    await expect(page.locator("main .btn-primary")).toHaveCount(1);
+
+    // Two class cards only: class name plus the way to open.
+    const classes = page.locator('section[aria-label="Classes"]');
+    const cards = classes.locator("a.card");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0)).toHaveAttribute("href", "/classes/11");
+    await expect(cards.nth(0)).toContainText("Class 11");
+    await expect(cards.nth(0)).toContainText("Open");
+    await expect(cards.nth(1)).toHaveAttribute("href", "/classes/12");
+    await expect(cards.nth(1)).toContainText("Class 12");
+    await expect(cards.nth(1)).toContainText("Open");
+
+    // Removed blocks and links are gone from the page body.
+    const mainText = norm(await page.locator("main").innerText());
+    for (const gone of [
+      "Every file is free",
+      "Start here",
+      "What is in the library",
+      "Ready to study",
+      "Previous year papers",
+      "PYQs",
+      "chapters",
+      "files",
+      "FAQ",
+      "coming soon",
+      "beautifully",
+      "calm",
+      "seamless",
+      "effortlessly",
+      "everything you need",
+    ]) {
+      expect(mainText.toLowerCase(), `home page must not say ${gone}`).not.toContain(gone.toLowerCase());
+    }
+    expect(mainText).not.toContain("\u2014");
+    expect(mainText).not.toContain("!");
+    await expect(page.locator("main .badge")).toHaveCount(0);
+    await expect(page.locator("#start-here")).toHaveCount(0);
+    await expect(page.locator("main").getByRole("link")).toHaveCount(4);
+  });
+
+  test("header has no Ctrl K chip, and the footer keeps only the logo, two link columns and copyright", async ({ page }) => {
+    await page.goto("/");
+    const primary = page.getByRole("navigation", { name: "Primary" });
+    const toggle = page.getByRole("button", { name: "Toggle menu" });
+    if (await toggle.isVisible()) await toggle.click();
+    const nav = (await primary.isVisible()) ? primary : page.getByRole("navigation", { name: "Mobile" });
+    for (const [name, href] of [
+      ["Class 11", "/classes/11"],
+      ["Class 12", "/classes/12"],
+      ["PYQs", "/classes/12/papers"],
+      ["Search", "/search"],
+      ["Dashboard", "/dashboard"],
+    ] as const) {
+      await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    }
+    await expect(page.locator("header").getByText(/Ctrl\s*K/i)).toHaveCount(0);
+    await expect(page.locator("header").getByRole("link", { name: /CS Commerce Students/ })).toHaveAttribute("href", "/");
+
+    const footer = page.locator("footer");
+    await expect(footer.locator("img")).toHaveCount(0);
+    await expect(footer.locator("svg").first()).toBeVisible();
+    expect(norm(await footer.innerText())).toMatch(/CS\s+Commerce Students/);
+    const library = footer.getByRole("navigation", { name: "Library" });
+    await expect(library.getByRole("heading", { name: "Library" })).toBeVisible();
+    await expect(library.getByRole("link")).toHaveCount(3);
+    await expect(library.getByRole("link", { name: "Class 11" })).toHaveAttribute("href", "/classes/11");
+    await expect(library.getByRole("link", { name: "Class 12" })).toHaveAttribute("href", "/classes/12");
+    await expect(library.getByRole("link", { name: "PYQs" })).toHaveAttribute("href", "/classes/12/papers");
+    const account = footer.getByRole("navigation", { name: "Account" });
+    await expect(account.getByRole("heading", { name: "Account" })).toBeVisible();
+    await expect(account.getByRole("link", { name: "Sign up" })).toHaveAttribute("href", "/signup");
+    await expect(account.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login");
+    await expect(account.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
+    const footerText = norm(await footer.innerText());
+    expect(footerText).toContain(`\u00a9 ${new Date().getFullYear()} CS, Commerce Students. Not affiliated with CBSE.`);
+    for (const gone of ["Search notes", "Start here", "Previous year papers"]) {
+      expect(footerText).not.toContain(gone);
+    }
+    expect(await footer.getByRole("link").count()).toBe(6);
   });
 });
 
@@ -276,15 +530,19 @@ test.describe("Mobile layout (360 / 390 / 414)", () => {
     "/classes/11",
     "/classes/12",
     "/classes/11/subjects/economics",
-    "/classes/12/subjects/economics",
+    "/classes/12/subjects/introductory-macroeconomics",
+    "/classes/12/subjects/indian-economic-development",
     "/classes/11/subjects/entrepreneurship",
+    "/classes/11/subjects/informatics-practices",
+    "/classes/12/subjects/entrepreneurship",
+    "/classes/12/subjects/informatics-practices",
     BRS_PATH,
     "/classes/12/papers",
     "/classes/12/subjects/accountancy/papers",
     "/search",
   ];
 
-  test("no sideways scroll at 360, 390 and 414 px and the menu opens and closes", async ({ page, isMobile }) => {
+  test("no sideways scroll at 360, 390 and 414 px; menu works; download sits at the right end of the same row", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile layout is verified on the mobile project");
     for (const width of [360, 390, 414]) {
       await page.setViewportSize({ width, height: 800 });
@@ -304,18 +562,38 @@ test.describe("Mobile layout (360 / 390 / 414)", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const mobileNav = page.getByRole("navigation", { name: "Mobile" });
     await expect(mobileNav).toBeVisible();
-    await expect(mobileNav.getByRole("link", { name: "Class 11" })).toBeVisible();
-    await page.screenshot({ path: path.join("test-results", `menu-open-${test.info().project.name}.png`) }).catch(() => undefined);
+    for (const [name, href] of [
+      ["Class 11", "/classes/11"],
+      ["Class 12", "/classes/12"],
+      ["PYQs", "/classes/12/papers"],
+      ["Search", "/search"],
+      ["Dashboard", "/dashboard"],
+    ] as const) {
+      await expect(mobileNav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    }
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.getByRole("navigation", { name: "Mobile" })).toHaveCount(0);
     await expectNoHorizontalOverflow(page);
 
-    // Download button is full-width and thumb-reachable (>= 48 px tall) on mobile.
-    const download = page.getByRole("link", { name: new RegExp(`^Download .+ — Notes for ${BRS.name}, PDF$`) });
-    const box = await download.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.height).toBeGreaterThanOrEqual(48);
-    expect(box!.width).toBeGreaterThan(280);
+    // Download button is >= 48 px tall and sits on the same row as the file name, at the right end.
+    const row = page.locator("main li.list-row").first();
+    const nameLink = row.locator("a.file-name");
+    const download = row.getByRole("link", { name: `Download ${NOTES_FILE.filename}`, exact: true });
+    const rowBox = await row.boundingBox();
+    const nameBox = await nameLink.boundingBox();
+    const btnBox = await download.boundingBox();
+    expect(rowBox).not.toBeNull();
+    expect(btnBox).not.toBeNull();
+    expect(rowBox!.height).toBeGreaterThanOrEqual(56);
+    expect(btnBox!.height).toBeGreaterThanOrEqual(48);
+    expect(btnBox!.width).toBeGreaterThanOrEqual(48);
+    expect(btnBox!.x).toBeGreaterThan(nameBox!.x + nameBox!.width - 1);
+    expect(btnBox!.y).toBeLessThan(rowBox!.y + rowBox!.height);
+    expect(btnBox!.y + btnBox!.height).toBeGreaterThan(rowBox!.y);
+    expect(btnBox!.x + btnBox!.width).toBeGreaterThan(rowBox!.x + rowBox!.width - 24);
+    // File name is 18px on a phone.
+    const nameSize = await nameLink.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(nameSize).toBeGreaterThanOrEqual(18);
   });
 });

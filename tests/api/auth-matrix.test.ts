@@ -1,8 +1,8 @@
 /**
  * API authorisation matrix against the live Supabase project.
- * Exercises four identities — logged out (anon), student A, student B, admin —
- * to prove that Postgres RLS, column privileges and the role-guard trigger hold
- * even when the HTTP API is called directly, bypassing the Next.js UI.
+ * Exercises three identities - logged out (anon), student A, student B -
+ * to prove that Postgres RLS and column privileges hold even when the HTTP API
+ * is called directly, bypassing the Next.js UI. There is no admin side.
  *
  * Test accounts are created by scripts/seed-test-users.mjs and removed by
  * scripts/cleanup-test-users.mjs. Skips when the local test env is absent.
@@ -13,30 +13,26 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 const URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "https://gpaaftblnwmhhhrawwoa.supabase.co";
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_EDfyjOJQDAExTyPvHwFVSg_9qirjbRm";
 const PASSWORD = process.env.CS_TEST_PASSWORD || "";
-const EMAIL_A = process.env.E2E_STUDENT_A_EMAIL || "";
-const EMAIL_B = process.env.E2E_STUDENT_B_EMAIL || "";
-const EMAIL_ADMIN = process.env.E2E_ADMIN_EMAIL || "";
-const configured = Boolean(PASSWORD && EMAIL_A && EMAIL_B && EMAIL_ADMIN);
+const EMAIL_A = process.env.E2E_STUDENT_A_EMAIL || "cs.test.student.a@example.com";
+const EMAIL_B = process.env.E2E_STUDENT_B_EMAIL || "cs.test.student.b@example.com";
+const configured = Boolean(PASSWORD && EMAIL_A && EMAIL_B);
 
 const USER_TABLES = ["profiles", "bookmarks", "personal_notes", "study_plans", "student_subjects", "student_progress"] as const;
 
-describe.skipIf(!configured)("API auth matrix (logged out / student A / student B / admin)", () => {
+describe.skipIf(!configured)("API auth matrix (logged out / student A / student B)", () => {
   const anon = createClient(URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
-  let a: SupabaseClient, b: SupabaseClient, admin: SupabaseClient;
-  let idA = "", idB = "", idAdmin = "";
+  let a: SupabaseClient, b: SupabaseClient;
+  let idA = "", idB = "";
 
   beforeAll(async () => {
     a = createClient(URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
     b = createClient(URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
-    admin = createClient(URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
-    const [ra, rb, rad] = await Promise.all([
+    const [ra, rb] = await Promise.all([
       a.auth.signInWithPassword({ email: EMAIL_A, password: PASSWORD }),
       b.auth.signInWithPassword({ email: EMAIL_B, password: PASSWORD }),
-      admin.auth.signInWithPassword({ email: EMAIL_ADMIN, password: PASSWORD }),
     ]);
-    if (ra.error || rb.error || rad.error) throw new Error(`Test sign-in failed: ${ra.error?.message || rb.error?.message || rad.error?.message}`);
-    idA = ra.data.user!.id; idB = rb.data.user!.id; idAdmin = rad.data.user!.id;
-    // Clean slate for the two students' personal rows.
+    if (ra.error || rb.error) throw new Error(`Test sign-in failed: ${ra.error?.message || rb.error?.message}`);
+    idA = ra.data.user!.id; idB = rb.data.user!.id;
     await a.from("bookmarks").delete().eq("user_id", idA);
     await a.from("personal_notes").delete().eq("user_id", idA);
     await a.from("study_plans").delete().eq("user_id", idA);
@@ -48,7 +44,7 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
   afterAll(async () => {
     if (a) await a.from("bookmarks").delete().eq("user_id", idA);
     if (b) await b.from("bookmarks").delete().eq("user_id", idB);
-    await Promise.all([a?.auth.signOut(), b?.auth.signOut(), admin?.auth.signOut()]);
+    await Promise.all([a?.auth.signOut(), b?.auth.signOut()]);
   });
 
   describe("logged out (anon key, no session)", () => {
@@ -58,6 +54,15 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
         expect(error, `${table}: ${error?.message}`).toBeNull();
         expect(data, table).toEqual([]);
       }
+    });
+
+    it("cannot read the service-role tables or call the rate-limit function", async () => {
+      const rl = await anon.from("auth_rate_limits").select("*");
+      expect(rl.error).not.toBeNull();
+      const rc = await anon.from("recovery_codes").select("*");
+      expect(rc.error).not.toBeNull();
+      const rpc = await anon.rpc("consume_auth_attempt", { p_action: "login", p_key: "x@example.com", p_limit: 10, p_window_seconds: 900 });
+      expect(rpc.error).not.toBeNull();
     });
 
     it("cannot write to any user-data table", async () => {
@@ -71,10 +76,13 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
       expect(pr.error).not.toBeNull();
     });
 
-    it("can still read the public published subject catalogue (exactly nine subjects)", async () => {
+    it("can still read the published account subjects (nine rows, Class 12 Economics split)", async () => {
       const { data, error } = await anon.from("subjects").select("slug").eq("status", "published");
       expect(error).toBeNull();
-      expect((data || []).length).toBe(9);
+      const slugs = (data || []).map((r) => r.slug);
+      expect(slugs).toHaveLength(9);
+      expect(slugs).toContain("introductory-macroeconomics");
+      expect(slugs).toContain("indian-economic-development");
     });
   });
 
@@ -91,11 +99,11 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
     });
 
     it("sees only their own bookmark, never student B's", async () => {
-      const seeded = await b.from("bookmarks").insert({ user_id: idB, title: "B private bookmark", href: "/classes/12/subjects/economics", kind: "Subject" }).select("*").single();
+      const seeded = await b.from("bookmarks").insert({ user_id: idB, title: "B private bookmark", href: "/classes/12/subjects/introductory-macroeconomics", kind: "Subject" }).select("*").single();
       expect(seeded.error, seeded.error?.message).toBeNull();
       const list = await a.from("bookmarks").select("id,title");
       expect(list.error).toBeNull();
-      expect(list.data!.map(r => r.id)).toEqual([bookmarkA]);
+      expect(list.data!.map((r) => r.id)).toEqual([bookmarkA]);
       const direct = await a.from("bookmarks").select("*").eq("id", seeded.data!.id);
       expect(direct.data).toEqual([]);
     });
@@ -124,7 +132,7 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
       expect(direct.data?.full_name).toBe("Test Student B");
     });
 
-    it("cannot promote themselves to admin", async () => {
+    it("cannot change their own role and the role column accepts only student", async () => {
       const r = await a.from("profiles").update({ role: "admin" }).eq("id", idA).select("role");
       expect(r.error, "role column must not be updatable by students").not.toBeNull();
       const check = await a.from("profiles").select("role").eq("id", idA).single();
@@ -159,32 +167,17 @@ describe.skipIf(!configured)("API auth matrix (logged out / student A / student 
       await a.from("study_plans").delete().eq("id", ownPlan.data!.id);
     });
 
-    it("cannot affect the published subject catalogue", async () => {
+    it("cannot write subjects, notifications or use the rate-limit function", async () => {
       const ins = await a.from("subjects").insert({ slug: "hacked", name: "Hacked", status: "published" });
       expect(ins.error).not.toBeNull();
       const upd = await a.from("subjects").update({ name: "Hacked" }).eq("slug", "accountancy").select("id");
       expect(upd.data ?? []).toEqual([]);
-    });
-  });
-
-  describe("admin", () => {
-    it("has the admin role and can read every profile", async () => {
-      const own = await admin.from("profiles").select("role").eq("id", idAdmin).single();
-      expect(own.data?.role).toBe("admin");
-      const all = await admin.from("profiles").select("id").in("id", [idA, idB, idAdmin]);
-      expect(all.data?.length).toBe(3);
-    });
-
-    it("manages platform notifications and reads student rows, but private study data stays private", async () => {
-      const bm = await admin.from("bookmarks").select("id").eq("user_id", idA);
-      expect(bm.error).toBeNull();
-      // Least privilege: even admins cannot read a student's private bookmarks, notes or planner.
-      expect(bm.data).toEqual([]);
-      const notes = await admin.from("personal_notes").select("id").eq("user_id", idA);
-      expect(notes.data).toEqual([]);
-      const ins = await admin.from("notifications").insert({ title: "Maintenance", body: "Tonight" }).select("id").single();
-      expect(ins.error, ins.error?.message).toBeNull();
-      await admin.from("notifications").delete().eq("id", ins.data!.id);
+      const note = await a.from("notifications").insert({ title: "Fake", body: "x" }).select("id");
+      expect(note.error).not.toBeNull();
+      const rpc = await a.rpc("consume_auth_attempt", { p_action: "login", p_key: "x@example.com", p_limit: 10, p_window_seconds: 900 });
+      expect(rpc.error).not.toBeNull();
+      const rc = await a.from("recovery_codes").select("*");
+      expect(rc.error).not.toBeNull();
     });
   });
 });

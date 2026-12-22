@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 
 /** JSON response helper that never leaks stack traces or internal details. */
-export function apiJson(data: Record<string, unknown>, status = 200) {
-  return NextResponse.json(data, { status, headers: { "cache-control": "no-store" } });
+export function apiJson(data: Record<string, unknown>, status = 200, extraHeaders?: Record<string, string>) {
+  return NextResponse.json(data, {
+    status,
+    headers: { "cache-control": "no-store", ...extraHeaders },
+  });
 }
 
 export function readString(value: unknown, max = 500): string | null {

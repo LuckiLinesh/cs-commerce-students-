@@ -1,77 +1,56 @@
-# CS Go-Live Guide — real accounts (Supabase Auth + Google)
+# CS Go-Live Guide (Supabase Auth + Vercel)
 
-The app code is complete. These steps connect it to **your** Supabase project.
-Estimated time: 10–15 minutes. You only ever paste two keys into your own `.env.local` —
-the anon key is designed to be public; real security is database row-level security.
+The app is live at https://cs-commerce-students.vercel.app. This guide records how the
+Supabase project and Vercel deployment are wired, for rebuilding or moving the project.
 
-## Step 1 — Create the Supabase project (free)
-1. Go to https://supabase.com → **Start your project** → sign up (GitHub/Google login is fine).
-2. **New project**: name it `cs-commerce-students`, pick the region nearest India (e.g. South Asia / Singapore), set a strong database password and **save it in a password manager**.
-3. Wait for provisioning (~1 min).
+## Step 1 - Supabase project
+1. Create a project at https://supabase.com (region nearest India).
+2. Run `supabase/schema.sql` in the SQL editor, or push the migrations in `supabase/migrations/`.
+   This creates profiles, subjects, bookmarks, notes, plans, notifications, progress,
+   auth rate limits and recovery codes, all with row-level security.
+3. There is no admin side. Every account is a student account.
 
-## Step 2 — Create the database structure
-1. In the project, open **SQL Editor** → **New query**.
-2. Open `supabase/schema.sql` from this repo, copy everything, paste, **Run**.
-   (Creates profiles, subjects catalogue, chapters/content tables, bookmarks, notes,
-   plans, notifications, progress — all with RLS. No study content is inserted.)
-3. You should see “Success. No rows returned”.
+## Step 2 - Accounts
+1. **Authentication -> Sign In / Providers -> Email**: enable email and password.
+2. **Authentication -> URL Configuration**: set the Site URL to the live domain and add
+   `/auth/callback` and `/reset-password` redirect URLs for localhost and the live domain.
+3. Signup is confirmed immediately by the server route (`/api/auth/signup`), which uses the
+   service role key on the server only, then signs the student in. No email confirmation step.
+4. Google sign-in is optional: add a Google OAuth client with the Supabase callback URL
+   `https://<PROJECT-REF>.supabase.co/auth/v1/callback` and enable Google in Supabase.
+5. Password recovery works with a one-time recovery code issued at signup and in Settings.
+   The reset-email form also exists at `/forgot-password` when SMTP delivery is configured.
 
-## Step 3 — Turn on email accounts
-1. **Authentication → Sign In / Providers → Email**: enable it, keep **Confirm email = ON**.
-2. **Authentication → URL Configuration**:
-   - **Site URL**: `http://localhost:3000` (change to your live domain later).
-   - **Redirect URLs** — add:
-     - `http://localhost:3000/auth/callback`
-     - `http://localhost:3000/reset-password`
-     - (later) `https://YOUR-DOMAIN/auth/callback` and `https://YOUR-DOMAIN/reset-password`
+## Step 3 - Environment variables
+Server and client (Vercel Project Settings -> Environment Variables, or local `.env.local`):
 
-## Step 4 — Turn on “Continue with Google”
-1. Go to https://console.cloud.google.com → create/select a project → **APIs & Services → Credentials → Create OAuth client ID → Web application**.
-2. **Authorized redirect URI** (paste exactly):
-   `https://<YOUR-PROJECT-REF>.supabase.co/auth/v1/callback`
-   (Your project ref is in your Supabase project URL.)
-3. Copy the **Client ID** and **Client secret**.
-4. Back in Supabase: **Authentication → Providers → Google** → enable, paste Client ID + Secret, **Save**.
+```
+NEXT_PUBLIC_SUPABASE_URL=https://<PROJECT-REF>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon public key>
+NEXT_PUBLIC_SITE_URL=https://cs-commerce-students.vercel.app
+```
 
-## Step 5 — Connect the app
-1. Supabase dashboard → **Settings → API**: copy **Project URL** and **anon public key**.
-2. In the CS folder create `.env.local` (copy `.env.example`):
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=https://<YOUR-PROJECT-REF>.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon public key>
-   ```
-3. Restart the app: `npm.cmd run dev` → http://localhost:3000 → **Sign up**.
-   - Email sign-up sends a confirmation email; clicking it lands on onboarding.
-   - “Continue with Google” goes through Google and lands on the dashboard.
+Server-only (never exposed to the browser):
 
-## Step 6 — Make yourself admin
-1. Sign up once with your own email (or Google), confirm it, log in.
-2. Supabase **SQL Editor**, run (replace with your email):
-   ```sql
-   update public.profiles p
-   set role = 'admin'
-   from auth.users u
-   where u.id = p.id and u.email = 'you@example.com';
-   ```
-3. Log out and back in → **Admin** appears in the navbar.
+```
+SUPABASE_SERVICE_ROLE_KEY=<service_role key>
+```
 
-## Step 7 — Deploy live (Vercel, free tier)
-1. Push this folder to a **GitHub** repo.
-2. https://vercel.com → **Add New Project** → import the repo.
-3. Environment variables: add the same two `NEXT_PUBLIC_SUPABASE_*` values.
-4. Deploy. Then in Supabase **URL Configuration**, set **Site URL** to your Vercel domain
-   and add its `/auth/callback` + `/reset-password` redirect URLs (Step 3 format).
-5. Optional: buy/attach a custom domain in Vercel → update the same two Supabase URLs.
+Notes storage is configured in one place, `src/lib/notes-config.ts`, through
+`NEXT_PUBLIC_NOTES_STORAGE_BASE_URL`.
+
+## Step 4 - Deploy
+1. Push `main` to GitHub; Vercel builds and deploys it.
+2. Update Supabase URL Configuration with the production domain.
 
 ## Never do this
-- Never paste the **service_role** key into frontend code or `.env.local` for the website —
-  it bypasses all security. The anon key + RLS is the correct, safe setup.
-- Never commit `.env.local` to GitHub (it is already in `.gitignore`).
+- Never expose the service_role key to frontend code or prefix it with `NEXT_PUBLIC_`.
+- Never commit `.env.local` or `.env.test.local` (both are git-ignored).
 
 ## Test checklist
-- [ ] Sign up with email → confirmation email arrives → onboarding → dashboard
-- [ ] Log out → log in with email/password
-- [ ] Forgot password → reset email → new password works
-- [ ] Continue with Google → lands on dashboard
-- [ ] Add a note / plan / bookmark → log out, log in on another browser → same data
-- [ ] As your admin account → `/admin` opens; as a student → blocked with explanation
+- [ ] Sign up with email and password -> recovery code screen -> onboarding -> dashboard
+- [ ] Log out -> log in with email/password
+- [ ] Reset password with a recovery code
+- [ ] Continue with Google (when configured) -> lands on dashboard
+- [ ] Add a note, plan item or bookmark and confirm it is still there after logging in again
+- [ ] `/admin` returns 404

@@ -13,7 +13,7 @@ export function EmptyState({ title, body, cta, href }: { title: string; body: st
   );
 }
 /**
- * One subject card everywhere: name, one short line, chevron. No category pill.
+ * One subject card everywhere: the subject name and a way to open it.
  * `card` is a whole-card link for grids; `ledger` is a row with a bookmark toggle.
  */
 export function SubjectCard({ s, cls, index, variant = "card" }: { s: SubjectDef; cls?: string; index?: number; variant?: "card" | "ledger" }) {
@@ -26,7 +26,6 @@ export function SubjectCard({ s, cls, index, variant = "card" }: { s: SubjectDef
         {index !== undefined && <span className="w-7 shrink-0 text-sm text-[var(--muted)] tabular-nums">{String(index + 1).padStart(2, "0")}</span>}
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-medium text-[var(--fg)]">{s.name}</h3>
-          <p className="mt-0.5 truncate text-sm text-[var(--muted)]">{s.blurb}</p>
         </div>
         <Link href={href} aria-label={`Open ${s.name}`} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--fill-strong)] hover:text-[var(--fg)] lg:min-h-9 lg:min-w-9">
           <ChevronRight size={18} strokeWidth={1.8} aria-hidden />
@@ -39,10 +38,7 @@ export function SubjectCard({ s, cls, index, variant = "card" }: { s: SubjectDef
   }
   return (
     <Link href={href} className="dash-panel group flex h-full items-center justify-between gap-4 p-5 transition-colors duration-150 hover:border-[var(--line-strong)]">
-      <span className="min-w-0">
-        <h3 className="font-display text-lg font-semibold text-[var(--fg)]">{s.name}</h3>
-        <span className="mt-1 block truncate text-sm text-[var(--muted)]">{s.blurb}</span>
-      </span>
+      <h3 className="font-display text-lg font-semibold text-[var(--fg)]">{s.name}</h3>
       <ChevronRight size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-[var(--muted)] transition-transform duration-150 group-hover:translate-x-0.5" />
     </Link>
   );

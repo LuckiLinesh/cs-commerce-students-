@@ -59,7 +59,7 @@ export default function Turnstile({ onToken }: { onToken: (token: string) => voi
         if (cancelled || !window.turnstile) return;
         widgetId = window.turnstile.render(el, {
           sitekey: TURNSTILE_SITE_KEY,
-          theme: "dark",
+          theme: "light",
           callback: onToken,
           "error-callback": () => onToken(""),
           "expired-callback": () => onToken(""),

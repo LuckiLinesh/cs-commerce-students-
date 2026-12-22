@@ -1,18 +1,18 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { buildCsp, newNonce } from "@/lib/csp";
+import { buildCsp } from "@/lib/csp";
 import { safeNext } from "@/lib/redirect";
 
 describe("Content-Security-Policy builder", () => {
   const original = { ...process.env };
   afterEach(() => { process.env = { ...original }; });
 
-  it("uses a per-request nonce with strict-dynamic and no unsafe-inline scripts or wildcard hosts", () => {
-    const nonce = newNonce();
-    const header = buildCsp(nonce, "header");
-    expect(header).toContain(`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`);
-    const scriptSrc = header.split(";").map(s => s.trim()).find(s => s.startsWith("script-src"))!;
-    expect(scriptSrc).not.toContain("unsafe-inline");
-    expect(scriptSrc).not.toContain("https:");
+  it("locks scripts to self and inline hydration payloads with no wildcard hosts", () => {
+    const header = buildCsp();
+    expect(header).toContain("default-src 'self'");
+    expect(header).toContain("script-src 'self' 'unsafe-inline'");
+    expect(header).not.toContain("unsafe-eval");
+    expect(header).not.toContain("nonce-");
+    expect(header).not.toContain("strict-dynamic");
     expect(header).not.toMatch(/connect-src[^;]*\*/);
     expect(header).toContain("frame-ancestors 'none'");
     expect(header).toContain("object-src 'none'");
@@ -21,27 +21,24 @@ describe("Content-Security-Policy builder", () => {
   });
 
   it("omits directives that browsers ignore inside a meta tag", () => {
-    const meta = buildCsp(newNonce(), "meta");
+    const meta = buildCsp("meta");
     expect(meta).not.toContain("frame-ancestors");
     expect(meta).toContain("upgrade-insecure-requests");
-  });
-
-  it("generates a fresh nonce each time", () => {
-    expect(newNonce()).not.toBe(newNonce());
+    expect(meta).toContain("script-src 'self' 'unsafe-inline'");
   });
 
   it("only opens frame-src to Cloudflare when Turnstile is configured", () => {
     delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-    expect(buildCsp("n")).toContain("frame-src 'self';");
+    expect(buildCsp()).toContain("frame-src 'self';");
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "site-key";
-    expect(buildCsp("n")).toContain("frame-src 'self' https://challenges.cloudflare.com");
+    expect(buildCsp()).toContain("frame-src 'self' https://challenges.cloudflare.com");
   });
 
   it("only allows the Sentry ingest origin when a DSN is configured", () => {
     delete process.env.NEXT_PUBLIC_SENTRY_DSN;
-    expect(buildCsp("n")).not.toContain("sentry");
+    expect(buildCsp()).not.toContain("sentry");
     process.env.NEXT_PUBLIC_SENTRY_DSN = "https://abc@o123.ingest.sentry.io/456";
-    const csp = buildCsp("n");
+    const csp = buildCsp();
     expect(csp).toContain("https://o123.ingest.sentry.io");
     expect(csp).not.toContain("ingest.sentry.io/456");
   });

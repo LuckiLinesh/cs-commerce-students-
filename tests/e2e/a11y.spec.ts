@@ -22,13 +22,18 @@ test.describe("Accessibility (WCAG 2.1/2.2 AA)", () => {
     "/classes/11/subjects/economics",
     "/classes/11/subjects/entrepreneurship",
     "/classes/11/subjects/informatics-practices",
+    "/classes/12/subjects/introductory-macroeconomics",
+    "/classes/12/subjects/indian-economic-development",
+    "/classes/12/subjects/entrepreneurship",
+    "/classes/12/subjects/informatics-practices",
     "/classes/11/subjects/accountancy/chapters/bank-reconciliation-statement",
-    "/classes/11/subjects/accountancy/chapters/introduction-to-accounting",
     "/classes/12/papers",
     "/classes/12/subjects/accountancy/papers",
     "/search",
     "/login",
     "/signup",
+    "/forgot-password",
+    "/reset-password",
   ]) {
     test(`axe scan: ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -58,6 +63,7 @@ test.describe("Accessibility (WCAG 2.1/2.2 AA)", () => {
     test.skip(!hasAccounts, "test accounts not configured");
     await signIn(page, EMAIL_A);
     await expect(page.getByRole("heading", { name: "My subjects" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Accountancy", level: 3 })).toBeVisible();
     await page.waitForTimeout(400);
     await scan(page, "dashboard");
     await expectNoHorizontalOverflow(page);

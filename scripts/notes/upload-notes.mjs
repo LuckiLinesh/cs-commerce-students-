@@ -12,6 +12,9 @@ import path from "node:path";
 import { MANIFEST_PATH, DATA_DIR, NOTES_SOURCE } from "./lib.mjs";
 import { collectManifestFiles, summariseManifestFiles } from "./manifest-files.mjs";
 
+const UPLOAD_LOG_PATH = path.join(DATA_DIR, "notes-upload-log.json");
+const FORCE_UPLOAD = process.env.FORCE_UPLOAD === "1";
+
 const BUCKET = "notes";
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -25,6 +28,24 @@ const sourceRoot = process.env.NOTES_SOURCE || manifest.source || NOTES_SOURCE;
 const files = collectManifestFiles(manifest);
 const summary = summariseManifestFiles(files);
 console.log(`Manifest lists ${files.length} objects:`, summary);
+
+// Objects already present in the bucket from the previous round with identical
+// storagePath, size and SHA-256 are not sent again. Everything else is uploaded
+// and then every served object is fetched back and hashed by verify-upload.mjs.
+const alreadyUploaded = new Map();
+if (!FORCE_UPLOAD) {
+  try {
+    const previous = JSON.parse(await readFile(UPLOAD_LOG_PATH, "utf8"));
+    for (const record of previous.objects || []) {
+      if (record && record.storagePath && record.sha256 && record.bytes && record.status >= 200 && record.status < 300) {
+        alreadyUploaded.set(record.storagePath, record);
+      }
+    }
+    console.log(`Previous upload log lists ${alreadyUploaded.size} objects; identical ones will be skipped.`);
+  } catch {
+    console.log("No previous upload log; every object will be uploaded.");
+  }
+}
 
 const authHeaders = { Authorization: `Bearer ${SERVICE_KEY}`, apikey: SERVICE_KEY };
 
@@ -82,6 +103,10 @@ const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const encodeKey = (key) => key.split("/").map(encodeURIComponent).join("/");
 
 async function uploadOne(file) {
+  const prev = alreadyUploaded.get(file.storagePath);
+  if (prev && prev.sha256 === file.sha256 && prev.bytes === file.bytes) {
+    return { status: 200, etag: prev.etag || null, skipped: true };
+  }
   const abs = path.join(sourceRoot, file.sourcePath);
   const buffer = await readFile(abs);
   const localSha = sha256(buffer);
@@ -125,6 +150,7 @@ await ensureBucket();
 const startedAt = new Date().toISOString();
 const records = [];
 const failures = [];
+let skippedCount = 0;
 let done = 0;
 let cursor = 0;
 const CONCURRENCY = 4;
@@ -143,7 +169,9 @@ async function worker() {
         sha256: file.sha256,
         status: result.status,
         etag: result.etag,
+        skipped: Boolean(result.skipped),
       });
+      if (result.skipped) skippedCount += 1;
     } catch (error) {
       failures.push({ storagePath: file.storagePath, error: String(error?.message || error) });
       console.error(`FAILED ${file.storagePath}: ${error?.message || error}`);
@@ -169,7 +197,7 @@ for (const r of records) {
 
 await mkdir(DATA_DIR, { recursive: true });
 await writeFile(
-  "data/notes-upload-log.json",
+  UPLOAD_LOG_PATH,
   JSON.stringify(
     {
       startedAt,
@@ -178,6 +206,7 @@ await writeFile(
       publicBase: `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}`,
       expected: summary,
       uploaded: uploadedSummary,
+      skippedUnchanged: skippedCount,
       failures,
       objects: records,
     },
@@ -188,6 +217,6 @@ await writeFile(
 );
 
 console.log("Upload summary:", uploadedSummary);
-console.log(`Objects uploaded: ${records.length}/${files.length}. Failures: ${failures.length}.`);
+console.log(`Objects in manifest: ${files.length}. Uploaded now: ${records.length - skippedCount}. Skipped (already in bucket, identical): ${skippedCount}. Failures: ${failures.length}.`);
 console.log(`Log written: data/notes-upload-log.json`);
 if (failures.length) process.exitCode = 1;
